@@ -11,7 +11,7 @@ Power BI data analysis project analyzing UK train rides, forecasting next month'
 5. Ahmed Mohamed Abdul Hakim Al Omari
 6. Habiba Eazzat Abdulrahman Mohammed
 
-# Temporary Task Distribution
+# Rules & Responsibbilit
 * **Youssef Hamdy Mekhael Fared:** Team management and coordination, overseeing the demand and revenue forecasting model, and final project structure review.
 * **Hassan Mahmoud Hassan Salem Hassan:** Data cleaning, handling missing values, and preprocessing using Python (Pandas/NumPy).
 * **Bilal Ahmed Abdallah Al Sayed:** Performing Exploratory Data Analysis (EDA), extracting preliminary insights, and summarizing statistics.
