@@ -231,7 +231,7 @@ SELECT 'dim_journey_status', COUNT(*) FROM dim_journey_status
 UNION ALL
 SELECT 'fact_journeys', COUNT(*) FROM fact_journeys;
 
--- integrity check: expect 31,653 rows and total revenue > 0
+-- integrity check
 SELECT 
     COUNT(*) AS total_fact_rows,
     SUM(price) AS total_fact_revenue,
