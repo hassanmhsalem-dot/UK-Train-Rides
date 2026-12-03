@@ -1,10 +1,5 @@
--- 02_data_cleaning.sql
--- UK National Rail Project: Data Standardization, Missing Value Handling & Feature Engineering (T-SQL)
-
--- Drop cleaned table if it already exists
 DROP TABLE IF EXISTS clean_railway_journeys;
 
--- Create cleaned journeys table with explicit constraints and T-SQL data types
 CREATE TABLE clean_railway_journeys (
     transaction_id VARCHAR(50) NOT NULL,
     date_of_purchase DATE NOT NULL,
@@ -34,7 +29,6 @@ CREATE TABLE clean_railway_journeys (
     CONSTRAINT chk_clean_duration CHECK (scheduled_duration_minutes >= 0)
 );
 
--- Populate clean_railway_journeys with standardized values and derived analytical fields
 INSERT INTO clean_railway_journeys (
     transaction_id,
     date_of_purchase,
@@ -70,6 +64,7 @@ SELECT
     LTRIM(RTRIM(ticket_type)) AS ticket_type,
     CAST(price AS DECIMAL(10, 2)) AS price,
     LTRIM(RTRIM(departure_station)) AS departure_station,
+    -- unify Edinburgh under its full station name
     CASE 
         WHEN UPPER(LTRIM(RTRIM(arrival_destination))) = 'EDINBURGH' THEN 'Edinburgh Waverley'
         ELSE LTRIM(RTRIM(arrival_destination))
@@ -93,16 +88,15 @@ SELECT
         ELSE LTRIM(RTRIM(reason_for_delay))
     END AS reason_for_delay,
     LTRIM(RTRIM(refund_request)) AS refund_request,
-    -- Lead time in days between purchase date and journey date
     DATEDIFF(DAY, CAST(date_of_purchase AS DATE), CAST(date_of_journey AS DATE)) AS lead_time_days,
-    -- Scheduled trip duration handling overnight arrivals crossing midnight
+    -- trips arriving after midnight: add 1440 minutes
     CASE 
         WHEN CAST(arrival_time AS TIME) >= CAST(departure_time AS TIME) THEN
             DATEDIFF(MINUTE, CAST(departure_time AS TIME), CAST(arrival_time AS TIME))
         ELSE
             DATEDIFF(MINUTE, CAST(departure_time AS TIME), CAST(arrival_time AS TIME)) + 1440
     END AS scheduled_duration_minutes,
-    -- Arrival delay handling overnight actual arrivals crossing midnight
+    -- same midnight fix; NULL for cancelled journeys
     CASE 
         WHEN UPPER(LTRIM(RTRIM(journey_status))) = 'CANCELLED' THEN NULL
         WHEN actual_arrival_time IS NULL OR LTRIM(RTRIM(actual_arrival_time)) = '' THEN NULL
@@ -112,7 +106,6 @@ SELECT
         ELSE
             DATEDIFF(MINUTE, CAST(arrival_time AS TIME), TRY_CAST(actual_arrival_time AS TIME)) + 1440
     END AS delay_minutes,
-    -- Unified journey corridor route
     CONCAT(
         LTRIM(RTRIM(departure_station)), 
         ' -> ', 
@@ -123,7 +116,7 @@ SELECT
     ) AS journey_route
 FROM stg_railway_raw;
 
--- Deduplication: Remove potential duplicate rows using valid T-SQL CTE syntax
+-- remove duplicate transaction_ids using a ROW_NUMBER CTE
 WITH cte_duplicates AS (
     SELECT 
         transaction_id,
@@ -136,13 +129,12 @@ WITH cte_duplicates AS (
 DELETE FROM cte_duplicates
 WHERE rn > 1;
 
--- Verification Check 1: Row count preservation check (Expected: 31,653)
+-- row count (expected: 31,653)
 SELECT 
     COUNT(*) AS total_cleaned_rows,
     CASE WHEN COUNT(*) = 31653 THEN 'PASSED' ELSE 'FAILED' END AS row_count_check
 FROM clean_railway_journeys;
 
--- Verification Check 2: Null and constraint validity checks
 SELECT
     SUM(CASE WHEN transaction_id IS NULL THEN 1 ELSE 0 END) AS null_transaction_ids,
     SUM(CASE WHEN railcard IS NULL THEN 1 ELSE 0 END) AS null_railcards,
@@ -151,7 +143,7 @@ SELECT
     SUM(CASE WHEN lead_time_days IS NULL OR lead_time_days < 0 THEN 1 ELSE 0 END) AS invalid_lead_times
 FROM clean_railway_journeys;
 
--- Verification Check 3: Standardized delay reason categories (Expected: 6 categories)
+-- delay reason categories (expected: 6)
 SELECT 
     reason_for_delay,
     COUNT(*) AS record_count
@@ -159,7 +151,7 @@ FROM clean_railway_journeys
 GROUP BY reason_for_delay
 ORDER BY record_count DESC;
 
--- Verification Check 4: Cancelled journeys actual arrival null consistency
+-- cancelled journeys must have NULL actual arrival and delay
 SELECT 
     journey_status,
     COUNT(*) AS total_records,
@@ -169,7 +161,7 @@ FROM clean_railway_journeys
 GROUP BY journey_status
 ORDER BY total_records DESC;
 
--- Verification Check 5: Station naming standardization check (Expected: 0 unmapped)
+-- Edinburgh naming check (expected: 0 unmapped)
 SELECT 
     COUNT(*) AS unmapped_edinburgh_count,
     CASE WHEN COUNT(*) = 0 THEN 'PASSED' ELSE 'FAILED' END AS edinburgh_normalization_check
