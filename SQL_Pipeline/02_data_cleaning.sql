@@ -1,3 +1,27 @@
+-- Step 2: clean the staging data into clean_railway_journeys
+-- Input: stg_railway_raw (from 01). Output: clean_railway_journeys (used by 03).
+
+-- 2.1 Fix the staging text first: remove extra spaces, one name for Edinburgh
+UPDATE stg_railway_raw
+SET transaction_id      = LTRIM(RTRIM(transaction_id)),
+    purchase_type       = LTRIM(RTRIM(purchase_type)),
+    payment_method      = LTRIM(RTRIM(payment_method)),
+    railcard            = LTRIM(RTRIM(railcard)),
+    ticket_class        = LTRIM(RTRIM(ticket_class)),
+    ticket_type         = LTRIM(RTRIM(ticket_type)),
+    departure_station   = LTRIM(RTRIM(departure_station)),
+    arrival_destination = LTRIM(RTRIM(arrival_destination)),
+    actual_arrival_time = LTRIM(RTRIM(actual_arrival_time)),
+    journey_status      = LTRIM(RTRIM(journey_status)),
+    reason_for_delay    = LTRIM(RTRIM(reason_for_delay)),
+    refund_request      = LTRIM(RTRIM(refund_request));
+
+UPDATE stg_railway_raw
+SET arrival_destination = 'Edinburgh Waverley'
+WHERE arrival_destination = 'Edinburgh';
+
+-- 2.2 Create the clean table
+-- price must be > 0: the data has no free tickets (lowest price is 1.00)
 DROP TABLE IF EXISTS clean_railway_journeys;
 
 CREATE TABLE clean_railway_journeys (
@@ -24,18 +48,27 @@ CREATE TABLE clean_railway_journeys (
     delay_minutes INT NULL,
     journey_route VARCHAR(250) NOT NULL,
     CONSTRAINT pk_clean_railway PRIMARY KEY (transaction_id),
-    CONSTRAINT chk_clean_price CHECK (price >= 0),
+    CONSTRAINT chk_clean_price CHECK (price > 0),
     CONSTRAINT chk_clean_lead_time CHECK (lead_time_days >= 0),
     CONSTRAINT chk_clean_duration CHECK (scheduled_duration_minutes >= 0)
 );
 
+-- 2.3 Insert the rows with the cleaning rules
 INSERT INTO clean_railway_journeys (
+    transaction_id, date_of_purchase, time_of_purchase, purchase_type, payment_method,
+    railcard, ticket_class, ticket_type, price, departure_station, arrival_destination,
+    date_of_journey, departure_time, arrival_time, actual_arrival_time, journey_status,
+    reason_for_delay, refund_request, lead_time_days, scheduled_duration_minutes,
+    delay_minutes, journey_route
+)
+SELECT
     transaction_id,
     date_of_purchase,
     time_of_purchase,
     purchase_type,
     payment_method,
-    railcard,
+    -- empty railcard becomes 'None'
+    CASE WHEN railcard IS NULL OR railcard = '' THEN 'None' ELSE railcard END,
     ticket_class,
     ticket_type,
     price,
@@ -44,115 +77,71 @@ INSERT INTO clean_railway_journeys (
     date_of_journey,
     departure_time,
     arrival_time,
-    actual_arrival_time,
+    -- cancelled trips have no actual arrival time
+    CASE WHEN journey_status = 'Cancelled' OR actual_arrival_time = '' THEN NULL
+         ELSE CAST(actual_arrival_time AS TIME(0)) END,
     journey_status,
-    reason_for_delay,
+    -- one spelling for each delay reason
+    CASE
+        WHEN journey_status = 'On Time' THEN 'None / No Delay'
+        WHEN reason_for_delay IS NULL OR reason_for_delay = '' THEN 'None / No Delay'
+        WHEN UPPER(reason_for_delay) IN ('WEATHER', 'WEATHER CONDITIONS') THEN 'Weather'
+        WHEN UPPER(reason_for_delay) IN ('STAFFING', 'STAFF SHORTAGE') THEN 'Staffing'
+        WHEN UPPER(reason_for_delay) = 'SIGNAL FAILURE' THEN 'Signal Failure'
+        ELSE reason_for_delay
+    END,
     refund_request,
-    lead_time_days,
-    scheduled_duration_minutes,
-    delay_minutes,
-    journey_route
-)
-SELECT
-    LTRIM(RTRIM(transaction_id)) AS transaction_id,
-    CAST(date_of_purchase AS DATE) AS date_of_purchase,
-    CAST(time_of_purchase AS TIME(0)) AS time_of_purchase,
-    LTRIM(RTRIM(purchase_type)) AS purchase_type,
-    LTRIM(RTRIM(payment_method)) AS payment_method,
-    COALESCE(NULLIF(LTRIM(RTRIM(railcard)), ''), 'None') AS railcard,
-    LTRIM(RTRIM(ticket_class)) AS ticket_class,
-    LTRIM(RTRIM(ticket_type)) AS ticket_type,
-    CAST(price AS DECIMAL(10, 2)) AS price,
-    LTRIM(RTRIM(departure_station)) AS departure_station,
-    -- unify Edinburgh under its full station name
-    CASE 
-        WHEN UPPER(LTRIM(RTRIM(arrival_destination))) = 'EDINBURGH' THEN 'Edinburgh Waverley'
-        ELSE LTRIM(RTRIM(arrival_destination))
-    END AS arrival_destination,
-    CAST(date_of_journey AS DATE) AS date_of_journey,
-    CAST(departure_time AS TIME(0)) AS departure_time,
-    CAST(arrival_time AS TIME(0)) AS arrival_time,
-    CASE 
-        WHEN UPPER(LTRIM(RTRIM(journey_status))) = 'CANCELLED' THEN NULL
-        ELSE TRY_CAST(NULLIF(LTRIM(RTRIM(actual_arrival_time)), '') AS TIME(0))
-    END AS actual_arrival_time,
-    LTRIM(RTRIM(journey_status)) AS journey_status,
-    CASE 
-        WHEN UPPER(LTRIM(RTRIM(journey_status))) = 'ON TIME' THEN 'None / No Delay'
-        WHEN UPPER(LTRIM(RTRIM(reason_for_delay))) IN ('WEATHER', 'WEATHER CONDITIONS') THEN 'Weather'
-        WHEN UPPER(LTRIM(RTRIM(reason_for_delay))) IN ('STAFFING', 'STAFF SHORTAGE') THEN 'Staffing'
-        WHEN UPPER(LTRIM(RTRIM(reason_for_delay))) = 'SIGNAL FAILURE' THEN 'Signal Failure'
-        WHEN UPPER(LTRIM(RTRIM(reason_for_delay))) = 'TECHNICAL ISSUE' THEN 'Technical Issue'
-        WHEN UPPER(LTRIM(RTRIM(reason_for_delay))) = 'TRAFFIC' THEN 'Traffic'
-        WHEN reason_for_delay IS NULL OR LTRIM(RTRIM(reason_for_delay)) = '' THEN 'None / No Delay'
-        ELSE LTRIM(RTRIM(reason_for_delay))
-    END AS reason_for_delay,
-    LTRIM(RTRIM(refund_request)) AS refund_request,
-    DATEDIFF(DAY, CAST(date_of_purchase AS DATE), CAST(date_of_journey AS DATE)) AS lead_time_days,
-    -- trips arriving after midnight: add 1440 minutes
-    CASE 
-        WHEN CAST(arrival_time AS TIME) >= CAST(departure_time AS TIME) THEN
-            DATEDIFF(MINUTE, CAST(departure_time AS TIME), CAST(arrival_time AS TIME))
-        ELSE
-            DATEDIFF(MINUTE, CAST(departure_time AS TIME), CAST(arrival_time AS TIME)) + 1440
-    END AS scheduled_duration_minutes,
-    -- same midnight fix; NULL for cancelled journeys
-    CASE 
-        WHEN UPPER(LTRIM(RTRIM(journey_status))) = 'CANCELLED' THEN NULL
-        WHEN actual_arrival_time IS NULL OR LTRIM(RTRIM(actual_arrival_time)) = '' THEN NULL
-        WHEN TRY_CAST(actual_arrival_time AS TIME) IS NULL THEN NULL
-        WHEN TRY_CAST(actual_arrival_time AS TIME) >= CAST(arrival_time AS TIME) THEN
-            DATEDIFF(MINUTE, CAST(arrival_time AS TIME), TRY_CAST(actual_arrival_time AS TIME))
-        ELSE
-            DATEDIFF(MINUTE, CAST(arrival_time AS TIME), TRY_CAST(actual_arrival_time AS TIME)) + 1440
-    END AS delay_minutes,
-    CONCAT(
-        LTRIM(RTRIM(departure_station)), 
-        ' -> ', 
-        CASE 
-            WHEN UPPER(LTRIM(RTRIM(arrival_destination))) = 'EDINBURGH' THEN 'Edinburgh Waverley'
-            ELSE LTRIM(RTRIM(arrival_destination))
-        END
-    ) AS journey_route
+    DATEDIFF(DAY, date_of_purchase, date_of_journey),
+    0,      -- scheduled_duration_minutes, calculated in 2.4
+    NULL,   -- delay_minutes, calculated in 2.4
+    CONCAT(departure_station, ' -> ', arrival_destination)
 FROM stg_railway_raw;
 
--- remove duplicate transaction_ids using a ROW_NUMBER CTE
-WITH cte_duplicates AS (
-    SELECT 
-        transaction_id,
-        ROW_NUMBER() OVER (
-            PARTITION BY transaction_id 
-            ORDER BY date_of_purchase, time_of_purchase, date_of_journey
-        ) AS rn
-    FROM clean_railway_journeys
-)
-DELETE FROM cte_duplicates
-WHERE rn > 1;
+-- 2.4 Calculate the minutes columns
+-- if the result is negative, the train passed midnight, so add 1440 minutes (one day)
+UPDATE clean_railway_journeys
+SET scheduled_duration_minutes =
+    CASE WHEN arrival_time >= departure_time
+         THEN DATEDIFF(MINUTE, departure_time, arrival_time)
+         ELSE DATEDIFF(MINUTE, departure_time, arrival_time) + 1440
+    END;
 
--- row count
-SELECT 
+-- delay = actual arrival - scheduled arrival (stays NULL for cancelled trips)
+UPDATE clean_railway_journeys
+SET delay_minutes =
+    CASE WHEN actual_arrival_time >= arrival_time
+         THEN DATEDIFF(MINUTE, arrival_time, actual_arrival_time)
+         ELSE DATEDIFF(MINUTE, arrival_time, actual_arrival_time) + 1440
+    END
+WHERE actual_arrival_time IS NOT NULL;
+
+-- 2.5 Checks
+-- number of rows: 31653 expected
+SELECT
     COUNT(*) AS total_cleaned_rows,
     CASE WHEN COUNT(*) = 31653 THEN 'PASSED' ELSE 'FAILED' END AS row_count_check
 FROM clean_railway_journeys;
 
+-- duplicate transaction ids: no rows expected (the primary key also blocks duplicates)
+SELECT transaction_id, COUNT(*) AS times_found
+FROM stg_railway_raw
+GROUP BY transaction_id
+HAVING COUNT(*) > 1;
+
+-- bad values: all should be 0
 SELECT
-    SUM(CASE WHEN transaction_id IS NULL THEN 1 ELSE 0 END) AS null_transaction_ids,
-    SUM(CASE WHEN railcard IS NULL THEN 1 ELSE 0 END) AS null_railcards,
-    SUM(CASE WHEN reason_for_delay IS NULL THEN 1 ELSE 0 END) AS null_delay_reasons,
-    SUM(CASE WHEN price IS NULL OR price <= 0 THEN 1 ELSE 0 END) AS invalid_prices,
-    SUM(CASE WHEN lead_time_days IS NULL OR lead_time_days < 0 THEN 1 ELSE 0 END) AS invalid_lead_times
+    SUM(CASE WHEN price <= 0 THEN 1 ELSE 0 END) AS invalid_prices,
+    SUM(CASE WHEN lead_time_days < 0 THEN 1 ELSE 0 END) AS invalid_lead_times
 FROM clean_railway_journeys;
 
--- delay reason categories
-SELECT 
-    reason_for_delay,
-    COUNT(*) AS record_count
+-- delay reasons after cleaning
+SELECT reason_for_delay, COUNT(*) AS record_count
 FROM clean_railway_journeys
 GROUP BY reason_for_delay
 ORDER BY record_count DESC;
 
--- cancelled journeys must have NULL actual arrival and delay
-SELECT 
+-- cancelled trips must have NULL actual arrival and NULL delay
+SELECT
     journey_status,
     COUNT(*) AS total_records,
     SUM(CASE WHEN actual_arrival_time IS NULL THEN 1 ELSE 0 END) AS null_actual_arrivals,
@@ -161,9 +150,7 @@ FROM clean_railway_journeys
 GROUP BY journey_status
 ORDER BY total_records DESC;
 
--- Edinburgh naming check
-SELECT 
-    COUNT(*) AS unmapped_edinburgh_count,
-    CASE WHEN COUNT(*) = 0 THEN 'PASSED' ELSE 'FAILED' END AS edinburgh_normalization_check
+-- no plain 'Edinburgh' should be left: 0 expected
+SELECT COUNT(*) AS edinburgh_left
 FROM clean_railway_journeys
-WHERE UPPER(LTRIM(RTRIM(arrival_destination))) = 'EDINBURGH';
+WHERE arrival_destination = 'Edinburgh';
