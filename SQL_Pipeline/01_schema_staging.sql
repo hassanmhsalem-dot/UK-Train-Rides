@@ -32,7 +32,7 @@ WITH (
     TABLOCK
  );
 
--- expected row count: 31,653
+-- row count
 SELECT COUNT(*) AS raw_row_count FROM stg_railway_raw;
 
 SELECT TOP (5)
