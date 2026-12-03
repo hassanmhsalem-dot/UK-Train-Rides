@@ -1,9 +1,4 @@
--- 04_analytics_queries.sql
--- UK National Rail Project: Business Analytics, Aggregations & Window Functions (T-SQL)
-
--- SECTION 1: REVENUE AND TICKET VOLUME ANALYSIS
-
--- Query 1A: Commercial Performance by Ticket Class and Ticket Type
+-- 1A: revenue and volume by ticket class/type (DENSE_RANK, SUM() OVER for shares)
 WITH product_summary AS (
     SELECT
         tp.ticket_class,
@@ -27,7 +22,7 @@ SELECT
 FROM product_summary
 ORDER BY total_revenue DESC;
 
--- Query 1B: Channel Performance by Purchase Type and Payment Method
+-- 1B: same breakdown by purchase channel and payment method (ROW_NUMBER)
 WITH channel_summary AS (
     SELECT
         tp.purchase_type,
@@ -51,7 +46,7 @@ SELECT
 FROM channel_summary
 ORDER BY total_revenue DESC;
 
--- Query 1C: Railcard Penetration and Discount Distribution
+-- 1C: railcard adoption and revenue share (RANK)
 WITH railcard_summary AS (
     SELECT
         tp.railcard,
@@ -73,9 +68,7 @@ SELECT
 FROM railcard_summary
 ORDER BY ticket_volume DESC;
 
--- SECTION 2: SERVICE RELIABILITY, DELAYS AND CANCELLATIONS
-
--- Query 2A: Network-Wide Service Reliability and Punctuality KPIs
+-- 2A: network-wide reliability KPIs (on-time / delay / cancellation rates)
 WITH network_reliability AS (
     SELECT
         COUNT(*) AS total_journeys,
@@ -98,7 +91,7 @@ SELECT
     ROUND(1.0 * total_delay_minutes / NULLIF(delayed_journeys, 0), 2) AS avg_delay_minutes_per_delayed_trip
 FROM network_reliability;
 
--- Query 2B: Root-Cause Disruption Breakdown and Severity Ranking
+-- 2B: disruption reasons ranked by frequency and severity (RANK)
 WITH disruption_analysis AS (
     SELECT
         js.reason_for_delay,
@@ -124,9 +117,7 @@ SELECT
 FROM disruption_analysis
 ORDER BY total_disruptions DESC;
 
--- SECTION 3: ROUTE CORRIDOR PERFORMANCE AND STATION METRICS
-
--- Query 3A: Top 10 Busiest Route Corridors by Passenger Volume
+-- 3A: top 10 busiest route corridors (ROW_NUMBER for volume and revenue ranks)
 WITH route_volume AS (
     SELECT
         dep.station_name AS departure_station,
@@ -156,7 +147,7 @@ SELECT TOP (10)
 FROM route_volume
 ORDER BY total_journeys DESC;
 
--- Query 3B: Top 10 Highest-Yield Route Corridors by Total Revenue
+-- 3B: top 10 corridors by revenue, with network share (SUM() OVER)
 WITH route_revenue AS (
     SELECT
         CONCAT(dep.station_name, ' -> ', arr.station_name) AS corridor_route,
@@ -183,7 +174,7 @@ SELECT TOP (10)
 FROM route_revenue
 ORDER BY total_revenue DESC;
 
--- Query 3C: Departure Station Performance Matrix and Punctuality Ranking
+-- 3C: station performance matrix (DENSE_RANK punctuality, ROW_NUMBER volume)
 WITH hub_performance AS (
     SELECT
         dep.station_name AS station_name,
@@ -212,9 +203,7 @@ SELECT
 FROM hub_performance
 ORDER BY total_departures DESC;
 
--- SECTION 4: REFUND REQUESTS AND FINANCIAL REVENUE EXPOSURE
-
--- Query 4A: Refund Request Rates and Revenue Impact by Journey Status
+-- 4A: refund rates and revenue impact by journey status
 WITH status_refunds AS (
     SELECT
         js.journey_status,
@@ -240,7 +229,7 @@ SELECT
 FROM status_refunds
 ORDER BY refund_requests DESC;
 
--- Query 4B: Refund Liability by Disruption Reason
+-- 4B: refund cost by disruption reason (RANK by financial impact)
 WITH delay_reason_refunds AS (
     SELECT
         js.reason_for_delay,
@@ -264,9 +253,7 @@ SELECT
 FROM delay_reason_refunds
 ORDER BY total_refunded_amount DESC;
 
--- SECTION 5: MONTHLY TRENDS AND PERIOD-OVER-PERIOD PERFORMANCE
-
--- Query 5A: Monthly Journey Volume and Revenue Evolution (Month-over-Month Growth via LAG)
+-- 5A: monthly volume and revenue with MoM growth (LAG window function)
 WITH monthly_journey_metrics AS (
     SELECT
         d.year_num,
@@ -295,7 +282,7 @@ SELECT
 FROM monthly_journey_metrics
 ORDER BY year_num, month_num;
 
--- Query 5B: Monthly Operational Reliability and Service Quality Trend
+-- 5B: monthly service quality trend (reliability, refunds, delays)
 WITH monthly_service_metrics AS (
     SELECT
         d.year_num,
