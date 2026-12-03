@@ -1,14 +1,9 @@
--- 03_star_schema_dwh.sql
--- UK National Rail Project: Star Schema Data Warehouse DDL & Population (T-SQL)
-
--- Drop fact and dimension tables in foreign key dependency order
 DROP TABLE IF EXISTS fact_journeys;
 DROP TABLE IF EXISTS dim_journey_status;
 DROP TABLE IF EXISTS dim_ticket_payment;
 DROP TABLE IF EXISTS dim_station;
 DROP TABLE IF EXISTS dim_date;
 
--- 1. Dimension Table: dim_date (Date Dimension)
 CREATE TABLE dim_date (
     date_key INT NOT NULL,
     full_date DATE NOT NULL,
@@ -27,7 +22,7 @@ CREATE TABLE dim_date (
     CONSTRAINT chk_dim_date_weekend CHECK (is_weekend IN (0, 1))
 );
 
--- Populate dim_date using T-SQL recursive CTE covering Dec 2023 - May 2024
+-- recursive CTE generates the date dimension (Dec 2023 - May 2024), needs MAXRECURSION 500
 WITH date_series AS (
     SELECT CAST('2023-12-01' AS DATE) AS d
     UNION ALL
@@ -68,7 +63,6 @@ SELECT
 FROM date_series
 OPTION (MAXRECURSION 500);
 
--- 2. Dimension Table: dim_station (Unified Station Dimension)
 CREATE TABLE dim_station (
     station_key INT IDENTITY(1, 1) NOT NULL,
     station_name VARCHAR(100) NOT NULL,
@@ -78,15 +72,10 @@ CREATE TABLE dim_station (
     CONSTRAINT chk_dim_station_hub CHECK (is_hub_station IN (0, 1))
 );
 
--- Populate dim_station with curated hub stations handling >= 4,000 total journeys
+-- hub stations = the busiest interchanges, each handling >= 4,000 journeys
 INSERT INTO dim_station (station_name, is_hub_station)
 SELECT 
     s.station_name,
-    -- Curated hub stations representing primary UK metropolitan interchanges and London rail termini
-    -- each handling >= 4,000 total journeys (departures + arrivals):
-    -- Birmingham New Street (9,878), Manchester Piccadilly (9,618), Liverpool Lime Street (9,583),
-    -- London Euston (6,521), York (4,946), London Paddington (4,851),
-    -- London St Pancras (4,640), Reading (4,514), London Kings Cross (4,313).
     CASE 
         WHEN s.station_name IN (
             'Birmingham New Street',
@@ -108,7 +97,6 @@ FROM (
 ) s
 ORDER BY s.station_name;
 
--- 3. Dimension Table: dim_ticket_payment (Ticketing & Payment Dimension)
 CREATE TABLE dim_ticket_payment (
     ticket_payment_key INT IDENTITY(1, 1) NOT NULL,
     purchase_type VARCHAR(20) NOT NULL,
@@ -120,7 +108,6 @@ CREATE TABLE dim_ticket_payment (
     CONSTRAINT uq_ticket_payment UNIQUE (purchase_type, payment_method, railcard, ticket_class, ticket_type)
 );
 
--- Populate dim_ticket_payment with distinct commercial combinations
 INSERT INTO dim_ticket_payment (purchase_type, payment_method, railcard, ticket_class, ticket_type)
 SELECT DISTINCT
     purchase_type,
@@ -131,7 +118,6 @@ SELECT DISTINCT
 FROM clean_railway_journeys
 ORDER BY purchase_type, payment_method, railcard, ticket_class, ticket_type;
 
--- 4. Dimension Table: dim_journey_status (Operational Status & Disruption Dimension)
 CREATE TABLE dim_journey_status (
     journey_status_key INT IDENTITY(1, 1) NOT NULL,
     journey_status VARCHAR(20) NOT NULL,
@@ -141,7 +127,6 @@ CREATE TABLE dim_journey_status (
     CONSTRAINT uq_journey_status UNIQUE (journey_status, reason_for_delay, refund_request)
 );
 
--- Populate dim_journey_status with distinct operational status combinations
 INSERT INTO dim_journey_status (journey_status, reason_for_delay, refund_request)
 SELECT DISTINCT
     journey_status,
@@ -150,7 +135,7 @@ SELECT DISTINCT
 FROM clean_railway_journeys
 ORDER BY journey_status, reason_for_delay, refund_request;
 
--- 5. Fact Table: fact_journeys (Grain: One Row per Ticket Transaction)
+-- grain: one row per ticket transaction
 CREATE TABLE fact_journeys (
     journey_key INT IDENTITY(1, 1) NOT NULL,
     transaction_id VARCHAR(50) NOT NULL,
@@ -184,7 +169,6 @@ CREATE TABLE fact_journeys (
     CONSTRAINT chk_fact_is_refunded CHECK (is_refunded IN (0, 1))
 );
 
--- Populate fact_journeys using explicit INNER JOIN operations
 INSERT INTO fact_journeys (
     transaction_id,
     purchase_date_key,
@@ -236,7 +220,7 @@ INNER JOIN dim_journey_status js
    AND c.reason_for_delay = js.reason_for_delay 
    AND c.refund_request = js.refund_request;
 
--- Dimensional Model Verification Check 1: Record counts across all tables
+-- row counts across the model
 SELECT 'dim_date' AS table_name, COUNT(*) AS row_count FROM dim_date
 UNION ALL
 SELECT 'dim_station', COUNT(*) FROM dim_station
@@ -247,7 +231,7 @@ SELECT 'dim_journey_status', COUNT(*) FROM dim_journey_status
 UNION ALL
 SELECT 'fact_journeys', COUNT(*) FROM fact_journeys;
 
--- Dimensional Model Verification Check 2: Measure integrity check with flexible decimal validation
+-- integrity check: expect 31,653 rows and total revenue > 0
 SELECT 
     COUNT(*) AS total_fact_rows,
     SUM(price) AS total_fact_revenue,
