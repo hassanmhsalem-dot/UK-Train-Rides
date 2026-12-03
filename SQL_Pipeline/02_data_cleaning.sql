@@ -129,7 +129,7 @@ WITH cte_duplicates AS (
 DELETE FROM cte_duplicates
 WHERE rn > 1;
 
--- row count (expected: 31,653)
+-- row count
 SELECT 
     COUNT(*) AS total_cleaned_rows,
     CASE WHEN COUNT(*) = 31653 THEN 'PASSED' ELSE 'FAILED' END AS row_count_check
@@ -143,7 +143,7 @@ SELECT
     SUM(CASE WHEN lead_time_days IS NULL OR lead_time_days < 0 THEN 1 ELSE 0 END) AS invalid_lead_times
 FROM clean_railway_journeys;
 
--- delay reason categories (expected: 6)
+-- delay reason categories
 SELECT 
     reason_for_delay,
     COUNT(*) AS record_count
@@ -161,7 +161,7 @@ FROM clean_railway_journeys
 GROUP BY journey_status
 ORDER BY total_records DESC;
 
--- Edinburgh naming check (expected: 0 unmapped)
+-- Edinburgh naming check
 SELECT 
     COUNT(*) AS unmapped_edinburgh_count,
     CASE WHEN COUNT(*) = 0 THEN 'PASSED' ELSE 'FAILED' END AS edinburgh_normalization_check
