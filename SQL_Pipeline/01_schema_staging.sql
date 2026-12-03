@@ -1,6 +1,9 @@
+-- Step 1: import the raw CSV into a staging table (no cleaning here)
+-- Run order: 01 import -> 02 cleaning -> 03 star schema -> 04 analytics
+
 DROP TABLE IF EXISTS stg_railway_raw;
 
--- actual_arrival_time stays VARCHAR so empty strings in the raw CSV import safely
+-- actual_arrival_time is VARCHAR because cancelled trips have an empty value in the CSV
 CREATE TABLE stg_railway_raw (
     transaction_id VARCHAR(50) NOT NULL,
     date_of_purchase DATE NOT NULL,
@@ -22,6 +25,7 @@ CREATE TABLE stg_railway_raw (
     refund_request VARCHAR(10) NOT NULL
 );
 
+-- change the path to where railway.csv is on your machine
 BULK INSERT stg_railway_raw
 FROM 'D:\كتب\DEPI_R5_EL_FAYOUM_JDA\Capston_Project\railway.csv'
 WITH (
@@ -30,24 +34,9 @@ WITH (
     ROWTERMINATOR = '\n',
     KEEPNULLS,
     TABLOCK
- );
+);
 
--- row count
+-- check the import: should be 31653 rows
 SELECT COUNT(*) AS raw_row_count FROM stg_railway_raw;
 
-SELECT TOP (5)
-    transaction_id,
-    date_of_purchase,
-    purchase_type,
-    payment_method,
-    railcard,
-    ticket_class,
-    ticket_type,
-    price,
-    departure_station,
-    arrival_destination,
-    date_of_journey,
-    journey_status,
-    reason_for_delay,
-    refund_request
-FROM stg_railway_raw;
+SELECT TOP (5) * FROM stg_railway_raw;
