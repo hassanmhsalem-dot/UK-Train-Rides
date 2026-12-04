@@ -1,0 +1,26 @@
+name: fixnames4
+on: push
+permissions:
+  contents: write
+jobs:
+  r:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: rename
+        run: |
+          set -e
+          for pair in "doc_v3.pdf:UK_National_Rail_Project_Documentation.pdf" "deck_v3.pptx:UK_National_Rail_Project_Presentation.pptx"; do
+            src=${pair%%:*}
+            dst=${pair##*:}
+            s=$(ls -1 | grep -E "^[0-9]+-${src}$" | head -1 || true)
+            echo "src=$s dst=$dst"
+            if [ -n "$s" ]; then
+              git rm -q --ignore-unmatch "$dst" || true
+              git mv "$s" "$dst"
+            fi
+          done
+          git config user.name bot
+          git config user.email bot@users.noreply.github.com
+          git commit -m "Restore documentation and deck filenames" || true
+          git push || true
