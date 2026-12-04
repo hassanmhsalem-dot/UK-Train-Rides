@@ -1,0 +1,22 @@
+name: fixnames
+on: push
+permissions:
+  contents: write
+jobs:
+  r:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: rename
+        run: |
+          set -e
+          for n in UK_National_Rail_Project_Documentation.pdf UK_National_Rail_Project_Presentation.pptx UK_National_Rail_Star_Schema_ERD.drawio; do
+            git rm -q --ignore-unmatch "$n" || true
+            src=$(ls -1 | grep -E "^[0-9]+-${n}$" | head -1 || true)
+            echo "target=$n src=$src"
+            if [ -n "$src" ]; then git mv "$src" "$n"; fi
+          done
+          git config user.name bot
+          git config user.email bot@users.noreply.github.com
+          git commit -m "Restore exact filenames" || true
+          git push
