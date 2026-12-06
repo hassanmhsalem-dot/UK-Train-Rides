@@ -6,9 +6,7 @@
 
 Four months of UK National Rail tickets, one cleaned table, one star schema, three dashboards, and a live presentation site.
 
-[![Open the live site](https://img.shields.io/badge/%E2%96%B6%20Open%20the%20live%20site-0B172F?style=for-the-badge&logo=githubpages&logoColor=white)](https://yhmdy4115-ops.github.io/uk-rail-sql-playground/)
-[![Site source](https://img.shields.io/badge/Site%20source-GitHub-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/yhmdy4115-ops/uk-rail-sql-playground)
-[![Documentation](https://img.shields.io/badge/Documentation-PDF-B23B3B?style=for-the-badge&logo=adobeacrobatreader&logoColor=white)](https://github.com/hassanmhsalem-dot/UK-Train-Rides/blob/main/UK_National_Rail_Project_Documentation.pdf)
+[![Open the live site](https://img.shields.io/badge/Open%20the%20live%20site-0B172F?style=for-the-badge&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiPjxjaXJjbGUgY3g9IjEyIiBjeT0iMTIiIHI9IjkiLz48cGF0aCBkPSJNMy4yIDEyaDE3LjYiLz48cGF0aCBkPSJNMTIgM2MyLjYgMi42IDIuNiAxNS40IDAgMTgiLz48cGF0aCBkPSJNMTIgM2MtMi42IDIuNi0yLjYgMTUuNCAwIDE4Ii8%2BPC9zdmc%2B)](https://yhmdy4115-ops.github.io/uk-rail-sql-playground/)&nbsp;[![Site source](https://img.shields.io/badge/Site%20source-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/yhmdy4115-ops/uk-rail-sql-playground)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[![Documentation](https://img.shields.io/badge/Documentation-PDF-57606A?style=for-the-badge&logo=adobeacrobatreader&logoColor=white)](https://github.com/hassanmhsalem-dot/UK-Train-Rides/blob/main/UK_National_Rail_Project_Documentation.pdf)
 
 ![Python](https://img.shields.io/badge/Python-pandas%20%7C%20NumPy-3776AB?logo=python&logoColor=white)
 ![SQL Server](https://img.shields.io/badge/SQL%20Server-T--SQL-CC2927?logo=microsoftsqlserver&logoColor=white)
