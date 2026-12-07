@@ -19,7 +19,7 @@ Four months of UK National Rail tickets, one cleaned table, one star schema, thr
 ![On time](https://img.shields.io/badge/On%20time-86.8%25-1F9D55)
 ![Cancelled](https://img.shields.io/badge/Cancelled-5.9%25-B23B3B)
 
-**Contents** · [Project Name](#-project-name) · [Project Idea](#-project-idea) · [Team Members](#-team-members) · [Work Plan](#-work-plan) · [Roles & Responsibilities](#-roles--responsibilities) · [KPIs](#-kpis) · [Instructor](#-instructor) · [Project Files](#-project-files)
+**Contents** · [Project Name](#-project-name) · [Project Idea](#-project-idea) · [Team Members](#-team-members) · [Work Plan](#️-work-plan) · [Roles & Responsibilities](#-roles--responsibilities) · [KPIs](#-kpis) · [Instructor](#‍-instructor) · [Project Files](#-project-files)
 
 </div>
 
