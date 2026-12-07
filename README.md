@@ -19,11 +19,13 @@ Four months of UK National Rail tickets, one cleaned table, one star schema, thr
 ![On time](https://img.shields.io/badge/On%20time-86.8%25-1F9D55)
 ![Cancelled](https://img.shields.io/badge/Cancelled-5.9%25-B23B3B)
 
+**Contents** · [Project Name](#-project-name) · [Project Idea](#-project-idea) · [Team Members](#-team-members) · [Work Plan](#-work-plan) · [Roles & Responsibilities](#-roles--responsibilities) · [KPIs](#-kpis) · [Instructor](#-instructor) · [Project Files](#-project-files)
+
 </div>
 
 ---
 
-## 1. 🧭 Project Name
+## 🧭 Project Name
 
 **UK National Rail Rides** — Digital Egypt Pioneers Initiative (DEPI), Round 5, Junior Data Analyst track, El Fayoum.
 
@@ -36,7 +38,7 @@ Four months of UK National Rail tickets, one cleaned table, one star schema, thr
 
 ---
 
-## 2. 💡 Project Idea
+## 💡 Project Idea
 
 ### About the Project
 
@@ -56,7 +58,7 @@ The presentation is a **live site**, not a slide deck. It walks the project in s
 
 ---
 
-## 3. 👥 Team Members
+## 👥 Team Members
 
 | # | 👤 Member | 🧩 Focus |
 | --- | --- | --- |
@@ -69,7 +71,7 @@ The presentation is a **live site**, not a slide deck. It walks the project in s
 
 ---
 
-## 4. 🗺️ Work Plan
+## 🗺️ Work Plan
 
 The plan below is the sequence the work actually followed, reconstructed from the repository and the deliverables. It is not a pre-agreed schedule.
 
@@ -89,7 +91,7 @@ The plan below is the sequence the work actually followed, reconstructed from th
 
 ---
 
-## 5. 🎯 Roles & Responsibilities
+## 🎯 Roles & Responsibilities
 
 | 👤 Member | 🛠️ Responsibility |
 | --- | --- |
@@ -102,7 +104,7 @@ The plan below is the sequence the work actually followed, reconstructed from th
 
 ---
 
-## 6. 📊 KPIs
+## 📊 KPIs
 
 Six headline measures summarise the whole dataset. All six are reproduced on the Excel executive dashboard, on the Power BI Key Insights page and on the live site, and every one is computed from the cleaned table.
 
@@ -130,13 +132,16 @@ Six headline measures summarise the whole dataset. All six are reproduced on the
 
 ---
 
-## 7. 👩‍🏫 Instructor
+## 👩‍🏫 Instructor
 
-**ENG / Fatimah Ehab Farouk**
+| | |
+| --- | --- |
+| 👩‍🏫 **Instructor** | **ENG / Fatimah Ehab Farouk** |
+| 🎓 **Programme** | Digital Egypt Pioneers Initiative (DEPI) · Round 5 · Junior Data Analyst · El Fayoum |
 
 ---
 
-## 8. 📂 Project Files
+## 📂 Project Files
 
 | | File | What it is |
 | --- | --- | --- |
