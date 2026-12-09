@@ -25,8 +25,7 @@ Four months of UK National Rail ticket sales: one row is one ticket and one jour
 | Where | What it holds |
 | --- | --- |
 | [`Raw_Data/`](Raw_Data) | `railway.csv`, the raw dataset (31,653 rows × 18 columns), and `railway_data_dictionary.csv`, its field-by-field dictionary |
-| [`Cleaned_Data/`](Cleaned_Data) | `railway_clean.csv`, the cleaned and enriched table the three dashboards read |
-| [`Code/`](Code) | `clean_data.ipynb`, the Python notebook: profiling, cleaning, feature engineering, validation and EDA |
+| [`Cleaned_Data/`](Cleaned_Data) | `railway_clean.csv`, the cleaned and enriched table the three dashboards read, and `clean_data.ipynb`, the Python notebook that produces it: profiling, cleaning, feature engineering, validation and EDA |
 | [`SQL/`](SQL) | The four T-SQL scripts of the SQL Server pipeline, run in order `01` → `04` |
 | [`Excel/`](Excel) | `1-UK_Train_Rides_Excel_Dashboard.xlsx`, the Excel executive dashboard |
 | [`Power_BI/`](Power_BI) | `2-UK_Train_Rides_PowerBI_Dashboard.pbix`, the five-page Power BI report |
@@ -37,7 +36,7 @@ Four months of UK National Rail ticket sales: one row is one ticket and one jour
 ## 🔁 How the pipeline runs end to end
 
 1. **Load.** [`SQL/01_schema_staging.sql`](SQL/01_schema_staging.sql) creates the staging table `stg_railway_raw` and bulk-loads the raw CSV into SQL Server. Change the path in the `BULK INSERT` to where `Raw_Data/railway.csv` sits on your machine.
-2. **Clean.** [`SQL/02_data_cleaning.sql`](SQL/02_data_cleaning.sql) trims and standardises the text, fixes the missing railcards, merges the duplicate delay reasons, normalises the Edinburgh naming, nulls out arrivals on cancelled journeys, fixes the overnight durations, removes the duplicate transaction IDs and adds the derived fields. It ends with the row count, delay category, cancelled row and Edinburgh name checks. [`Code/clean_data.ipynb`](Code/clean_data.ipynb) does the same work independently in Python and writes `railway_clean.csv`.
+2. **Clean.** [`SQL/02_data_cleaning.sql`](SQL/02_data_cleaning.sql) trims and standardises the text, fixes the missing railcards, merges the duplicate delay reasons, normalises the Edinburgh naming, nulls out arrivals on cancelled journeys, fixes the overnight durations, removes the duplicate transaction IDs and adds the derived fields. It ends with the row count, delay category, cancelled row and Edinburgh name checks. [`Cleaned_Data/clean_data.ipynb`](Cleaned_Data/clean_data.ipynb) does the same work independently in Python: it reads `../Raw_Data/railway.csv` and writes `railway_clean.csv` into its own folder.
 3. **Model.** [`SQL/03_star_schema_dwh.sql`](SQL/03_star_schema_dwh.sql) builds the four dimensions and the one fact table, and ends with an integrity check on rows and revenue.
 4. **Analyse and present.** [`SQL/04_analytics_queries.sql`](SQL/04_analytics_queries.sql) runs the twelve analytical queries; their results are what the Excel dashboard, the Power BI report, the Tableau story and the live site present.
 
@@ -73,7 +72,7 @@ Four months of UK National Rail ticket sales: one row is one ticket and one jour
 | --- | --- |
 | **Youssef Hamdy Mekhael Fared** | 🧭 Team management and coordination, the SQL pipeline (the four scripts in `SQL/`), the Excel dashboard, the demand and revenue forecasting model, the closing insights of the presentation, and the live presentation site. |
 | **Hassan Mahmoud Hassan Salem Hassan** | 📈 The Tableau story: the four story points and the operational view of delays, routes and refunds. |
-| **Bilal Ahmed Abdallah Al Sayed** | 🧹 Data cleaning and preprocessing in Python (`Code/clean_data.ipynb`), and the documentation of the problems the cleaning had to solve. |
+| **Bilal Ahmed Abdallah Al Sayed** | 🧹 Data cleaning and preprocessing in Python (`Cleaned_Data/clean_data.ipynb`), and the documentation of the problems the cleaning had to solve. |
 | **Ahmed Mahmoud Mohamed Fatouh** | 📊 The Power BI dashboard: star schema design, tables and DAX measures, and the five report pages. |
 | **Ahmed Mohamed Abdul Hakim Al Omari** | 📈 The Tableau story: the four story points and the operational view of delays, routes and refunds. |
 | **Habiba Eazzat Abdulrahman Mohammed** | 📊 The Power BI dashboard: star schema design, tables and DAX measures, and the five report pages. |
@@ -86,7 +85,7 @@ The sequence the work actually followed, reconstructed from the repository and t
 | --- | --- | --- |
 | 1 | 📥 Data acquisition: the raw UK rail ticket dataset with its field dictionary | `Raw_Data/` |
 | 2 | 🏗️ Staging: the raw CSV bulk-loaded into a staging table in SQL Server | `SQL/01_schema_staging.sql` |
-| 3 | 🧹 Cleaning and validation: every cleaning rule, the derived fields, then the checks | `SQL/02_data_cleaning.sql`, `Code/clean_data.ipynb` |
+| 3 | 🧹 Cleaning and validation: every cleaning rule, the derived fields, then the checks | `SQL/02_data_cleaning.sql`, `Cleaned_Data/clean_data.ipynb` |
 | 4 | 🧱 Modelling: four dimensions and one fact table, with an integrity check on rows and revenue | `SQL/03_star_schema_dwh.sql` |
 | 5 | 🔎 Analysis: twelve queries on revenue, channels, railcards, reliability, disruption causes, corridors, stations, refunds and growth | `SQL/04_analytics_queries.sql` |
 | 6 | 📈 Dashboards: the Excel executive dashboard, the five-page Power BI report, the four-point Tableau story | `Excel/`, `Power_BI/`, `Tableau/` |
