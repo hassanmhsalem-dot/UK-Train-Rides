@@ -148,17 +148,17 @@ Six headline measures summarise the whole dataset. All six are reproduced on the
 | 🖥️ | [Live presentation site](https://yhmdy4115-ops.github.io/uk-rail-sql-playground/) | The presentation: seven stations and a guided SQL playground on the cleaned data |
 | 🧩 | [Site source code](https://github.com/yhmdy4115-ops/uk-rail-sql-playground) | The site itself, with its SQLite copy of the cleaned table and the 13 presets |
 | 📄 | [`UK_National_Rail_Project_Documentation.pdf`](https://github.com/hassanmhsalem-dot/UK-Train-Rides/blob/main/UK_National_Rail_Project_Documentation.pdf) | The written documentation, 32 pages |
-| 🚆 | [`UK Train Rides/railway.csv`](https://github.com/hassanmhsalem-dot/UK-Train-Rides/blob/main/Raw_Data/railway.csv) | The raw dataset, 31,653 rows and 18 columns |
-| 📖 | [`UK Train Rides/railway_data_dictionary.csv`](https://github.com/hassanmhsalem-dot/UK-Train-Rides/blob/main/Raw_Data/railway_data_dictionary.csv) | Field-by-field dictionary for the raw file |
-| 🏗️ | [`SQL_Pipeline/01_schema_staging.sql`](https://github.com/hassanmhsalem-dot/UK-Train-Rides/blob/main/SQL/01_schema_staging.sql) | Staging table and the bulk load from the CSV |
-| 🧹 | [`SQL_Pipeline/02_data_cleaning.sql`](https://github.com/hassanmhsalem-dot/UK-Train-Rides/blob/main/SQL/02_data_cleaning.sql) | Every cleaning rule, the derived fields and the validation checks |
-| 🧱 | [`SQL_Pipeline/03_star_schema_dwh.sql`](https://github.com/hassanmhsalem-dot/UK-Train-Rides/blob/main/SQL/03_star_schema_dwh.sql) | The four dimensions, the fact table and the integrity check |
-| 🔎 | [`SQL_Pipeline/04_analytics_queries.sql`](https://github.com/hassanmhsalem-dot/UK-Train-Rides/blob/main/SQL/04_analytics_queries.sql) | The twelve analytical queries |
-| 🐍 | [`clean_data.ipynb`](https://github.com/hassanmhsalem-dot/UK-Train-Rides/blob/main/Cleaned_Data/clean_data.ipynb) | Python notebook: profiling, cleaning, feature engineering, validation and EDA |
-| ✨ | [`railway_clean.csv`](https://github.com/hassanmhsalem-dot/UK-Train-Rides/blob/main/Cleaned_Data/railway_clean.csv) | The cleaned and enriched table the dashboards read |
-| 📗 | [`1-UK_Train_Rides_Excel_Dashboard.xlsx`](https://github.com/hassanmhsalem-dot/UK-Train-Rides/blob/main/Excel/1-UK_Train_Rides_Excel_Dashboard.xlsx) | The Excel executive dashboard |
-| 📊 | [`2-UK_Train_Rides_PowerBI_Dashboard.pbix`](https://github.com/hassanmhsalem-dot/UK-Train-Rides/blob/main/Power_BI/2-UK_Train_Rides_PowerBI_Dashboard.pbix) | The Power BI report |
-| 📈 | [`3-UK_Train_Rides_Tableau_Dashboard.twbx`](https://github.com/hassanmhsalem-dot/UK-Train-Rides/blob/main/Tableau/3-UK_Train_Rides_Tableau_Dashboard.twbx) | The Tableau story |
+| 🚆 | [`Raw_Data/railway.csv`](https://github.com/hassanmhsalem-dot/UK-Train-Rides/blob/main/Raw_Data/railway.csv) | The raw dataset, 31,653 rows and 18 columns |
+| 📖 | [`Raw_Data/railway_data_dictionary.csv`](https://github.com/hassanmhsalem-dot/UK-Train-Rides/blob/main/Raw_Data/railway_data_dictionary.csv) | Field-by-field dictionary for the raw file |
+| 🏗️ | [`SQL/01_schema_staging.sql`](https://github.com/hassanmhsalem-dot/UK-Train-Rides/blob/main/SQL/01_schema_staging.sql) | Staging table and the bulk load from the CSV |
+| 🧹 | [`SQL/02_data_cleaning.sql`](https://github.com/hassanmhsalem-dot/UK-Train-Rides/blob/main/SQL/02_data_cleaning.sql) | Every cleaning rule, the derived fields and the validation checks |
+| 🧱 | [`SQL/03_star_schema_dwh.sql`](https://github.com/hassanmhsalem-dot/UK-Train-Rides/blob/main/SQL/03_star_schema_dwh.sql) | The four dimensions, the fact table and the integrity check |
+| 🔎 | [`SQL/04_analytics_queries.sql`](https://github.com/hassanmhsalem-dot/UK-Train-Rides/blob/main/SQL/04_analytics_queries.sql) | The twelve analytical queries |
+| 🐍 | [`Cleaned_Data/clean_data.ipynb`](https://github.com/hassanmhsalem-dot/UK-Train-Rides/blob/main/Cleaned_Data/clean_data.ipynb) | Python notebook: profiling, cleaning, feature engineering, validation and EDA |
+| ✨ | [`Cleaned_Data/railway_clean.csv`](https://github.com/hassanmhsalem-dot/UK-Train-Rides/blob/main/Cleaned_Data/railway_clean.csv) | The cleaned and enriched table the dashboards read |
+| 📗 | [`Excel/1-UK_Train_Rides_Excel_Dashboard.xlsx`](https://github.com/hassanmhsalem-dot/UK-Train-Rides/blob/main/Excel/1-UK_Train_Rides_Excel_Dashboard.xlsx) | The Excel executive dashboard |
+| 📊 | [`Power_BI/2-UK_Train_Rides_PowerBI_Dashboard.pbix`](https://github.com/hassanmhsalem-dot/UK-Train-Rides/blob/main/Power_BI/2-UK_Train_Rides_PowerBI_Dashboard.pbix) | The Power BI report |
+| 📈 | [`Tableau/3-UK_Train_Rides_Tableau_Dashboard.twbx`](https://github.com/hassanmhsalem-dot/UK-Train-Rides/blob/main/Tableau/3-UK_Train_Rides_Tableau_Dashboard.twbx) | The Tableau story |
 | 🧭 | [`UK_National_Rail_Star_Schema_ERD.drawio`](https://github.com/hassanmhsalem-dot/UK-Train-Rides/blob/main/UK_National_Rail_Star_Schema_ERD.drawio) | The star schema as an editable diagram |
 | 🎤 | [`UK_National_Rail_Project_Presentation.pptx`](https://github.com/hassanmhsalem-dot/UK-Train-Rides/blob/main/UK_National_Rail_Project_Presentation.pptx) | The backup deck. The live site is the presentation |
 | 📝 | `README.md` | This file |
