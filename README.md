@@ -1,5 +1,18 @@
 <div align="center">
 
+## [▶ الموقع الحي · Open the live site](https://yhmdy4115-ops.github.io/uk-rail-sql-playground/)
+
+[![UK National Rail Rides: the live presentation site](site-preview.png)](https://yhmdy4115-ops.github.io/uk-rail-sql-playground/)
+
+The presentation is a live site, not a slide deck: the team's stations from Start to Close, plus a guided SQL playground that runs real queries on the cleaned table.
+Everything runs in the browser: the data, the charts and the SQL load with the page, with no install and no server.
+
+</div>
+
+---
+
+<div align="center">
+
 # 🚆 UK National Rail Rides
 
 **DEPI Round 5 · Junior Data Analyst · El Fayoum**
