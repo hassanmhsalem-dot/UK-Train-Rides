@@ -1,0 +1,20 @@
+name: import-docs
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Copy the site folder into docs/
+        run: |
+          git clone --depth 1 -q https://github.com/yhmdy4115-ops/uk-rail-sql-playground.git /tmp/src
+          test -f /tmp/src/docs/index.html
+          cp -a /tmp/src/docs ./docs
+          echo "files: $(find docs -type f | wc -l)"
+          git config user.name "Youssef Hamdy"
+          git config user.email "yhmdy4115@gmail.com"
+          git add docs
+          git commit -m "Add the live site under docs/ for GitHub Pages"
+          git push origin HEAD:main
