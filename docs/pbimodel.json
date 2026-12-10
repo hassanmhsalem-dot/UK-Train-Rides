@@ -1,0 +1,817 @@
+{
+ "tables": [
+  {
+   "name": "Fact_Rides",
+   "columns": [
+    "Transaction ID",
+    "Time of Purchase",
+    "Purchase Type",
+    "Payment Method",
+    "Railcard",
+    "Ticket Class",
+    "Ticket Type",
+    "Departure Station",
+    "Arrival Destination",
+    "Departure Time",
+    "Arrival Time",
+    "Actual Arrival Time",
+    "Journey Status",
+    "Reason for Delay",
+    "Refund Request",
+    "Scheduled Departure Datetime",
+    "Scheduled Arrival Datetime",
+    "Actual Arrival Datetime",
+    "Delay (Minutes)",
+    "Is Delay Anomaly",
+    "Journey Duration (Minutes)",
+    "Days in Advance",
+    "Journey Route",
+    "Departure Hour",
+    "Route Short",
+    "Month",
+    "Month Number",
+    "Delay Bucket",
+    "Delay Bucket Order"
+   ],
+   "total_columns": 33,
+   "x": 0,
+   "y": 0,
+   "w": 234,
+   "h": 471.2702966151233
+  },
+  {
+   "name": "Dim_Date",
+   "columns": [
+    "Date",
+    "Year",
+    "Month Number",
+    "Month",
+    "Day Name",
+    "Month Year",
+    "Day Number",
+    "Year-Month"
+   ],
+   "total_columns": 9,
+   "x": 290.0630414112072,
+   "y": 494.59348893133574,
+   "w": 234,
+   "h": 369.26522376006426
+  },
+  {
+   "name": "_Measures",
+   "columns": [],
+   "total_columns": 1,
+   "x": 776.2652237600643,
+   "y": 270.8217489629062,
+   "w": 234,
+   "h": 582.735671120218
+  },
+  {
+   "name": "Dim_Station",
+   "columns": [
+    "Station"
+   ],
+   "total_columns": 2,
+   "x": 978.602177209156,
+   "y": 19.42869847723489,
+   "w": 234,
+   "h": 200
+  }
+ ],
+ "relationships": [
+  {
+   "from": "Fact_Rides",
+   "fromCol": "Departure Station",
+   "fromCard": "many",
+   "to": "Dim_Station",
+   "toCol": "Station",
+   "toCard": "one",
+   "direction": "single",
+   "active": true
+  },
+  {
+   "from": "Fact_Rides",
+   "fromCol": "Arrival Destination",
+   "fromCard": "many",
+   "to": "Dim_Station",
+   "toCol": "Station",
+   "toCard": "one",
+   "direction": "single",
+   "active": false
+  },
+  {
+   "from": "Fact_Rides",
+   "fromCol": "Date of Journey",
+   "fromCard": "many",
+   "to": "Dim_Date",
+   "toCol": "Date",
+   "toCard": "one",
+   "direction": "single",
+   "active": true
+  },
+  {
+   "from": "Fact_Rides",
+   "fromCol": "Date of Purchase",
+   "fromCard": "many",
+   "to": "Dim_Date",
+   "toCol": "Date",
+   "toCard": "one",
+   "direction": "single",
+   "active": false
+  }
+ ],
+ "measures": [
+  {
+   "table": "_Measures",
+   "name": "Active Days",
+   "expr": "DISTINCTCOUNT(Fact_Rides[Date of Journey])",
+   "folder": "Time Intelligence",
+   "hidden": false,
+   "pages": []
+  },
+  {
+   "table": "_Measures",
+   "name": "Avg Daily Revenue",
+   "expr": "DIVIDE([Total Revenue], [Active Days])",
+   "folder": "Time Intelligence",
+   "hidden": false,
+   "pages": [
+    "Revenue & Routes"
+   ]
+  },
+  {
+   "table": "_Measures",
+   "name": "Avg Daily Rides",
+   "expr": "DIVIDE([Total Rides], [Active Days])",
+   "folder": "Time Intelligence",
+   "hidden": false,
+   "pages": []
+  },
+  {
+   "table": "_Measures",
+   "name": "Avg Days in Advance",
+   "expr": "AVERAGE(Fact_Rides[Days in Advance])",
+   "folder": "Booking",
+   "hidden": false,
+   "pages": [
+    "Overview"
+   ]
+  },
+  {
+   "table": "_Measures",
+   "name": "Avg Delay (Min)",
+   "expr": "\nCALCULATE(\n    AVERAGE(Fact_Rides[Delay (Minutes)]),\n    Fact_Rides[Journey Status] = \"Delayed\",\n    Fact_Rides[Is Delay Anomaly] = FALSE()\n)",
+   "folder": "Performance",
+   "hidden": false,
+   "pages": []
+  },
+  {
+   "table": "_Measures",
+   "name": "Avg Price Online",
+   "expr": "\nCALCULATE([Avg Ticket Price], Fact_Rides[Purchase Type] = \"Online\")",
+   "folder": "Booking",
+   "hidden": false,
+   "pages": []
+  },
+  {
+   "table": "_Measures",
+   "name": "Avg Price Station",
+   "expr": "\nCALCULATE([Avg Ticket Price], Fact_Rides[Purchase Type] = \"Station\")",
+   "folder": "Booking",
+   "hidden": false,
+   "pages": []
+  },
+  {
+   "table": "_Measures",
+   "name": "Avg Ticket Price",
+   "expr": "DIVIDE([Total Revenue], [Total Rides])",
+   "folder": "Core",
+   "hidden": false,
+   "pages": [
+    "Tickets & Customers",
+    "Revenue & Routes"
+   ]
+  },
+  {
+   "table": "_Measures",
+   "name": "Best Day Color",
+   "expr": "\nVAR MaxVal =\n    MAXX(ALLSELECTED(Dim_Date[Day Name]), [Avg Daily Revenue])\nRETURN\n    IF([Avg Daily Revenue] = MaxVal, \"#FFFFFF\", \"#40BBED\")",
+   "folder": "",
+   "hidden": false,
+   "pages": []
+  },
+  {
+   "table": "_Measures",
+   "name": "Cancelled %",
+   "expr": "DIVIDE([Cancelled Rides], [Total Rides])",
+   "folder": "Performance",
+   "hidden": false,
+   "pages": [
+    " Performance & Refunds"
+   ]
+  },
+  {
+   "table": "_Measures",
+   "name": "Cancelled Revenue",
+   "expr": "\nCALCULATE([Total Revenue], Fact_Rides[Journey Status] = \"Cancelled\")",
+   "folder": "Refunds",
+   "hidden": false,
+   "pages": []
+  },
+  {
+   "table": "_Measures",
+   "name": "Cancelled Rides",
+   "expr": "\nCALCULATE([Total Rides], Fact_Rides[Journey Status] = \"Cancelled\")",
+   "folder": "Performance",
+   "hidden": false,
+   "pages": [
+    " Performance & Refunds"
+   ]
+  },
+  {
+   "table": "_Measures",
+   "name": "Cumulative Revenue",
+   "expr": "\nIF(\n    ISBLANK([Total Revenue]),\n    BLANK(),\n    CALCULATE(\n        [Total Revenue],\n        FILTER(ALL('Dim_Date'[Date]), 'Dim_Date'[Date] <= MAX('Dim_Date'[Date]))\n    )\n)",
+   "folder": "Time Intelligence",
+   "hidden": false,
+   "pages": []
+  },
+  {
+   "table": "_Measures",
+   "name": "Daily Revenue Title",
+   "expr": "\nVAR days = DISTINCTCOUNT(Fact_Rides[Date of Journey])\nRETURN\n    \"Daily revenue: \" & FORMAT([Total Revenue], \"£#,##0\")\n        & \" over \" & days & \" days (avg \"\n        & FORMAT(DIVIDE([Total Revenue], days), \"£#,##0\") & \" per day)\"",
+   "folder": "",
+   "hidden": false,
+   "pages": [
+    "Revenue & Routes"
+   ]
+  },
+  {
+   "table": "_Measures",
+   "name": "Delay Bar Color",
+   "expr": "\nIF (\n    [Delay Bucket Rides] = MAXX ( ALLSELECTED ( Fact_Rides[Delay Bucket] ), [Delay Bucket Rides] ),\n    \"#F2B134\",\n    \"#B8861F\"\n)",
+   "folder": "Title Customers",
+   "hidden": false,
+   "pages": []
+  },
+  {
+   "table": "_Measures",
+   "name": "Delay Bucket Rides",
+   "expr": "\nCALCULATE (\n    [Total Rides],\n    Fact_Rides[Journey Status] = \"Delayed\",\n    Fact_Rides[Delay (Minutes)] > 0\n)",
+   "folder": "Performance",
+   "hidden": false,
+   "pages": [
+    " Performance & Refunds"
+   ]
+  },
+  {
+   "table": "_Measures",
+   "name": "Delay Label",
+   "expr": "\nFORMAT ( [Delay Bucket Rides], \"#,0\", \"en-US\" ) & \" (\" & FORMAT ( [Delay Share], \"0%\", \"en-US\" ) & \")\"",
+   "folder": "Title Customers",
+   "hidden": false,
+   "pages": []
+  },
+  {
+   "table": "_Measures",
+   "name": "Delay Share",
+   "expr": "\nDIVIDE (\n    [Delay Bucket Rides],\n    CALCULATE ( [Delay Bucket Rides], ALLSELECTED ( Fact_Rides[Delay Bucket] ) )\n)",
+   "folder": "Performance",
+   "hidden": false,
+   "pages": [
+    " Performance & Refunds"
+   ]
+  },
+  {
+   "table": "_Measures",
+   "name": "Delayed %",
+   "expr": "DIVIDE([Delayed Rides], [Total Rides])",
+   "folder": "Performance",
+   "hidden": false,
+   "pages": [
+    " Performance & Refunds"
+   ]
+  },
+  {
+   "table": "_Measures",
+   "name": "Delayed Rides",
+   "expr": "\nCALCULATE([Total Rides], Fact_Rides[Journey Status] = \"Delayed\")",
+   "folder": "Performance",
+   "hidden": false,
+   "pages": [
+    " Performance & Refunds"
+   ]
+  },
+  {
+   "table": "_Measures",
+   "name": "Disrupted %",
+   "expr": "\nDIVIDE ( [Disrupted Rides], [Total Rides] )",
+   "folder": "Performance",
+   "hidden": false,
+   "pages": [
+    " Performance & Refunds"
+   ]
+  },
+  {
+   "table": "_Measures",
+   "name": "Disrupted Rides",
+   "expr": "[Delayed Rides] + [Cancelled Rides]",
+   "folder": "Performance",
+   "hidden": false,
+   "pages": [
+    " Performance & Refunds"
+   ]
+  },
+  {
+   "table": "_Measures",
+   "name": "Disruption %",
+   "expr": "DIVIDE([Disrupted Rides], [Total Rides])",
+   "folder": "Performance",
+   "hidden": false,
+   "pages": []
+  },
+  {
+   "table": "_Measures",
+   "name": "Early Booking %",
+   "expr": "\nDIVIDE(\n    CALCULATE(\n        COUNTROWS(Fact_Rides),\n        Fact_Rides[Days in Advance] >= 7\n    ),\n    COUNTROWS(Fact_Rides),\n    0\n)",
+   "folder": "Booking",
+   "hidden": false,
+   "pages": [
+    "Overview"
+   ]
+  },
+  {
+   "table": "_Measures",
+   "name": "First Class Revenue",
+   "expr": "\nCALCULATE([Total Revenue], Fact_Rides[Ticket Class] = \"First Class\")",
+   "folder": "Ticket Class",
+   "hidden": false,
+   "pages": []
+  },
+  {
+   "table": "_Measures",
+   "name": "First Class Rides",
+   "expr": "\nCALCULATE([Total Rides], Fact_Rides[Ticket Class] = \"First Class\")",
+   "folder": "Ticket Class",
+   "hidden": false,
+   "pages": []
+  },
+  {
+   "table": "_Measures",
+   "name": "First Class Share %",
+   "expr": "DIVIDE([First Class Rides], [Total Rides])",
+   "folder": "Ticket Class",
+   "hidden": false,
+   "pages": []
+  },
+  {
+   "table": "_Measures",
+   "name": "Hour Bar Color",
+   "expr": "\nIF(\n    SELECTEDVALUE(Fact_Rides[Departure Hour]) IN {6, 7, 8, 16, 17, 18},\n    \"#40BBED\",\n    \"#1F6FB2\"\n)",
+   "folder": "Title Customers",
+   "hidden": false,
+   "pages": [
+    "Tickets & Customers"
+   ]
+  },
+  {
+   "table": "_Measures",
+   "name": "Max Days in Advance",
+   "expr": "MAX(Fact_Rides[Days in Advance])",
+   "folder": "Booking",
+   "hidden": false,
+   "pages": [
+    "Overview"
+   ]
+  },
+  {
+   "table": "_Measures",
+   "name": "Median Delay",
+   "expr": "\nMEDIANX (\n    FILTER (\n        Fact_Rides,\n        Fact_Rides[Journey Status] = \"Delayed\" && Fact_Rides[Delay (Minutes)] > 0\n    ),\n    Fact_Rides[Delay (Minutes)]\n)",
+   "folder": "Performance",
+   "hidden": false,
+   "pages": [
+    " Performance & Refunds"
+   ]
+  },
+  {
+   "table": "_Measures",
+   "name": "On Time %",
+   "expr": "DIVIDE([On Time Rides], [Total Rides])",
+   "folder": "Performance",
+   "hidden": false,
+   "pages": [
+    "Overview",
+    " Performance & Refunds"
+   ]
+  },
+  {
+   "table": "_Measures",
+   "name": "On Time Rides",
+   "expr": "\nCALCULATE([Total Rides], Fact_Rides[Journey Status] = \"On Time\")",
+   "folder": "Performance",
+   "hidden": false,
+   "pages": []
+  },
+  {
+   "table": "_Measures",
+   "name": "Online Rides",
+   "expr": "\nCALCULATE([Total Rides], Fact_Rides[Purchase Type] = \"Online\")",
+   "folder": "Booking",
+   "hidden": false,
+   "pages": []
+  },
+  {
+   "table": "_Measures",
+   "name": "Online Share %",
+   "expr": "DIVIDE([Online Rides], [Total Rides])",
+   "folder": "Booking",
+   "hidden": false,
+   "pages": [
+    "Tickets & Customers"
+   ]
+  },
+  {
+   "table": "_Measures",
+   "name": "Peak Hour",
+   "expr": "\nMAXX(TOPN(1, ALL(Fact_Rides[Departure Hour]), [Total Rides], DESC), Fact_Rides[Departure Hour])",
+   "folder": "Booking",
+   "hidden": false,
+   "pages": []
+  },
+  {
+   "table": "_Measures",
+   "name": "Peak Hour Rides",
+   "expr": "\nMAXX(TOPN(1, ALL(Fact_Rides[Departure Hour]), [Total Rides], DESC), [Total Rides])",
+   "folder": "Booking",
+   "hidden": false,
+   "pages": []
+  },
+  {
+   "table": "_Measures",
+   "name": "Railcard Rides",
+   "expr": "\nCALCULATE([Total Rides], Fact_Rides[Railcard] <> \"None\")",
+   "folder": "Customers",
+   "hidden": false,
+   "pages": []
+  },
+  {
+   "table": "_Measures",
+   "name": "Railcard Usage %",
+   "expr": "DIVIDE([Railcard Rides], [Total Rides])",
+   "folder": "Customers",
+   "hidden": false,
+   "pages": [
+    "Tickets & Customers"
+   ]
+  },
+  {
+   "table": "_Measures",
+   "name": "Refund Rate",
+   "expr": "DIVIDE([Refund Requests], [Total Rides])",
+   "folder": "Refunds",
+   "hidden": false,
+   "pages": [
+    " Performance & Refunds"
+   ]
+  },
+  {
+   "table": "_Measures",
+   "name": "Refund Rate (Disrupted)",
+   "expr": "\nDIVIDE(\n    CALCULATE(\n        [Refund Requests],\n        Fact_Rides[Journey Status] IN {\"Delayed\", \"Cancelled\"}\n    ),\n    [Disrupted Rides]\n)",
+   "folder": "Refunds",
+   "hidden": false,
+   "pages": [
+    " Performance & Refunds"
+   ]
+  },
+  {
+   "table": "_Measures",
+   "name": "Refund Requests",
+   "expr": "\nCALCULATE([Total Rides], Fact_Rides[Refund Request] = \"Yes\")",
+   "folder": "Refunds",
+   "hidden": false,
+   "pages": [
+    " Performance & Refunds"
+   ]
+  },
+  {
+   "table": "_Measures",
+   "name": "Revenue 7D Avg",
+   "expr": "\nAVERAGEX(\n    DATESINPERIOD('Dim_Date'[Date], MAX('Dim_Date'[Date]), -7, DAY),\n    [Total Revenue]\n)",
+   "folder": "Refunds",
+   "hidden": false,
+   "pages": [
+    "Revenue & Routes"
+   ]
+  },
+  {
+   "table": "_Measures",
+   "name": "Revenue Arriving",
+   "expr": "\nCALCULATE([Total Revenue], USERELATIONSHIP(Dim_Station[Station], Fact_Rides[Arrival Destination]))",
+   "folder": "Stations",
+   "hidden": false,
+   "pages": []
+  },
+  {
+   "table": "_Measures",
+   "name": "Revenue Departing",
+   "expr": "\nCALCULATE([Total Revenue], USERELATIONSHIP(Dim_Station[Station], Fact_Rides[Departure Station]))",
+   "folder": "Stations",
+   "hidden": false,
+   "pages": []
+  },
+  {
+   "table": "_Measures",
+   "name": "Revenue MoM %",
+   "expr": "\nIF(\n    ISBLANK([Total Revenue]) || NOT HASONEVALUE(Dim_Date[Year-Month]),\n    BLANK(),\n    DIVIDE([Total Revenue] - [Revenue Previous Month], [Revenue Previous Month])\n)",
+   "folder": "Time Intelligence",
+   "hidden": false,
+   "pages": []
+  },
+  {
+   "table": "_Measures",
+   "name": "Revenue Previous Month",
+   "expr": "\nIF(\n    ISBLANK([Total Revenue]) || NOT HASONEVALUE(Dim_Date[Year-Month]),\n    BLANK(),\n    CALCULATE([Total Revenue], DATEADD(Dim_Date[Date], -1, MONTH))\n)",
+   "folder": "Time Intelligence",
+   "hidden": false,
+   "pages": []
+  },
+  {
+   "table": "_Measures",
+   "name": "Revenue Share %",
+   "expr": "\nDIVIDE([Total Revenue], CALCULATE([Total Revenue], ALLSELECTED(Fact_Rides)))",
+   "folder": "Routes",
+   "hidden": false,
+   "pages": []
+  },
+  {
+   "table": "_Measures",
+   "name": "Revenue by Purchase Date",
+   "expr": "\nCALCULATE(\n    [Total Revenue],\n    USERELATIONSHIP('Dim_Date'[Date], Fact_Rides[Date of Purchase])\n)",
+   "folder": "Booking",
+   "hidden": false,
+   "pages": []
+  },
+  {
+   "table": "_Measures",
+   "name": "Rides 7D Avg",
+   "expr": "\nAVERAGEX(\n    DATESINPERIOD('Dim_Date'[Date], MAX('Dim_Date'[Date]), -7, DAY),\n    [Total Rides]\n)",
+   "folder": "Time Intelligence",
+   "hidden": false,
+   "pages": []
+  },
+  {
+   "table": "_Measures",
+   "name": "Rides Arriving",
+   "expr": "\nCALCULATE([Total Rides], USERELATIONSHIP(Dim_Station[Station], Fact_Rides[Arrival Destination]))",
+   "folder": "Stations",
+   "hidden": false,
+   "pages": []
+  },
+  {
+   "table": "_Measures",
+   "name": "Rides Departing",
+   "expr": "\nCALCULATE([Total Rides], USERELATIONSHIP(Dim_Station[Station], Fact_Rides[Departure Station]))",
+   "folder": "Stations",
+   "hidden": false,
+   "pages": []
+  },
+  {
+   "table": "_Measures",
+   "name": "Rides MoM %",
+   "expr": "\nIF(\n    ISBLANK([Total Rides]) || NOT HASONEVALUE(Dim_Date[Year-Month]),\n    BLANK(),\n    DIVIDE([Total Rides] - [Rides Previous Month], [Rides Previous Month])\n)",
+   "folder": "Time Intelligence",
+   "hidden": false,
+   "pages": []
+  },
+  {
+   "table": "_Measures",
+   "name": "Rides Previous Month",
+   "expr": "\nCALCULATE([Total Rides], DATEADD('Dim_Date'[Date], -1, MONTH))",
+   "folder": "Time Intelligence",
+   "hidden": false,
+   "pages": []
+  },
+  {
+   "table": "_Measures",
+   "name": "Route Bar Color",
+   "expr": "\nIF ( [Disrupted %] >= 0.5, \"#FF5A6A\", \"#1F6FB2\" )",
+   "folder": "Performance",
+   "hidden": false,
+   "pages": []
+  },
+  {
+   "table": "_Measures",
+   "name": "Route Rank",
+   "expr": "\nRANKX(ALL(Fact_Rides[Journey Route]), [Total Revenue], , DESC, DENSE)",
+   "folder": "Routes",
+   "hidden": false,
+   "pages": []
+  },
+  {
+   "table": "_Measures",
+   "name": "Same-Day Booking %",
+   "expr": "\nDIVIDE(\n    CALCULATE(\n        COUNTROWS(Fact_Rides),\n        Fact_Rides[Days in Advance] = 0\n    ),\n    COUNTROWS(Fact_Rides),\n    0\n)",
+   "folder": "Booking",
+   "hidden": false,
+   "pages": [
+    "Overview"
+   ]
+  },
+  {
+   "table": "_Measures",
+   "name": "Standard Revenue",
+   "expr": "\nCALCULATE([Total Revenue], Fact_Rides[Ticket Class] = \"Standard\")",
+   "folder": "Ticket Class",
+   "hidden": false,
+   "pages": []
+  },
+  {
+   "table": "_Measures",
+   "name": "Standard Rides",
+   "expr": "\nCALCULATE([Total Rides], Fact_Rides[Ticket Class] = \"Standard\")",
+   "folder": "Ticket Class",
+   "hidden": false,
+   "pages": []
+  },
+  {
+   "table": "_Measures",
+   "name": "Tickets Purchased",
+   "expr": "\nCALCULATE(\n    [Total Rides],\n    USERELATIONSHIP('Dim_Date'[Date], Fact_Rides[Date of Purchase])\n)",
+   "folder": "Booking",
+   "hidden": false,
+   "pages": []
+  },
+  {
+   "table": "_Measures",
+   "name": "Title Channel",
+   "expr": "\n\"Station tickets cost \" & FORMAT([Avg Price Station], \"£0.00\", \"en-US\") &\n\" vs \" & FORMAT([Avg Price Online], \"£0.00\", \"en-US\") & \" online\"",
+   "folder": "Title Customers",
+   "hidden": false,
+   "pages": []
+  },
+  {
+   "table": "_Measures",
+   "name": "Title Delay",
+   "expr": "\n\"Most delays last \" &\nSUBSTITUTE (\n    MAXX ( TOPN ( 1, ALLSELECTED ( Fact_Rides[Delay Bucket] ), [Delay Bucket Rides] ), Fact_Rides[Delay Bucket] ),\n    \" min\", \"\"\n) &\n\" minutes (median \" & FORMAT ( [Median Delay], \"0\", \"en-US\" ) & \" min)\"",
+   "folder": "Title Customers",
+   "hidden": false,
+   "pages": []
+  },
+  {
+   "table": "_Measures",
+   "name": "Title Hours",
+   "expr": "\n\"Peak hour: \" & FORMAT([Peak Hour], \"00\", \"en-US\") & \":00 with \" &\nFORMAT([Peak Hour Rides], \"#,0\", \"en-US\") & \" tickets  |  rush hours at 06–08 and 16–18\"",
+   "folder": "Title Customers",
+   "hidden": false,
+   "pages": [
+    "Tickets & Customers"
+   ]
+  },
+  {
+   "table": "_Measures",
+   "name": "Title Monthly",
+   "expr": "\nVAR T =\n    ADDCOLUMNS ( ALLSELECTED ( Fact_Rides[Month] ), \"@v\", [On Time %] )\nRETURN\n    \"On-time rate stays between \" & FORMAT ( MINX ( T, [@v] ), \"0.0%\", \"en-US\" ) &\n    \" and \" & FORMAT ( MAXX ( T, [@v] ), \"0.0%\", \"en-US\" ) & \" every month\"",
+   "folder": "Title Customers",
+   "hidden": false,
+   "pages": []
+  },
+  {
+   "table": "_Measures",
+   "name": "Title Reasons",
+   "expr": "\n[Top Delay Reason] & \" causes the most delays (\" &\nFORMAT(MAXX(TOPN(1, ALL(Fact_Rides[Reason for Delay]), [Delayed Rides], DESC), [Delayed Rides]), \"#,0\", \"en-US\") &\n\"); \" & [Top Cancel Reason] & \" the most cancellations (\" &\nFORMAT(MAXX(TOPN(1, ALL(Fact_Rides[Reason for Delay]), [Cancelled Rides], DESC), [Cancelled Rides]), \"#,0\", \"en-US\") & \")\"",
+   "folder": "Title Customers",
+   "hidden": false,
+   "pages": []
+  },
+  {
+   "table": "_Measures",
+   "name": "Title Refunds",
+   "expr": "\nFORMAT ( CALCULATE ( [Refund Rate], Fact_Rides[Journey Status] = \"Cancelled\" ), \"0.0%\", \"en-US\" ) &\n\" of cancelled and \" &\nFORMAT ( CALCULATE ( [Refund Rate], Fact_Rides[Journey Status] = \"Delayed\" ), \"0.0%\", \"en-US\" ) &\n\" of delayed trips ask for a refund\"",
+   "folder": "Title Customers",
+   "hidden": false,
+   "pages": []
+  },
+  {
+   "table": "_Measures",
+   "name": "Title Routes",
+   "expr": "\n[Worst Route] & \": \" & FORMAT ( [Worst Route %], \"0%\", \"en-US\" ) & \" of trips disrupted\"",
+   "folder": "Title Customers",
+   "hidden": false,
+   "pages": []
+  },
+  {
+   "table": "_Measures",
+   "name": "Title Status",
+   "expr": "\nFORMAT([On Time %], \"0.0%\", \"en-US\") & \" of journeys run on time\"",
+   "folder": "Title Customers",
+   "hidden": false,
+   "pages": []
+  },
+  {
+   "table": "_Measures",
+   "name": "Title Ticket Type",
+   "expr": "\nVAR t = [Top Ticket Type]\nVAR r = CALCULATE([Total Rides], Fact_Rides[Ticket Type] = t)\nVAR v = CALCULATE([Total Revenue], Fact_Rides[Ticket Type] = t)\nRETURN\nt & \" is \" &\nFORMAT(DIVIDE(r, CALCULATE([Total Rides], ALL(Fact_Rides[Ticket Type]))), \"0.0%\", \"en-US\") &\n\" of tickets but \" &\nFORMAT(DIVIDE(v, CALCULATE([Total Revenue], ALL(Fact_Rides[Ticket Type]))), \"0.0%\", \"en-US\") &\n\" of revenue\"",
+   "folder": "Title Customers",
+   "hidden": false,
+   "pages": [
+    "Tickets & Customers"
+   ]
+  },
+  {
+   "table": "_Measures",
+   "name": "Top Cancel Reason",
+   "expr": "\nMAXX(TOPN(1, ALL(Fact_Rides[Reason for Delay]), [Cancelled Rides], DESC), Fact_Rides[Reason for Delay])",
+   "folder": "Title Customers",
+   "hidden": false,
+   "pages": []
+  },
+  {
+   "table": "_Measures",
+   "name": "Top Delay Reason",
+   "expr": "\nMAXX(TOPN(1, ALL(Fact_Rides[Reason for Delay]), [Delayed Rides], DESC), Fact_Rides[Reason for Delay])",
+   "folder": "Performance",
+   "hidden": false,
+   "pages": []
+  },
+  {
+   "table": "_Measures",
+   "name": "Top Routes Title",
+   "expr": "\nVAR RouteRev =\n    ADDCOLUMNS(\n        ALL(Fact_Rides[Journey Route]),\n        \"Rev\", [Total Revenue]\n    )\nVAR Top1 = TOPN(1, RouteRev, [Rev], DESC)\nVAR TopName = MAXX(Top1, Fact_Rides[Journey Route])\nVAR TopRev = MAXX(Top1, [Rev])\nVAR AllRev = CALCULATE([Total Revenue], REMOVEFILTERS(Fact_Rides[Journey Route]))\nRETURN\n    \"Top 10 routes  |  \" & SUBSTITUTE(TopName, \" -> \", \" → \")\n        & \" alone brings \" & FORMAT(DIVIDE(TopRev, AllRev), \"0.0%\")",
+   "folder": "Title Customers",
+   "hidden": false,
+   "pages": [
+    "Revenue & Routes"
+   ]
+  },
+  {
+   "table": "_Measures",
+   "name": "Top Ticket Type",
+   "expr": "\nMAXX(TOPN(1, ALL(Fact_Rides[Ticket Type]), [Total Rides], DESC), Fact_Rides[Ticket Type])",
+   "folder": "Title Customers",
+   "hidden": false,
+   "pages": []
+  },
+  {
+   "table": "_Measures",
+   "name": "Total Revenue",
+   "expr": "SUM(Fact_Rides[Price])",
+   "folder": "Core",
+   "hidden": false,
+   "pages": [
+    "Overview",
+    "Tickets & Customers",
+    " Performance & Refunds",
+    "Revenue & Routes"
+   ]
+  },
+  {
+   "table": "_Measures",
+   "name": "Total Rides",
+   "expr": "COUNTROWS(Fact_Rides)",
+   "folder": "Core",
+   "hidden": false,
+   "pages": [
+    "Tickets & Customers",
+    " Performance & Refunds"
+   ]
+  },
+  {
+   "table": "_Measures",
+   "name": "Total Tickets",
+   "expr": "COUNTROWS(Fact_Rides)",
+   "folder": "Title Customers",
+   "hidden": false,
+   "pages": [
+    "Overview",
+    "Tickets & Customers",
+    "Revenue & Routes"
+   ]
+  },
+  {
+   "table": "_Measures",
+   "name": "Worst Route",
+   "expr": "",
+   "folder": "Title Customers",
+   "hidden": false,
+   "pages": []
+  },
+  {
+   "table": "_Measures",
+   "name": "Worst Route %",
+   "expr": "\nVAR Eligible =\n    FILTER ( ALL ( Fact_Rides[Route Short] ), [Total Rides] >= 300 )\nRETURN\n    MAXX ( TOPN ( 1, Eligible, [Disrupted %], DESC ), [Disrupted %] )",
+   "folder": "Title Customers",
+   "hidden": false,
+   "pages": []
+  }
+ ],
+ "page_order": [
+  "Overview",
+  "Forecast",
+  "Tickets & Customers",
+  " Performance & Refunds",
+  "Revenue & Routes"
+ ],
+ "hidden_relationships": 4
+}

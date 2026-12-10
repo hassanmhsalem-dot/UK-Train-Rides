@@ -1,0 +1,1219 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UK rail data story - DEPI Round 5</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0B172F">
+<link rel="stylesheet" href="site.css?v=ca1739de">
+<link rel="stylesheet" href="shell.css?v=da49f0ab">
+<style>
+#st-handled .widget{margin:0;height:0}
+#st-handled .row:empty{display:none}
+#st-handled .route-wrap{margin-top:4px}
+#st-handled .stage-hdr{padding-top:9px;padding-bottom:9px;margin-bottom:8px}
+#st-handled .stage-hdr h2{font-size:27px;margin:2px 0 4px}
+#st-handled .stage-hdr p{margin:2px 0;line-height:1.35}
+#st-handled .row{margin-top:6px;margin-bottom:6px}
+#st-handled .row .col{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-content:start}
+#st-handled .card{padding:9px 15px}
+#st-handled .card .ar.sub{font-size:13px;line-height:1.45}
+#st-handled .pagenav{margin-top:6px}
+</style>
+<style>
+#st-home .datar{display:flex;flex-direction:column;justify-content:space-between;gap:10px}
+#st-home .datar .card{margin:0}
+</style>
+<style>
+#st-results .widget{margin:0;height:0}
+#st-results .row:empty{display:none}
+#st-results .route-wrap{margin-top:4px}
+#st-results .stage-hdr{padding-top:8px;padding-bottom:8px;margin-bottom:8px}
+#st-results .stage-hdr h2{font-size:26px;margin:2px 0 3px}
+#st-results .stage-hdr p{margin:2px 0;line-height:1.35}
+#st-results .row{margin-top:5px;margin-bottom:5px}
+#st-results .card{padding:9px 15px}
+#st-results .card .ar.sub{font-size:13px;line-height:1.45}
+#st-results .pagenav{margin-top:8px}
+</style>
+</head><body>
+<div class="app"><div class="stagewrap"><section class="station on" id="st-home" data-key="home"><div class="hero"><div class="tag">DEPI ROUND 5 · JUNIOR DATA ANALYST · EL FAYOUM</div><h1>UK National Rail Rides</h1><div class="rule"></div><p>UK train tickets, January to April 2024.<br>From a raw file to a decision.</p></div><div class="ar sub ta-l">تذاكر القطر البريطاني، من يناير لأبريل <bdi dir="ltr">2024</bdi>. من ملف خام لحد قرار.</div><div class="ovw"><div class="ovw-text"><p class="en">Four months of UK rail ticket sales, one row per ticket: <a class="dlink" href="https://github.com/hassanmhsalem-dot/UK-Train-Rides/blob/main/Raw_Data/railway.csv" target="_blank" rel="noopener">railway.csv</a>. The team cleaned it, modelled a star schema in SQL Server, and rebuilt the same numbers in Excel, Power BI and Tableau.</p><div class="ar ta-l">أربع شهور من تذاكر القطر، كل صف تذكرة: ملف <a class="dlink" href="https://github.com/hassanmhsalem-dot/UK-Train-Rides/blob/main/Raw_Data/railway.csv" target="_blank" rel="noopener">railway.csv</a>. نضّفنا الملف، بنينا <bdi dir="ltr">star schema</bdi> في <bdi dir="ltr">SQL Server</bdi>، وطلعنا نفس الأرقام في <bdi dir="ltr">Excel</bdi> و<bdi dir="ltr">Power BI</bdi> و<bdi dir="ltr">Tableau</bdi>.</div></div><div class="ovw-links"><a class="pill link ovw-btn ovw-btn-main" href="https://github.com/hassanmhsalem-dot/UK-Train-Rides" target="_blank" rel="noopener"><svg class="ovw-ic" viewBox="0 0 16 16" width="15" height="15" aria-hidden="true" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg><span>GitHub · team repository</span></a></div></div><div class="row"><div class="col" style="flex:1"><div class="kpi"><div class="n">31,653</div><div class="kl"><div class="l en">journeys</div><div class="ar sub">رحلة</div></div></div></div><div class="col" style="flex:1"><div class="kpi"><div class="n">18 → 27</div><div class="kl"><div class="l en">columns</div><div class="ar sub">عمود</div></div></div></div><div class="col" style="flex:1"><div class="kpi"><div class="n">4</div><div class="kl"><div class="l en">months, Jan to Apr</div><div class="ar sub">يناير - أبريل</div></div></div></div><div class="col" style="flex:1"><div class="kpi"><div class="n">121</div><div class="kl"><div class="l en">days</div><div class="ar sub">يوم</div></div></div></div></div><div class="chips"><div class="chip"><b>Henk</b> · January</div><div class="chip"><b>Isha</b> · January</div><div class="chip"><b>Jocelyn</b> · January</div><div class="chip"><b>Kathleen</b> · April</div></div><div class="bignum big-counter"><div class="n" style="font-size:2.9rem">59.6<span class="u">%</span></div><div class="s en">of all incidents were inside the company's control</div><div class="ar sub ta-l">من <bdi dir="ltr">4,172</bdi> حادثة، <bdi dir="ltr">2,486</bdi> كانت في إيد الشركة مش في إيد العاصفة.</div></div><div class="route-wrap"><div class="route"><div class="st on"><div class="dot on"><svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#0B172F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg></div>Start &amp; Data</div><div class="rail"></div><div class="st"><div class="dot"><svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#E88B1A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0 5 5L21 21l-3 .5-9-9"/><path d="M6 3l4 4-2.5 2.5L3.5 5.5z"/></svg></div>Tools</div><div class="rail"></div><div class="st"><div class="dot"><svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#E88B1A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 16H3z"/><path d="M12 9v5"/><path d="M12 17h.01"/></svg></div>Problems</div><div class="rail"></div><div class="st"><div class="dot"><svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#E88B1A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.4 8.3-8 9-4.6-.7-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div>Handling</div><div class="rail"></div><div class="st"><div class="dot"><svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#E88B1A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4"/><path d="M5 4h13l-2 4 2 4H5"/></svg></div>Results</div><div class="rail"></div><div class="st"><div class="dot"><svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#E88B1A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 21V4"/><path d="M6 4h11l-1.5 4L17 12H6"/></svg></div>Close</div><div class="train" style="left:7.14%"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#E88B1A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="13" rx="3"/><path d="M4 10h16"/><path d="M9 3v3"/><path d="M15 3v3"/><circle cx="8.5" cy="13" r="1"/><circle cx="15.5" cy="13" r="1"/><path d="M7 19l-2 2"/><path d="M17 19l2 2"/></svg></div></div></div><div class="row"><div class="col" style="flex:1"><div class="card"><div class="ci"><div class="ic"><svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#E88B1A" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h18v10H3z"/><circle cx="12" cy="12" r="3"/><path d="M6 7v10"/><path d="M18 7v10"/></svg></div><h4 class="en">Where the money comes from</h4></div><div class="ar sub ta-l">الفئة الأولى <bdi dir="ltr">9.7%</bdi> من التذاكر و<bdi dir="ltr">20.1%</bdi> من الإيراد. الإجمالي <bdi dir="ltr">741,921</bdi> جنيه إسترليني.</div></div></div><div class="col" style="flex:1"><div class="card"><div class="ci"><div class="ic"><svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#E88B1A" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg></div><h4 class="en">Where service breaks</h4></div><div class="ar sub ta-l">الإشارات لوحدها <bdi dir="ltr">970</bdi> حادثة، أعلى من أي سبب داخلي تاني.</div></div></div><div class="col" style="flex:1"><div class="card"><div class="ci"><div class="ic"><svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#E88B1A" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg></div><h4 class="en">Where the time goes</h4></div><div class="ar sub ta-l"><bdi dir="ltr">96,753</bdi> دقيقة تأخير. الطقس أكبر مستهلك، ومش في إيدنا.</div></div></div></div><h6>Team</h6><div class="tblwrap"><table class="tbl"><thead><tr><th>Member</th><th>Focus</th></tr></thead><tbody><tr><td>Youssef Hamdy</td><td>SQL · Excel · presentation</td></tr><tr><td>Bilal Ahmed</td><td>Python</td></tr><tr><td>Habiba Eazzat / Ahmed Fattouh</td><td>Power BI</td></tr><tr><td>Hassan Salem / Ahmed Al Omari</td><td>Tableau</td></tr></tbody></table></div><div class="row"><div class="col" style="flex:1"></div><div class="col" style="flex:2"></div><div class="col" style="flex:1"></div></div><div class="stage-hdr" style="--acc:#7FB3E8;background-image:linear-gradient(96deg, rgba(11,23,47,.98) 0%, rgba(11,23,47,.93) 44%, rgba(18,35,63,.55) 72%, rgba(18,35,63,.18) 100%),url(assets/53e0044d5fcd.jpg);"><div class="no">STOP 01</div><h2>The start and the data</h2><p class="en">One raw file, and more problems than you would guess.</p><p class="ar sub ta-l">البداية والداتا: ملف واحد خام، وفيه مشاكل أكتر ما تتخيل.</p></div><div class="row"><div class="col" style="flex:1"><div class="en"><b>Journey status</b></div><div class="ar sub ta-l">حالة الرحلات: <bdi dir="ltr">86.8%</bdi> في المعاد.</div><div class="chart" data-chart="0" style="min-height:320px"></div></div><div class="col datar" style="flex:1"><div class="card"><div class="ci"><div class="ic"><svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#E88B1A" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></div><h4 class="en">The raw file</h4></div><div class="ar sub ta-l"><bdi dir="ltr">12</bdi> محطة قيام، <bdi dir="ltr">64</bdi> خط، <bdi dir="ltr">5</bdi> أسباب تأخير. سبب واحد لكل صف.</div></div><div class="card"><div class="ci"><div class="ic"><svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#E88B1A" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V4"/><path d="M4 20h16"/><path d="M8 16v-5"/><path d="M13 16V7"/><path d="M18 16v-8"/></svg></div><h4 class="en">Why this data</h4></div><div class="ar sub ta-l">كل صف رحلة كاملة: السعر، الحجز، التأخير، الإلغاء، الاسترداد. يعني التشغيل والفلوس من نفس الجدول.</div></div><details class="exp"><summary>Detail: question, insight, why this chart</summary><div class="exp-body"><div class="explain-box">
+        <div class="en"><b>Question</b></div><div class="ar">الخدمة ماشية قد إيه كويس؟ نسبة الرحلات اللي في معادها مقابل المتأخرة والملغاة.</div>
+        
+        <div class="en"><b>Insight</b></div><div class="ar"><bdi dir="ltr">86.8%</bdi> من الرحلات في معادها (<bdi dir="ltr">27,481</bdi>)، <bdi dir="ltr">7.2%</bdi> متأخرة (<bdi dir="ltr">2,292</bdi>)، و<bdi dir="ltr">5.9%</bdi> ملغاة (<bdi dir="ltr">1,880</bdi>). يعني مشكلة الشركة الأساسية مش الإلغاء، لكن جودة المعاد.</div>
+        <div class="en"><b>Why this chart</b></div><div class="ar"><bdi dir="ltr">Donut</bdi> لأن السؤال عن نسب من كل واحد (<bdi dir="ltr">parts of a whole</bdi>) بمجموع <bdi dir="ltr">100%</bdi>. متستخدمش بار هنا لأن البار بيقارن قيم مستقلة مش حصص.</div>
+        </div></div></details></div></div><details class="exp"><summary>5 rows of the clean table</summary><div class="exp-body"><div class="tblwrap"><table class="tbl"><thead><tr><th>transaction_id</th><th>date_of_purchase</th><th>time_of_purchase</th><th>purchase_type</th><th>payment_method</th><th>railcard</th><th>ticket_class</th><th>ticket_type</th><th>price</th><th>departure_station</th><th>arrival_destination</th><th>date_of_journey</th><th>departure_time</th><th>arrival_time</th><th>actual_arrival_time</th><th>journey_status</th><th>reason_for_delay</th><th>refund_request</th><th>lead_time_days</th><th>scheduled_duration_minutes</th><th>delay_minutes</th><th>journey_route</th></tr></thead><tbody><tr><td>da8a6ba8-b3dc-4677-b176</td><td>2023-12-08 00:00:00</td><td>12:41:11</td><td>Online</td><td>Contactless</td><td>Adult</td><td>Standard</td><td>Advance</td><td>43.0</td><td>London Paddington</td><td>Liverpool Lime Street</td><td>2024-01-01 00:00:00</td><td>11:00:00</td><td>13:30:00</td><td>13:30:00</td><td>On Time</td><td>None / No Delay</td><td>No</td><td>24</td><td>150</td><td>0</td><td>London Paddington -&gt; Liverpool Lime Street</td></tr><tr><td>b0cdd1b0-f214-4197-be53</td><td>2023-12-16 00:00:00</td><td>11:23:01</td><td>Station</td><td>Credit Card</td><td>Adult</td><td>Standard</td><td>Advance</td><td>23.0</td><td>London Kings Cross</td><td>York</td><td>2024-01-01 00:00:00</td><td>09:45:00</td><td>11:35:00</td><td>11:40:00</td><td>Delayed</td><td>Signal Failure</td><td>No</td><td>16</td><td>110</td><td>5</td><td>London Kings Cross -&gt; York</td></tr><tr><td>f3ba7a96-f713-40d9-9629</td><td>2023-12-19 00:00:00</td><td>19:51:27</td><td>Online</td><td>Credit Card</td><td>None</td><td>Standard</td><td>Advance</td><td>3.0</td><td>Liverpool Lime Street</td><td>Manchester Piccadilly</td><td>2024-01-02 00:00:00</td><td>18:15:00</td><td>18:45:00</td><td>18:45:00</td><td>On Time</td><td>None / No Delay</td><td>No</td><td>14</td><td>30</td><td>0</td><td>Liverpool Lime Street -&gt; Manchester Piccadilly</td></tr><tr><td>b2471f11-4fe7-4c87-8ab4</td><td>2023-12-20 00:00:00</td><td>23:00:36</td><td>Station</td><td>Credit Card</td><td>None</td><td>Standard</td><td>Advance</td><td>13.0</td><td>London Paddington</td><td>Reading</td><td>2024-01-01 00:00:00</td><td>21:30:00</td><td>22:30:00</td><td>22:30:00</td><td>On Time</td><td>None / No Delay</td><td>No</td><td>12</td><td>60</td><td>0</td><td>London Paddington -&gt; Reading</td></tr><tr><td>2be00b45-0762-485e-a7a3</td><td>2023-12-27 00:00:00</td><td>18:22:56</td><td>Online</td><td>Contactless</td><td>None</td><td>Standard</td><td>Advance</td><td>76.0</td><td>Liverpool Lime Street</td><td>London Euston</td><td>2024-01-01 00:00:00</td><td>16:45:00</td><td>19:00:00</td><td>19:00:00</td><td>On Time</td><td>None / No Delay</td><td>No</td><td>5</td><td>135</td><td>0</td><td>Liverpool Lime Street -&gt; London Euston</td></tr></tbody></table></div></div></details><div class="en small-note">A training dataset shaped like ticket data. Not official National Rail figures.</div><div class="ar small-note ta-l">الداتا تدريبية بنفس شكل تذاكر القطار، مش أرقام <bdi dir="ltr">National Rail</bdi> الرسمية.</div><div class="en small-note">Dataset source: <a class="dlink" href="https://github.com/hassanmhsalem-dot/UK-Train-Rides/blob/main/Raw_Data/railway.csv" target="_blank" rel="noopener">railway.csv in the team repository</a> · cleaned output: <a class="dlink" href="https://github.com/hassanmhsalem-dot/UK-Train-Rides/blob/main/Cleaned_Data/railway_clean.csv" target="_blank" rel="noopener">railway_clean.csv</a> · column list: <a class="dlink" href="https://github.com/hassanmhsalem-dot/UK-Train-Rides/blob/main/Raw_Data/railway_data_dictionary.csv" target="_blank" rel="noopener">railway_data_dictionary.csv</a>.</div><div class="ar small-note ta-l">مصدر الداتا: ملف <bdi dir="ltr">railway.csv</bdi> في ريبو الفريق، والمخرج بعد التنضيف <bdi dir="ltr">railway_clean.csv</bdi>، وشرح الأعمدة في <bdi dir="ltr">railway_data_dictionary.csv</bdi>.</div><div class="pagenav"><span></span><button class="pill nav-pill go" data-go="tools">Tools &#9654;</button></div></section><section class="station" id="st-tools" data-key="tools"><div class="route-wrap"><div class="route"><div class="st"><div class="dot"><svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#E88B1A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg></div>Start &amp; Data</div><div class="rail"></div><div class="st on"><div class="dot on"><svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#0B172F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0 5 5L21 21l-3 .5-9-9"/><path d="M6 3l4 4-2.5 2.5L3.5 5.5z"/></svg></div>Tools</div><div class="rail"></div><div class="st"><div class="dot"><svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#E88B1A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 16H3z"/><path d="M12 9v5"/><path d="M12 17h.01"/></svg></div>Problems</div><div class="rail"></div><div class="st"><div class="dot"><svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#E88B1A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.4 8.3-8 9-4.6-.7-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div>Handling</div><div class="rail"></div><div class="st"><div class="dot"><svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#E88B1A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4"/><path d="M5 4h13l-2 4 2 4H5"/></svg></div>Results</div><div class="rail"></div><div class="st"><div class="dot"><svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#E88B1A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 21V4"/><path d="M6 4h11l-1.5 4L17 12H6"/></svg></div>Close</div><div class="train" style="left:35.71%"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#E88B1A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="13" rx="3"/><path d="M4 10h16"/><path d="M9 3v3"/><path d="M15 3v3"/><circle cx="8.5" cy="13" r="1"/><circle cx="15.5" cy="13" r="1"/><path d="M7 19l-2 2"/><path d="M17 19l2 2"/></svg></div></div></div><div class="stage-hdr" style="--acc:#9C86F5;background-image:linear-gradient(96deg, rgba(11,23,47,.98) 0%, rgba(11,23,47,.93) 44%, rgba(18,35,63,.55) 72%, rgba(18,35,63,.18) 100%),url(assets/d964309435f5.jpg);"><div class="no">STOP 02</div><h2>Tools</h2><p class="en">Five tools, and each one did a different job.</p><p class="ar sub ta-l">خمس أدوات، وكل واحدة عملت حاجة مختلفة.</p></div><div class="tools-row"><div class="tool on" data-tool="Python" role="button" tabindex="0"><img src="assets/632893ce0814.svg" alt="Python" loading="lazy" decoding="async" style="height:46px;max-width:110px;object-fit:contain;object-position:left center"><div class="tn">Python</div><div class="tr">cleaning</div></div><div class="tool" data-tool="Excel" role="button" tabindex="0"><img src="assets/ef4bb45e9b94.svg" alt="Excel" loading="lazy" decoding="async" style="height:46px;max-width:110px;object-fit:contain;object-position:left center"><div class="tn">Excel</div><div class="tr">quick look</div></div><div class="tool" data-tool="Power BI" role="button" tabindex="0"><img src="assets/d7970d2993e4.svg" alt="Power BI" loading="lazy" decoding="async" style="height:46px;max-width:110px;object-fit:contain;object-position:left center"><div class="tn">Power BI</div><div class="tr">Habiba & Ahmed Fattouh</div></div><div class="tool" data-tool="Tableau" role="button" tabindex="0"><img src="assets/82dbabd649ed.png" alt="Tableau" loading="lazy" decoding="async" style="height:46px;max-width:110px;object-fit:contain;object-position:left center"><div class="tn">Tableau</div><div class="tr">Hassan & Ahmed</div></div><div class="tool" data-tool="SQL Server" role="button" tabindex="0"><img src="assets/42d0f40b1387.svg" alt="SQL Server" loading="lazy" decoding="async" style="height:46px;max-width:110px;object-fit:contain;object-position:left center"><div class="tn">SQL Server</div><div class="tr">warehouse</div></div></div><div class="toolpanels"><div class="toolpanel on" data-tool="Python"><div class="en">The cleaning was written in <b>Python</b>. The point is what it found.</div><div class="ar sub">التنضيف كله بـ <bdi dir="ltr">Python</bdi>. الأهم هو المشاكل اللي لقيناها في الداتا.</div><div class="row"><div class="col" style="flex:1"><div class="card"><div class="ci"><div class="ic"><svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#E88B1A" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 16H3z"/><path d="M12 9v5"/><path d="M12 17h.01"/></svg></div><h4 class="en">9 spellings, 5 causes</h4></div><div class="ar sub ta-l"><bdi dir="ltr">9</bdi> أشكال لنفس السبب اتوحدوا لـ <bdi dir="ltr">5</bdi> أسباب.</div></div><div class="card"><div class="ci"><div class="ic"><svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#E88B1A" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 16H3z"/><path d="M12 9v5"/><path d="M12 17h.01"/></svg></div><h4 class="en">1,880 cancelled trips</h4></div><div class="ar sub ta-l">وصولها فاضي (<bdi dir="ltr">NULL</bdi>). سيبناها <bdi dir="ltr">NULL</bdi>، مش صفر.</div></div></div><div class="col" style="flex:1"><div class="card"><div class="ci"><div class="ic"><svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#E88B1A" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg></div><h4 class="en">Edinburgh, twice</h4></div><div class="ar sub ta-l"><bdi dir="ltr">154 + 178</bdi> صف اندمجوا في محطة واحدة.</div></div><div class="card"><div class="ci"><div class="ic"><svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#E88B1A" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><h4 class="en">Trains after midnight</h4></div><div class="ar sub ta-l">المدة طلعت سالبة، اتصلحت +<bdi dir="ltr">1440</bdi> دقيقة.</div></div></div></div><div class="chips"><div class="chip">961 after-midnight durations fixed</div><div class="chip">date split to date + time</div><div class="chip">27 final columns</div></div><div class="en small-note">The cleaning notebook in the team repository: <a class="dlink" href="https://github.com/hassanmhsalem-dot/UK-Train-Rides/blob/main/Cleaned_Data/clean_data.ipynb" target="_blank" rel="noopener">clean_data.ipynb &#8599;</a></div><div class="row"><div class="col" style="flex:1"></div><div class="col" style="flex:2"></div><div class="col" style="flex:1"></div></div><div class="subpills"><button class="pill on" data-view="nb">Notebook (live)</button><button class="pill" data-view="code">Notebook code</button></div><div class="subpane on" data-view="nb"><div class="nbhead"><button class="pill go" id="nbrunall" type="button" disabled>▶ Run all</button><button class="pill" id="nbadd" type="button" title="Add a code cell · زوّد خلية">＋ New cell</button><button class="pill" id="nbresetall" type="button" title="Put every cell back to the notebook code">↺ Reset all</button><span id="nbstat">not started yet</span></div><div class="nbnote">The notebook runs in your browser on <b>Python 3.13</b> with numpy, pandas and matplotlib, so nothing is sent anywhere. Each cell is editable: change it, add a cell, press Run, and the output appears under it, the way Jupyter shows it. The first run downloads the Python runtime once (32 MB) and then keeps it.</div><div id="nbmeta"></div><div id="nbroot"><div class="nbwait">loading the cells…</div></div></div><div class="subpane" data-view="code"><div id="pycode"><div class="nbnote">Every cell of <b>clean_data.ipynb</b>, in the file's own order and with the file's own saved output. sha256 of the notebook: <code>81a79b7d6d49d092c699876f0b09adb4e1540a69c6d6922d793d7c41c0f11f81</code>. <a class="dlink" href="https://github.com/hassanmhsalem-dot/UK-Train-Rides/blob/main/Cleaned_Data/clean_data.ipynb" target="_blank" rel="noopener">open it in the team repository ↗</a></div><div class="nbmd"><h1>UK National Rail - Data Cleaning, Feature Engineering &amp; Exploratory Analytics</h1><h3>Executive Capstone Project: Operational Telemetry &amp; Passenger Revenue Intelligence</h3><hr><h2>1. Project Overview &amp; Business Context</h2><p>The <b>UK National Rail</b> network represents one of the world's densest passenger rail systems, handling millions of passenger journeys across high-speed intercity routes, commuter corridors, and regional links.</p><p>This notebook executes an end-to-end data engineering, cleaning, feature enrichment, and exploratory data analysis (EDA) pipeline on the raw dataset (<code>railway.csv</code>), addressing:</p><ul><li>Data quality anomalies (missing values, inconsistent naming, timestamp misalignment).</li><li>Overnight journey reconciliation (midnight boundary crossings).</li><li>Feature engineering for journey duration, delay telemetry, lead booking windows, and routes.</li><li>Automated quality assertions ensuring data fidelity.</li><li>High-resolution exploratory data visualizations.</li><li>Generation of the production cleaned dataset (<code>railway_clean.csv</code>).</li></ul></div><div class="nbsavedtag">In [1]</div><pre class="code"><code class="language-python"># Import libraries and set the plot style
+import os
+import tempfile
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+
+os.environ[&quot;MPLCONFIGDIR&quot;] = tempfile.gettempdir()
+plt.style.use(&quot;seaborn-v0_8-whitegrid&quot;)
+plt.rcParams[&quot;font.sans-serif&quot;] = &quot;DejaVu Sans&quot;
+plt.rcParams[&quot;font.size&quot;] = 10
+plt.rcParams[&quot;figure.dpi&quot;] = 120
+
+print(&quot;Environment initialized successfully. Pandas version:&quot;, pd.__version__)</code></pre><div class="nbout nbsaved"><pre class="nbtext">Environment initialized successfully. Pandas version: 2.3.3
+</pre></div><div class="nbmd"><h2>2. Raw Data Ingestion &amp; Initial Profiling</h2><p>In this phase, we ingest <code>railway.csv</code> and inspect its shape, schema, null values, and duplicate records.</p></div><div class="nbsavedtag">In [2]</div><pre class="code"><code class="language-python"># Load the raw data
+raw_data_path = &quot;railway.csv&quot;
+print(f&quot;Loading raw dataset from &#x27;{raw_data_path}&#x27;...&quot;)
+
+df_raw = pd.read_csv(raw_data_path)
+print(f&quot;Raw Dataset Shape: {df_raw.shape[0]:,} rows x {df_raw.shape[1]} columns\n&quot;)
+
+display(df_raw.head(3))</code></pre><div class="nbout nbsaved"><pre class="nbtext">Loading raw dataset from &#x27;railway.csv&#x27;...
+Raw Dataset Shape: 31,653 rows x 18 columns
+
+</pre></div><div class="nbhtml nbsaved"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Transaction ID</th>
+      <th>Date of Purchase</th>
+      <th>Time of Purchase</th>
+      <th>Purchase Type</th>
+      <th>Payment Method</th>
+      <th>Railcard</th>
+      <th>Ticket Class</th>
+      <th>Ticket Type</th>
+      <th>Price</th>
+      <th>Departure Station</th>
+      <th>Arrival Destination</th>
+      <th>Date of Journey</th>
+      <th>Departure Time</th>
+      <th>Arrival Time</th>
+      <th>Actual Arrival Time</th>
+      <th>Journey Status</th>
+      <th>Reason for Delay</th>
+      <th>Refund Request</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>da8a6ba8-b3dc-4677-b176</td>
+      <td>2023-12-08</td>
+      <td>12:41:11</td>
+      <td>Online</td>
+      <td>Contactless</td>
+      <td>Adult</td>
+      <td>Standard</td>
+      <td>Advance</td>
+      <td>43</td>
+      <td>London Paddington</td>
+      <td>Liverpool Lime Street</td>
+      <td>2024-01-01</td>
+      <td>11:00:00</td>
+      <td>13:30:00</td>
+      <td>13:30:00</td>
+      <td>On Time</td>
+      <td>NaN</td>
+      <td>No</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>b0cdd1b0-f214-4197-be53</td>
+      <td>2023-12-16</td>
+      <td>11:23:01</td>
+      <td>Station</td>
+      <td>Credit Card</td>
+      <td>Adult</td>
+      <td>Standard</td>
+      <td>Advance</td>
+      <td>23</td>
+      <td>London Kings Cross</td>
+      <td>York</td>
+      <td>2024-01-01</td>
+      <td>09:45:00</td>
+      <td>11:35:00</td>
+      <td>11:40:00</td>
+      <td>Delayed</td>
+      <td>Signal Failure</td>
+      <td>No</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>f3ba7a96-f713-40d9-9629</td>
+      <td>2023-12-19</td>
+      <td>19:51:27</td>
+      <td>Online</td>
+      <td>Credit Card</td>
+      <td>NaN</td>
+      <td>Standard</td>
+      <td>Advance</td>
+      <td>3</td>
+      <td>Liverpool Lime Street</td>
+      <td>Manchester Piccadilly</td>
+      <td>2024-01-02</td>
+      <td>18:15:00</td>
+      <td>18:45:00</td>
+      <td>18:45:00</td>
+      <td>On Time</td>
+      <td>NaN</td>
+      <td>No</td>
+    </tr>
+  </tbody>
+</table>
+</div></div><div class="nbsavedtag">In [3]</div><pre class="code"><code class="language-python"># Check missing values and duplicates
+print(&quot;--- Missing Values per Column ---&quot;)
+null_counts = df_raw.isnull().sum()
+null_summary = pd.DataFrame({
+    &quot;Missing Count&quot;: null_counts[null_counts &gt; 0],
+    &quot;Missing %&quot;: (null_counts[null_counts &gt; 0] / len(df_raw) * 100).round(2)
+})
+display(null_summary)
+
+print(f&quot;Duplicate entire rows: {df_raw.duplicated().sum()}&quot;)
+print(f&quot;Duplicate Transaction IDs: {df_raw[&#x27;Transaction ID&#x27;].duplicated().sum()}&quot;)</code></pre><div class="nbout nbsaved"><pre class="nbtext">--- Missing Values per Column ---
+</pre></div><div class="nbhtml nbsaved"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Missing Count</th>
+      <th>Missing %</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>Railcard</th>
+      <td>20918</td>
+      <td>66.09</td>
+    </tr>
+    <tr>
+      <th>Actual Arrival Time</th>
+      <td>1880</td>
+      <td>5.94</td>
+    </tr>
+    <tr>
+      <th>Reason for Delay</th>
+      <td>27481</td>
+      <td>86.82</td>
+    </tr>
+  </tbody>
+</table>
+</div></div><div class="nbout nbsaved"><pre class="nbtext">Duplicate entire rows: 0
+Duplicate Transaction IDs: 0
+</pre></div><div class="nbmd"><h2>3. Data Cleansing &amp; Normalization</h2><p>Here we systematically address:</p><ol><li><b>Whitespace Trimming</b>: Standardizing text columns.</li><li><b>Missing Railcards</b>: Filling missing railcards with <code>"None"</code> (passengers without discounts).</li><li><b>Reason for Delay Harmonization</b>: Categorizing On-Time trains as <code>"None"</code> and unifying synonymous categories (e.g., <code>Signal failure</code> -&gt; <code>Signal Failure</code>, <code>Weather Conditions</code> -&gt; <code>Weather</code>, <code>Staff Shortage</code> -&gt; <code>Staffing</code>).</li><li><b>Terminal Standardization</b>: Normalizing <code>Edinburgh</code> to <code>Edinburgh Waverley</code>.</li><li><b>Cancelled Train Handling</b>: Correctly isolating cancelled journeys with absent arrival timestamps.</li></ol></div><div class="nbsavedtag">In [4]</div><pre class="code"><code class="language-python"># Clean the raw data
+def clean_data(df_input):
+    df = df_input.copy()
+
+    str_cols = df.select_dtypes(include=[&quot;object&quot;, &quot;string&quot;]).columns
+    for col in str_cols:
+        df[col] = df[col].astype(str).str.strip()
+
+    df[&quot;Railcard&quot;] = df[&quot;Railcard&quot;].replace(&quot;nan&quot;, np.nan).fillna(&quot;None&quot;)
+
+    df[&quot;Reason for Delay&quot;] = df[&quot;Reason for Delay&quot;].replace(&quot;nan&quot;, np.nan).fillna(&quot;None&quot;)
+    reason_map = {
+        &quot;Signal failure&quot;: &quot;Signal Failure&quot;,
+        &quot;Weather Conditions&quot;: &quot;Weather&quot;,
+        &quot;Staff Shortage&quot;: &quot;Staffing&quot;,
+    }
+    df[&quot;Reason for Delay&quot;] = df[&quot;Reason for Delay&quot;].replace(reason_map)
+
+    df[&quot;Arrival Destination&quot;] = df[&quot;Arrival Destination&quot;].replace(
+        {&quot;Edinburgh&quot;: &quot;Edinburgh Waverley&quot;}
+    )
+
+    df[&quot;Actual Arrival Time&quot;] = df[&quot;Actual Arrival Time&quot;].replace(&quot;nan&quot;, np.nan)
+
+    df[&quot;Date of Purchase&quot;] = pd.to_datetime(df[&quot;Date of Purchase&quot;])
+    df[&quot;Date of Journey&quot;] = pd.to_datetime(df[&quot;Date of Journey&quot;])
+
+    date_str = df[&quot;Date of Journey&quot;].dt.strftime(&quot;%Y-%m-%d&quot;)
+    df[&quot;Scheduled Departure Datetime&quot;] = pd.to_datetime(date_str + &quot; &quot; + df[&quot;Departure Time&quot;])
+
+    is_overnight = pd.to_timedelta(df[&quot;Arrival Time&quot;]) &lt; pd.to_timedelta(df[&quot;Departure Time&quot;])
+    df[&quot;Scheduled Arrival Datetime&quot;] = pd.to_datetime(date_str + &quot; &quot; + df[&quot;Arrival Time&quot;])
+    df.loc[is_overnight, &quot;Scheduled Arrival Datetime&quot;] += pd.Timedelta(days=1)
+
+    has_actual = df[&quot;Actual Arrival Time&quot;].notnull()
+    df[&quot;Actual Arrival Datetime&quot;] = pd.NaT
+    df.loc[has_actual, &quot;Actual Arrival Datetime&quot;] = pd.to_datetime(
+        date_str.loc[has_actual] + &quot; &quot; + df.loc[has_actual, &quot;Actual Arrival Time&quot;]
+    )
+    df.loc[has_actual &amp; is_overnight, &quot;Actual Arrival Datetime&quot;] += pd.Timedelta(days=1)
+
+    return df
+
+df_cleaned = clean_data(df_raw)
+print(&quot;Cleansing routine complete. Current shape:&quot;, df_cleaned.shape)</code></pre><div class="nbout nbsaved"><pre class="nbtext">Cleansing routine complete. Current shape: (31653, 21)
+</pre></div><div class="nbmd"><h2>4. Advanced Feature Engineering</h2><p>We now compute operational and commercial metrics:</p><ul><li><b><code>Delay (Minutes)</code></b>: Exact arrival variance ($Actual - Scheduled$ in minutes).</li><li><b><code>Is Delay Anomaly</code></b>: Flagging records marked <i>Delayed</i> despite 0 actual minutes delay.</li><li><b><code>Journey Duration (Minutes)</code></b>: Scheduled transit duration.</li><li><b><code>Days in Advance</code></b>: Booking lead time ($Journey Date - Purchase Date$).</li><li><b><code>Journey Route</code></b>: Complete transit corridor string (<code>Departure Station -&gt; Arrival Destination</code>).</li><li><b><code>Departure Hour</code></b>: Integer hour (0–23) for peak/off-peak travel analysis.</li></ul></div><div class="nbsavedtag">In [5]</div><pre class="code"><code class="language-python"># Add new columns like delay, route and departure hour
+def engineer_features(df):
+    has_actual = df[&quot;Actual Arrival Time&quot;].notnull()
+
+    df[&quot;Delay (Minutes)&quot;] = np.nan
+    df.loc[has_actual, &quot;Delay (Minutes)&quot;] = (
+        (df.loc[has_actual, &quot;Actual Arrival Datetime&quot;] - df.loc[has_actual, &quot;Scheduled Arrival Datetime&quot;]).dt.total_seconds() / 60.0
+    ).round()
+
+    df[&quot;Is Delay Anomaly&quot;] = (df[&quot;Journey Status&quot;] == &quot;Delayed&quot;) &amp; (df[&quot;Delay (Minutes)&quot;] == 0)
+
+    df[&quot;Journey Duration (Minutes)&quot;] = (
+        (df[&quot;Scheduled Arrival Datetime&quot;] - df[&quot;Scheduled Departure Datetime&quot;]).dt.total_seconds() / 60.0
+    ).round().astype(int)
+
+    df[&quot;Days in Advance&quot;] = (df[&quot;Date of Journey&quot;] - df[&quot;Date of Purchase&quot;]).dt.days
+
+    df[&quot;Journey Route&quot;] = df[&quot;Departure Station&quot;] + &quot; -&gt; &quot; + df[&quot;Arrival Destination&quot;]
+
+    df[&quot;Departure Hour&quot;] = pd.to_datetime(df[&quot;Departure Time&quot;], format=&quot;%H:%M:%S&quot;).dt.hour
+
+    return df
+
+df_featured = engineer_features(df_cleaned)
+print(&quot;Feature engineering successfully completed!&quot;)
+display(df_featured[[&quot;Transaction ID&quot;, &quot;Journey Route&quot;, &quot;Departure Hour&quot;, &quot;Delay (Minutes)&quot;, &quot;Days in Advance&quot;, &quot;Journey Duration (Minutes)&quot;]].head(4))</code></pre><div class="nbout nbsaved"><pre class="nbtext">Feature engineering successfully completed!
+</pre></div><div class="nbhtml nbsaved"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Transaction ID</th>
+      <th>Journey Route</th>
+      <th>Departure Hour</th>
+      <th>Delay (Minutes)</th>
+      <th>Days in Advance</th>
+      <th>Journey Duration (Minutes)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>da8a6ba8-b3dc-4677-b176</td>
+      <td>London Paddington -&gt; Liverpool Lime Street</td>
+      <td>11</td>
+      <td>0.0</td>
+      <td>24</td>
+      <td>150</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>b0cdd1b0-f214-4197-be53</td>
+      <td>London Kings Cross -&gt; York</td>
+      <td>9</td>
+      <td>5.0</td>
+      <td>16</td>
+      <td>110</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>f3ba7a96-f713-40d9-9629</td>
+      <td>Liverpool Lime Street -&gt; Manchester Piccadilly</td>
+      <td>18</td>
+      <td>0.0</td>
+      <td>14</td>
+      <td>30</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>b2471f11-4fe7-4c87-8ab4</td>
+      <td>London Paddington -&gt; Reading</td>
+      <td>21</td>
+      <td>0.0</td>
+      <td>12</td>
+      <td>60</td>
+    </tr>
+  </tbody>
+</table>
+</div></div><div class="nbmd"><h2>5. Automated Data Quality &amp; Validation Checks</h2><p>To guarantee 100% data integrity before analytics and dashboard consumption, we execute a suite of automated unit tests and assertions.</p></div><div class="nbsavedtag">In [6]</div><pre class="code"><code class="language-python"># Check that the data is correct
+print(&quot;Running automated data quality assertions...&quot;)
+
+assert df_featured.shape[0] == df_raw.shape[0], f&quot;Row count mismatch! {df_featured.shape[0]} vs {df_raw.shape[0]}&quot;
+
+assert df_featured[&quot;Railcard&quot;].isnull().sum() == 0, &quot;Railcard column contains unexpected nulls!&quot;
+assert df_featured[&quot;Reason for Delay&quot;].isnull().sum() == 0, &quot;Reason for Delay column contains unexpected nulls!&quot;
+
+expected_reasons = {&quot;None&quot;, &quot;Weather&quot;, &quot;Signal Failure&quot;, &quot;Staffing&quot;, &quot;Technical Issue&quot;, &quot;Traffic&quot;}
+assert set(df_featured[&quot;Reason for Delay&quot;].unique()) == expected_reasons, &quot;Unexpected categories in Reason for Delay!&quot;
+
+cancelled_cnt = (df_featured[&quot;Journey Status&quot;] == &quot;Cancelled&quot;).sum()
+null_arrivals_cnt = df_featured[&quot;Actual Arrival Time&quot;].isnull().sum()
+assert cancelled_cnt == null_arrivals_cnt, &quot;Cancelled count does not match null arrival timestamp count!&quot;
+
+assert (df_featured[&quot;Price&quot;] &gt; 0).all(), &quot;Found invalid non-positive ticket prices!&quot;
+assert (df_featured[&quot;Days in Advance&quot;] &gt;= 0).all(), &quot;Found negative advance booking lead times!&quot;
+assert &quot;Edinburgh&quot; not in df_featured[&quot;Arrival Destination&quot;].values, &quot;Unstandardized Edinburgh destination found!&quot;
+
+print(&quot;✔ ALL 5 DATA QUALITY ASSERTIONS PASSED WITH 100% SUCCESS.&quot;)</code></pre><div class="nbout nbsaved"><pre class="nbtext">Running automated data quality assertions...
+✔ ALL 5 DATA QUALITY ASSERTIONS PASSED WITH 100% SUCCESS.
+</pre></div><div class="nbmd"><h2>6. Exploratory Data Analysis &amp; Visualizations</h2><p>We generate publication-ready analytical charts illuminating key operational and financial insights:</p><ol><li><b>Ticket Price Distribution &amp; Flexibility Breakdown</b></li><li><b>Journey Status Breakdown &amp; Primary Causes of Delay</b></li><li><b>Delay Telemetry Distribution &amp; Passenger Refund Propensity</b></li><li><b>Top 10 Intercity Corridors by Passenger Volume and Gross Revenue</b></li><li><b>24-Hour Passenger Traffic Profile &amp; Advance Booking Window Analysis</b></li></ol></div><div class="nbsavedtag">In [7]</div><pre class="code"><code class="language-python"># Chart 1: ticket price distribution and box plot
+fig, axes = plt.subplots(1, 2, figsize=(15, 5))
+c_blue, c_orange, c_green, c_red, c_purple = &quot;#1f77b4&quot;, &quot;#ff7f0e&quot;, &quot;#2ca02c&quot;, &quot;#d62728&quot;, &quot;#9467bd&quot;
+
+axes[0].hist(df_featured[&quot;Price&quot;], bins=30, color=c_blue, edgecolor=&quot;white&quot;, alpha=0.85)
+mean_p = df_featured[&quot;Price&quot;].mean()
+median_p = df_featured[&quot;Price&quot;].median()
+axes[0].axvline(mean_p, color=c_red, linestyle=&quot;--&quot;, linewidth=2, label=f&quot;Mean: £{mean_p:.2f}&quot;)
+axes[0].axvline(median_p, color=c_orange, linestyle=&quot;-.&quot;, linewidth=2, label=f&quot;Median: £{median_p:.2f}&quot;)
+axes[0].set_title(&quot;Ticket Price Distribution (Right-Skewed)&quot;, fontsize=12, fontweight=&quot;bold&quot;)
+axes[0].set_xlabel(&quot;Ticket Price (£)&quot;)
+axes[0].set_ylabel(&quot;Ticket Count&quot;)
+axes[0].legend()
+
+plot_data, plot_labels = [], []
+for t_class in [&quot;Standard&quot;, &quot;First Class&quot;]:
+    for t_type in [&quot;Advance&quot;, &quot;Off-Peak&quot;, &quot;Anytime&quot;]:
+        sub = df_featured[(df_featured[&quot;Ticket Class&quot;] == t_class) &amp; (df_featured[&quot;Ticket Type&quot;] == t_type)][&quot;Price&quot;]
+        if len(sub) &gt; 0:
+            plot_data.append(sub.values)
+            plot_labels.append(f&quot;{t_class}\n{t_type}&quot;)
+
+axes[1].boxplot(plot_data, patch_artist=True, boxprops=dict(facecolor=&quot;#aec7e8&quot;, color=c_blue), medianprops=dict(color=&quot;black&quot;, linewidth=1.5))
+axes[1].set_xticks(range(1, len(plot_labels) + 1))
+axes[1].set_xticklabels(plot_labels)
+axes[1].set_title(&quot;Ticket Price by Class and Ticket Type&quot;, fontsize=12, fontweight=&quot;bold&quot;)
+axes[1].set_ylabel(&quot;Price (£)&quot;)
+
+plt.tight_layout()
+plt.savefig(&quot;viz1_ticket_price_distribution.png&quot;, dpi=300)
+plt.show()</code></pre><img class="nbimg" alt="saved output chart" loading="lazy" src="assets/nb/cell12_0.png"><div class="nbsavedtag">In [8]</div><pre class="code"><code class="language-python"># Chart 2: top 10 routes
+route_counts = df_featured[&quot;Journey Route&quot;].value_counts().head(10).sort_values()
+
+fig, ax = plt.subplots(figsize=(12, 6))
+bars = ax.barh(route_counts.index, route_counts.values, color=c_blue)
+
+ax.set_title(&quot;Top 10 Routes by Passenger Volume&quot;, fontsize=14, weight=&quot;bold&quot;)
+ax.set_xlabel(&quot;Number of Journeys&quot;)
+ax.set_ylabel(&quot;Route&quot;)
+ax.grid(axis=&quot;x&quot;, alpha=0.25)
+
+for bar, value in zip(bars, route_counts.values):
+    ax.text(value + route_counts.max() * 0.01, bar.get_y() + bar.get_height() / 2,
+            f&quot;{value:,}&quot;, va=&quot;center&quot;, fontsize=9)
+
+ax.set_xlim(0, route_counts.max() * 1.15)
+plt.tight_layout()
+plt.show()</code></pre><img class="nbimg" alt="saved output chart" loading="lazy" src="assets/nb/cell13_0.png"><div class="nbsavedtag">In [9]</div><pre class="code"><code class="language-python"># Chart 3: revenue by ticket class
+revenue_by_class = (
+    df_featured.groupby(&quot;Ticket Class&quot;)[&quot;Price&quot;]
+    .sum()
+    .sort_values(ascending=False)
+)
+
+fig, ax = plt.subplots(figsize=(9, 5))
+bars = ax.bar(
+    revenue_by_class.index,
+    revenue_by_class.values,
+    color=[c_blue, c_orange, c_green][:len(revenue_by_class)]
+)
+
+ax.set_title(&quot;Total Revenue by Ticket Class&quot;, fontsize=14, weight=&quot;bold&quot;)
+ax.set_xlabel(&quot;Ticket Class&quot;)
+ax.set_ylabel(&quot;Total Revenue (£)&quot;)
+ax.grid(axis=&quot;y&quot;, alpha=0.25)
+
+for bar, value in zip(bars, revenue_by_class.values):
+    ax.text(bar.get_x() + bar.get_width() / 2, value,
+            f&quot;£{value:,.0f}&quot;, ha=&quot;center&quot;, va=&quot;bottom&quot;, fontsize=10)
+
+ax.set_ylim(0, revenue_by_class.max() * 1.15)
+plt.tight_layout()
+plt.show()</code></pre><img class="nbimg" alt="saved output chart" loading="lazy" src="assets/nb/cell14_0.png"><div class="nbsavedtag">In [10]</div><pre class="code"><code class="language-python"># Chart 4: journey status and delay reasons
+fig, axes = plt.subplots(1, 2, figsize=(15, 5))
+
+status_counts = df_featured[&quot;Journey Status&quot;].value_counts()
+wedges, labels, pct_labels = axes[0].pie(
+    status_counts,
+    labels=status_counts.index,
+    autopct=&quot;%1.1f%%&quot;,
+    pctdistance=0.78,
+    labeldistance=1.08,
+    startangle=90,
+    colors=[c_green, c_orange, c_red],
+    wedgeprops=dict(width=0.4, edgecolor=&quot;white&quot;),
+    textprops=dict(fontsize=10)
+)
+for pct_label in pct_labels:
+    pct_label.set_color(&quot;white&quot;)
+    pct_label.set_fontweight(&quot;bold&quot;)
+    pct_label.set_fontsize(10)
+
+axes[0].set_title(&quot;Network Journey Status Distribution&quot;, fontsize=12, fontweight=&quot;bold&quot;)
+
+disrupted = df_featured[df_featured[&quot;Journey Status&quot;].isin([&quot;Delayed&quot;, &quot;Cancelled&quot;])]
+reason_counts = disrupted[&quot;Reason for Delay&quot;].value_counts().sort_values(ascending=True)
+y_pos = range(len(reason_counts))
+axes[1].barh(y_pos, reason_counts.values, color=c_blue, height=0.6)
+axes[1].set_yticks(y_pos)
+axes[1].set_yticklabels(reason_counts.index)
+axes[1].set_title(&quot;Primary Causes of Delays and Cancellations&quot;, fontsize=12, fontweight=&quot;bold&quot;)
+axes[1].set_xlabel(&quot;Number of Disrupted Journeys&quot;)
+
+max_count = reason_counts.max() if len(reason_counts) else 0
+axes[1].set_xlim(0, max_count * 1.30 if max_count else 1)
+
+for i, v in enumerate(reason_counts.values):
+    pct = (v / len(disrupted)) * 100 if len(disrupted) else 0
+    axes[1].text(
+        v + max_count * 0.015,
+        i,
+        f&quot;{v:,}  ({pct:.1f}%)&quot;,
+        va=&quot;center&quot;,
+        ha=&quot;left&quot;,
+        fontsize=9,
+        clip_on=False
+    )
+
+plt.tight_layout()
+plt.savefig(&quot;viz2_journey_status_and_delay_reasons.png&quot;, dpi=300)
+plt.show()</code></pre><img class="nbimg" alt="saved output chart" loading="lazy" src="assets/nb/cell15_0.png"><div class="nbsavedtag">In [11]</div><pre class="code"><code class="language-python"># Save the cleaned data to a CSV file
+clean_output_path = &quot;railway_clean.csv&quot;
+print(f&quot;Exporting cleaned, verified dataset to &#x27;{clean_output_path}&#x27;...&quot;)
+
+df_featured.to_csv(clean_output_path, index=False)
+print(f&quot;✔ Export completed successfully: {df_featured.shape[0]:,} rows x {df_featured.shape[1]} columns.&quot;)</code></pre><div class="nbout nbsaved"><pre class="nbtext">Exporting cleaned, verified dataset to &#x27;railway_clean.csv&#x27;...
+</pre></div><div class="nbout nbsaved"><pre class="nbtext">✔ Export completed successfully: 31,653 rows x 27 columns.
+</pre></div><div class="nbmd"><h2>7. Strategic Conclusions &amp; Next Steps</h2><p>With the dataset fully cleansed, enriched, and validated, it serves as the foundation for:</p><ol><li><b>Interactive Executive Sidebar Dashboard</b> (<code>UK_National_Rail_Ultimate_Dashboard.xlsx</code>): Featuring a dark left navigation panel, live formula-driven slicers, KPI summary cards, and embedded visual charts.</li><li><b>10 Dedicated Pivot Tables &amp; Charts</b> covering network reliability, refund propensities, and passenger flow profiles.</li><li><b>Automated Excel VBA Macro Suite</b> for 1-click native Excel Slicers and PivotCache creation.</li></ol></div></div></div></div><div class="toolpanel" data-tool="Excel"><div class="leave"><div class="en"><b>Shown outside the site</b><br>Youssef opens <b>the project Excel file</b> in Excel and walks through it, then comes back here and presses <b>Next</b>.<br><a class="dlink" href="https://github.com/hassanmhsalem-dot/UK-Train-Rides/blob/main/Excel/1-UK_Train_Rides_Excel_Dashboard.xlsx" target="_blank" rel="noopener">Open the file &#8599;</a></div></div><div class="chips"><div class="chip">9 sheets, 7 pivots</div><div class="chip">15 charts</div><div class="chip">6 KPIs on top</div></div><div class="en small-note">Excel is for the quick look. Same numbers as the site.</div><div class="en"><b>The dashboard, as it is in the file</b></div><div class="ar sub ta-l">الداشبورد زي ما هو في الملف.</div><div class="dview" data-pos="bottom" tabindex="0" aria-label="Excel pages"><div class="dview-bar"><span class="dview-app">Excel</span><span class="dview-file">1-UK_Train_Rides_Excel_Dashboard.xlsx</span><span class="dview-tools"><button class="dview-btn" type="button" data-act="out" title="Zoom out">−</button><button class="dview-btn" type="button" data-act="fit" title="Fit the page">Fit</button><button class="dview-btn" type="button" data-act="in" title="Zoom in">+</button><button class="dview-btn" type="button" data-act="full" title="Fullscreen">⛶</button><span class="dview-count"><b>1</b> / 2</span></span></div><div class="dview-stage"><img class="dview-img" src="assets/dash/excel-dashboard.jpg" alt="Excel 01_Dashboard" loading="lazy" decoding="async"><div class="dview-panel" data-panel="xllive" hidden></div></div><div class="dview-tabs"><button class="dview-tab on" type="button" data-kind="xllive" data-name="Live" data-cap="Excel · Live · read from the file">Live</button></div><div class="dview-cap">Excel · 01_Dashboard · Figure 1, page 15 of the project documentation</div></div><div class="row"><div class="col" style="flex:1"></div><div class="col" style="flex:2"></div><div class="col" style="flex:1"></div></div></div><div class="toolpanel" data-tool="Power BI"><div class="leave"><div class="en"><b>Shown outside the site</b><br>Habiba &amp; Ahmed Fattouh open <b>the project Power BI file</b> in Power BI Desktop: Habiba on the visualizations, Ahmed Fattouh on the model. Then they come back here and press <b>Next</b>.<br><a class="dlink" href="https://github.com/hassanmhsalem-dot/UK-Train-Rides/blob/main/Power_BI/2-UK_Train_Rides_PowerBI_Dashboard.pbix" target="_blank" rel="noopener">Open the file &#8599;</a></div></div><div class="chips"><div class="chip">5 pages</div><div class="chip">15 KPI cards, 4 slicers</div><div class="chip">Fact_Rides + Dim_Station, Dim_Date</div></div><div class="en"><b>The report pages, as they are in the file</b></div><div class="ar sub ta-l">صفحات التقرير زي ما هي في الملف.</div><div class="dview" data-pos="bottom" tabindex="0" aria-label="Power BI pages"><div class="dview-bar"><span class="dview-app">Power BI</span><span class="dview-file">2-UK_Train_Rides_PowerBI_Dashboard.pbix</span><span class="dview-tools"><button class="dview-btn" type="button" data-act="out" title="Zoom out">−</button><button class="dview-btn" type="button" data-act="fit" title="Fit the page">Fit</button><button class="dview-btn" type="button" data-act="in" title="Zoom in">+</button><button class="dview-btn" type="button" data-act="full" title="Fullscreen">⛶</button><span class="dview-count"><b>1</b> / 7</span></span></div><div class="dview-stage"><img class="dview-img" src="assets/dash/pbi-overview.jpg" alt="Power BI Overview" loading="lazy" decoding="async"><div class="dview-panel" data-panel="live" hidden></div><div class="dview-panel" data-panel="model" hidden></div><div class="dview-panel" data-panel="measures" hidden></div></div><div class="dview-tabs"><button class="dview-tab on" type="button" data-kind="live" data-name="Live" data-cap="Power BI · Live · this site's own live version of the same data">Live</button><button class="dview-tab" type="button" data-kind="model" data-name="Model" data-cap="Power BI · Model · read from the file">Model</button><button class="dview-tab" type="button" data-kind="measures" data-name="Measures" data-cap="Power BI · Measures · read from the file">Measures</button></div><div class="dview-cap">Power BI · Overview · Figure B1, page 33 of the project documentation</div></div><div class="row"><div class="col" style="flex:1"></div><div class="col" style="flex:2"></div><div class="col" style="flex:1"></div></div></div><div class="toolpanel" data-tool="Tableau"><div class="leave"><div class="en"><b>Shown outside the site</b><br>Hassan and Ahmed open <b>the project Tableau file</b> in Tableau and walk through it, then come back here and press <b>Next</b>.<br><a class="dlink" href="https://github.com/hassanmhsalem-dot/UK-Train-Rides/blob/main/Tableau/3-UK_Train_Rides_Tableau_Dashboard.twbx" target="_blank" rel="noopener">Open the file &#8599;</a></div></div><div class="chips"><div class="chip">Top 10 stations ranked</div><div class="chip">Delay causes ranked</div><div class="chip">4 dashboards + a story</div></div><div class="en"><b>The dashboards, as they are in the file</b></div><div class="ar sub ta-l">الداشبوردات زي ما هي في الملف.</div><div class="dview" data-pos="top" tabindex="0" aria-label="Tableau pages"><div class="dview-bar"><span class="dview-app">Tableau</span><span class="dview-file">3-UK_Train_Rides_Tableau_Dashboard.twbx</span><span class="dview-tools"><button class="dview-btn" type="button" data-act="out" title="Zoom out">−</button><button class="dview-btn" type="button" data-act="fit" title="Fit the page">Fit</button><button class="dview-btn" type="button" data-act="in" title="Zoom in">+</button><button class="dview-btn" type="button" data-act="full" title="Fullscreen">⛶</button><span class="dview-count"><b>1</b> / 4</span></span></div><div class="dview-tabs"><button class="dview-tab on" type="button" data-kind="tblive" data-name="Live" data-cap="Tableau · Live · read from the file">Live</button></div><div class="dview-stage"><img class="dview-img" src="assets/dash/tableau-revenue-overview.jpg" alt="Tableau Revenue Overview" loading="lazy" decoding="async"><div class="dview-panel" data-panel="tblive" hidden></div></div><div class="dview-cap">Tableau · Revenue Overview · Figure 3, page 16 of the project documentation</div></div><div class="row"><div class="col" style="flex:1"></div><div class="col" style="flex:2"></div><div class="col" style="flex:1"></div></div></div><div class="toolpanel" data-tool="SQL Server"><div class="subpills"><button class="pill on" data-view="play">Playground (live)</button><button class="pill" data-view="pipe">Pipeline (T-SQL)</button><button class="pill" data-view="files">The four files (live)</button></div><div class="subpane on" data-view="play"><div class="pg"><div class="pgleft"><div class="en"><b>Ready questions</b></div><div class="ar sub">أسئلة جاهزة، دوسة واحدة.</div><div class="pgqs"><button class="pill pgq" data-preset="0">الإيراد حسب فئة التذكرة</button><button class="pill pgq" data-preset="1">أعلى <bdi dir="ltr">10</bdi> خطوط في الإيراد</button><button class="pill pgq" data-preset="2">حالة الرحلات (في المعاد / متأخرة / ملغاة)</button><button class="pill pgq" data-preset="3">أسباب التأخير مترتبة</button><button class="pill pgq" data-preset="4">الحوادث حسب السبب (متأخرة + ملغاة)</button><button class="pill pgq" data-preset="5">داخل إيدنا مقابل خارج إيدنا</button><button class="pill pgq" data-preset="6">دقايق التأخير لكل سبب</button><button class="pill pgq" data-preset="7">متوسط سعر التذكرة حسب أيام الحجز المسبق</button><button class="pill pgq" data-preset="8">الإيراد الشهري</button><button class="pill pgq" data-preset="9">الرحلات حسب ساعة اليوم</button><button class="pill pgq" data-preset="10">الشراء أونلاين مقابل المحطة</button><button class="pill pgq" data-preset="11">نسبة التأخير حسب الخط</button><button class="pill pgq" data-preset="12">استخدام الـ <bdi dir="ltr">Railcard</bdi></button></div><details class="exp pgtabs"><summary>Warehouse tables</summary><div class="exp-body"><div class="wtab"><b>clean_sample</b> <span class="wc">(300)</span><div class="wcols">transaction_id, date_of_purchase, time_of_purchase, purchase_type, payment_method, railcard, ticket_class, ticket_type, price, departure_station, arrival_destination, date_of_journey, departure_time, arrival_time, actual_arrival_time, journey_status, reason_for_delay, refund_request, lead_time_days, scheduled_duration_minutes, delay_minutes, journey_route</div></div><div class="wtab"><b>dim_date</b> <span class="wc">(183)</span><div class="wcols">date_key, full_date, year_num, quarter_num, quarter_name, month_num, month_name, month_year, day_num, day_name, day_of_week, is_weekend</div></div><div class="wtab"><b>dim_journey_status</b> <span class="wc">(20)</span><div class="wcols">journey_status_key, journey_status, reason_for_delay, refund_request</div></div><div class="wtab"><b>dim_station</b> <span class="wc">(31)</span><div class="wcols">station_key, station_name, is_hub_station</div></div><div class="wtab"><b>dim_ticket_payment</b> <span class="wc">(134)</span><div class="wcols">ticket_payment_key, purchase_type, payment_method, railcard, ticket_class, ticket_type</div></div><div class="wtab"><b>fact_journeys</b> <span class="wc">(31,653)</span><div class="wcols">journey_key, transaction_id, purchase_date_key, journey_date_key, departure_station_key, arrival_station_key, ticket_payment_key, journey_status_key, departure_time, arrival_time, actual_arrival_time, price, lead_time_days, scheduled_duration_minutes, delay_minutes, is_delayed, is_cancelled, is_refunded</div></div></div></details></div><div class="pgright"><div class="editor"><pre class="hl" aria-hidden="true"><code class="language-sql" id="hlcode"></code></pre><textarea id="sqlinput" spellcheck="false" dir="ltr" autocomplete="off" autocapitalize="off">SELECT * FROM fact_journeys LIMIT 50;</textarea></div><div class="pgbar"><button class="pill go" id="sqlrun">▶ Run</button><button class="pill" id="sqlreset" title="Reset the editor to the query it opened with · رجّع الكويري زي ما كان">↺ Reset query</button><button class="pill" id="sqlcopy" title="Copy the result table · انسخ النتيجة">⧉ Copy results</button><span id="sqlstat" class="pgstat"></span></div><div class="pgnote">This runs on SQLite inside your browser, on the same star schema as the SQL Server warehouse. Same tables, same columns, same numbers. Two spellings changed so the answers match: <code>HOUR(x)</code> is <code>strftime('%H', x)</code>, and the route ranking breaks ties by journeys so the order is fixed.</div><div id="sqlchart" class="pgchart"></div><div id="sqltable"></div><div id="sqlexplain"></div></div></div></div><div class="subpane" data-view="pipe"><div class="en">The same pipeline that was built in SQL Server, in order: staging, cleaning, star schema, analytics. The T-SQL as it was written, and every statement runs on this page, on a throwaway copy of the warehouse.</div><div class="ar sub">نفس الـ <bdi dir="ltr">pipeline</bdi> اللي اتبنى في <bdi dir="ltr">SQL Server</bdi>، بالترتيب. الـ <bdi dir="ltr">T-SQL</bdi> زي ما اتكتب، وكل جملة بتشتغل هنا على نسخة مؤقتة.</div><div class="en small-note">The four T-SQL scripts in the team repository: <a class="dlink" href="https://github.com/hassanmhsalem-dot/UK-Train-Rides/tree/main/SQL" target="_blank" rel="noopener">SQL &#8599;</a></div><div class="tabs"><div class="tabbar"><button class="tabbtn on" data-tab="0">Staging</button><button class="tabbtn" data-tab="1">Cleaning</button><button class="tabbtn" data-tab="2">Star schema</button><button class="tabbtn" data-tab="3">Analytics</button></div><div class="tabpane on" data-pane="0"><div class="en"><b>01_schema_staging.sql</b> · Raw CSV into stg_railway_raw, no cleaning. · <a class="dlink" href="https://github.com/hassanmhsalem-dot/UK-Train-Rides/blob/main/SQL/01_schema_staging.sql" target="_blank" rel="noopener">open in the repo &#8599;</a></div><pre class="code"><code class="language-sql">-- Step 1: import the raw CSV into a staging table (no cleaning here)
+-- Run order: 01 import -&gt; 02 cleaning -&gt; 03 star schema -&gt; 04 analytics
+
+DROP TABLE IF EXISTS stg_railway_raw;
+
+-- actual_arrival_time is VARCHAR because cancelled trips have an empty value in the CSV
+CREATE TABLE stg_railway_raw (
+    transaction_id VARCHAR(50) NOT NULL,
+    date_of_purchase DATE NOT NULL,
+    time_of_purchase TIME(0) NOT NULL,
+    purchase_type VARCHAR(20) NOT NULL,
+    payment_method VARCHAR(30) NOT NULL,
+    railcard VARCHAR(20) NULL,
+    ticket_class VARCHAR(20) NOT NULL,
+    ticket_type VARCHAR(20) NOT NULL,
+    price DECIMAL(10, 2) NOT NULL,
+    departure_station VARCHAR(100) NOT NULL,
+    arrival_destination VARCHAR(100) NOT NULL,
+    date_of_journey DATE NOT NULL,
+    departure_time TIME(0) NOT NULL,
+    arrival_time TIME(0) NOT NULL,
+    actual_arrival_time VARCHAR(20) NULL,
+    journey_status VARCHAR(20) NOT NULL,
+    reason_for_delay VARCHAR(100) NULL,
+    refund_request VARCHAR(10) NOT NULL
+);
+
+-- change the path to where railway.csv is on your machine
+BULK INSERT stg_railway_raw
+FROM &#x27;C:\path\to\railway.csv&#x27;
+WITH (
+    FIRSTROW = 2,
+    FIELDTERMINATOR = &#x27;,&#x27;,
+    ROWTERMINATOR = &#x27;\n&#x27;,
+    KEEPNULLS,
+    TABLOCK
+);
+
+-- check the import: should be 31653 rows
+SELECT COUNT(*) AS raw_row_count FROM stg_railway_raw;
+
+SELECT TOP (5) * FROM stg_railway_raw;
+
+</code></pre></div><div class="tabpane" data-pane="1"><div class="en"><b>02_data_cleaning.sql</b> · Cleaning rules, duration, delay, quality checks. · <a class="dlink" href="https://github.com/hassanmhsalem-dot/UK-Train-Rides/blob/main/SQL/02_data_cleaning.sql" target="_blank" rel="noopener">open in the repo &#8599;</a></div><pre class="code"><code class="language-sql">-- Step 2: clean the staging data into clean_railway_journeys
+-- Input: stg_railway_raw (from 01). Output: clean_railway_journeys (used by 03).
+
+-- 2.1 Fix the staging text first: remove extra spaces, one name for Edinburgh
+UPDATE stg_railway_raw
+SET transaction_id      = LTRIM(RTRIM(transaction_id)),
+    purchase_type       = LTRIM(RTRIM(purchase_type)),
+    payment_method      = LTRIM(RTRIM(payment_method)),
+    railcard            = LTRIM(RTRIM(railcard)),
+    ticket_class        = LTRIM(RTRIM(ticket_class)),
+    ticket_type         = LTRIM(RTRIM(ticket_type)),
+    departure_station   = LTRIM(RTRIM(departure_station)),
+    arrival_destination = LTRIM(RTRIM(arrival_destination)),
+    actual_arrival_time = LTRIM(RTRIM(actual_arrival_time)),
+    journey_status      = LTRIM(RTRIM(journey_status)),
+    reason_for_delay    = LTRIM(RTRIM(reason_for_delay)),
+    refund_request      = LTRIM(RTRIM(refund_request));
+
+UPDATE stg_railway_raw
+SET arrival_destination = &#x27;Edinburgh Waverley&#x27;
+WHERE arrival_destination = &#x27;Edinburgh&#x27;;
+
+-- 2.2 Create the clean table
+-- price must be &gt; 0: the data has no free tickets (lowest price is 1.00)
+DROP TABLE IF EXISTS clean_railway_journeys;
+
+CREATE TABLE clean_railway_journeys (
+    transaction_id VARCHAR(50) NOT NULL,
+    date_of_purchase DATE NOT NULL,
+    time_of_purchase TIME(0) NOT NULL,
+    purchase_type VARCHAR(20) NOT NULL,
+    payment_method VARCHAR(30) NOT NULL,
+    railcard VARCHAR(20) NOT NULL,
+    ticket_class VARCHAR(20) NOT NULL,
+    ticket_type VARCHAR(20) NOT NULL,
+    price DECIMAL(10, 2) NOT NULL,
+    departure_station VARCHAR(100) NOT NULL,
+    arrival_destination VARCHAR(100) NOT NULL,
+    date_of_journey DATE NOT NULL,
+    departure_time TIME(0) NOT NULL,
+    arrival_time TIME(0) NOT NULL,
+    actual_arrival_time TIME(0) NULL,
+    journey_status VARCHAR(20) NOT NULL,
+    reason_for_delay VARCHAR(100) NOT NULL,
+    refund_request VARCHAR(10) NOT NULL,
+    lead_time_days INT NOT NULL,
+    scheduled_duration_minutes INT NOT NULL,
+    delay_minutes INT NULL,
+    journey_route VARCHAR(250) NOT NULL,
+    CONSTRAINT pk_clean_railway PRIMARY KEY (transaction_id),
+    CONSTRAINT chk_clean_price CHECK (price &gt; 0),
+    CONSTRAINT chk_clean_lead_time CHECK (lead_time_days &gt;= 0),
+    CONSTRAINT chk_clean_duration CHECK (scheduled_duration_minutes &gt;= 0)
+);
+
+-- 2.3 Insert the rows with the cleaning rules
+INSERT INTO clean_railway_journeys (
+    transaction_id, date_of_purchase, time_of_purchase, purchase_type, payment_method,
+    railcard, ticket_class, ticket_type, price, departure_station, arrival_destination,
+    date_of_journey, departure_time, arrival_time, actual_arrival_time, journey_status,
+    reason_for_delay, refund_request, lead_time_days, scheduled_duration_minutes,
+    delay_minutes, journey_route
+)
+SELECT
+    transaction_id,
+    date_of_purchase,
+    time_of_purchase,
+    purchase_type,
+    payment_method,
+    -- empty railcard becomes &#x27;None&#x27;
+    CASE WHEN railcard IS NULL OR railcard = &#x27;&#x27; THEN &#x27;None&#x27; ELSE railcard END,
+    ticket_class,
+    ticket_type,
+    price,
+    departure_station,
+    arrival_destination,
+    date_of_journey,
+    departure_time,
+    arrival_time,
+    -- cancelled trips have no actual arrival time
+    CASE WHEN journey_status = &#x27;Cancelled&#x27; OR actual_arrival_time = &#x27;&#x27; THEN NULL
+         ELSE CAST(actual_arrival_time AS TIME(0)) END,
+    journey_status,
+    -- one spelling for each delay reason
+    CASE
+        WHEN journey_status = &#x27;On Time&#x27; THEN &#x27;None / No Delay&#x27;
+        WHEN reason_for_delay IS NULL OR reason_for_delay = &#x27;&#x27; THEN &#x27;None / No Delay&#x27;
+        WHEN UPPER(reason_for_delay) IN (&#x27;WEATHER&#x27;, &#x27;WEATHER CONDITIONS&#x27;) THEN &#x27;Weather&#x27;
+        WHEN UPPER(reason_for_delay) IN (&#x27;STAFFING&#x27;, &#x27;STAFF SHORTAGE&#x27;) THEN &#x27;Staffing&#x27;
+        WHEN UPPER(reason_for_delay) = &#x27;SIGNAL FAILURE&#x27; THEN &#x27;Signal Failure&#x27;
+        ELSE reason_for_delay
+    END,
+    refund_request,
+    DATEDIFF(DAY, date_of_purchase, date_of_journey),
+    0,      -- scheduled_duration_minutes, calculated in 2.4
+    NULL,   -- delay_minutes, calculated in 2.4
+    CONCAT(departure_station, &#x27; -&gt; &#x27;, arrival_destination)
+FROM stg_railway_raw;
+
+-- 2.4 Calculate the minutes columns
+-- if the result is negative, the train passed midnight, so add 1440 minutes (one day)
+UPDATE clean_railway_journeys
+SET scheduled_duration_minutes =
+    CASE WHEN arrival_time &gt;= departure_time
+         THEN DATEDIFF(MINUTE, departure_time, arrival_time)
+         ELSE DATEDIFF(MINUTE, departure_time, arrival_time) + 1440
+    END;
+
+-- delay = actual arrival - scheduled arrival (stays NULL for cancelled trips)
+UPDATE clean_railway_journeys
+SET delay_minutes =
+    CASE WHEN actual_arrival_time &gt;= arrival_time
+         THEN DATEDIFF(MINUTE, arrival_time, actual_arrival_time)
+         ELSE DATEDIFF(MINUTE, arrival_time, actual_arrival_time) + 1440
+    END
+WHERE actual_arrival_time IS NOT NULL;
+
+-- 2.5 Checks
+-- number of rows: 31653 expected
+SELECT
+    COUNT(*) AS total_cleaned_rows,
+    CASE WHEN COUNT(*) = 31653 THEN &#x27;PASSED&#x27; ELSE &#x27;FAILED&#x27; END AS row_count_check
+FROM clean_railway_journeys;
+
+-- duplicate transaction ids: no rows expected (the primary key also blocks duplicates)
+SELECT transaction_id, COUNT(*) AS times_found
+FROM stg_railway_raw
+GROUP BY transaction_id
+HAVING COUNT(*) &gt; 1;
+
+-- bad values: all should be 0
+SELECT
+    SUM(CASE WHEN price &lt;= 0 THEN 1 ELSE 0 END) AS invalid_prices,
+    SUM(CASE WHEN lead_time_days &lt; 0 THEN 1 ELSE 0 END) AS invalid_lead_times
+FROM clean_railway_journeys;
+
+-- delay reasons after cleaning
+SELECT reason_for_delay, COUNT(*) AS record_count
+FROM clean_railway_journeys
+GROUP BY reason_for_delay
+ORDER BY record_count DESC;
+
+-- cancelled trips must have NULL actual arrival and NULL delay
+SELECT
+    journey_status,
+    COUNT(*) AS total_records,
+    SUM(CASE WHEN actual_arrival_time IS NULL THEN 1 ELSE 0 END) AS null_actual_arrivals,
+    SUM(CASE WHEN delay_minutes IS NULL THEN 1 ELSE 0 END) AS null_delay_minutes
+FROM clean_railway_journeys
+GROUP BY journey_status
+ORDER BY total_records DESC;
+
+-- no plain &#x27;Edinburgh&#x27; should be left: 0 expected
+SELECT COUNT(*) AS edinburgh_left
+FROM clean_railway_journeys
+WHERE arrival_destination = &#x27;Edinburgh&#x27;;
+
+</code></pre></div><div class="tabpane" data-pane="2"><div class="en"><b>03_star_schema_dwh.sql</b> · 4 dimensions, 1 fact table, integrity checks. · <a class="dlink" href="https://github.com/hassanmhsalem-dot/UK-Train-Rides/blob/main/SQL/03_star_schema_dwh.sql" target="_blank" rel="noopener">open in the repo &#8599;</a></div><pre class="code"><code class="language-sql">-- Step 3: build the star schema from clean_railway_journeys (output of 02)
+-- 4 dimension tables + 1 fact table
+
+DROP TABLE IF EXISTS fact_journeys;
+DROP TABLE IF EXISTS dim_journey_status;
+DROP TABLE IF EXISTS dim_ticket_payment;
+DROP TABLE IF EXISTS dim_station;
+DROP TABLE IF EXISTS dim_date;
+
+-- 3.1 dim_date: one row per day from 2023-12-01 to 2024-05-31
+CREATE TABLE dim_date (
+    date_key INT NOT NULL,          -- format yyyymmdd, e.g. 20240101
+    full_date DATE NOT NULL,
+    year_num INT NOT NULL,
+    quarter_num INT NOT NULL,
+    quarter_name VARCHAR(10) NOT NULL,
+    month_num INT NOT NULL,
+    month_name VARCHAR(20) NOT NULL,
+    month_year VARCHAR(20) NOT NULL,
+    day_num INT NOT NULL,
+    day_name VARCHAR(20) NOT NULL,
+    day_of_week INT NOT NULL,
+    is_weekend INT NOT NULL,
+    CONSTRAINT pk_dim_date PRIMARY KEY (date_key),
+    CONSTRAINT uq_dim_date_full UNIQUE (full_date),
+    CONSTRAINT chk_dim_date_weekend CHECK (is_weekend IN (0, 1))
+);
+
+DECLARE @d DATE = &#x27;2023-12-01&#x27;;
+
+WHILE @d &lt;= &#x27;2024-05-31&#x27;
+BEGIN
+    INSERT INTO dim_date (
+        date_key, full_date, year_num, quarter_num, quarter_name, month_num,
+        month_name, month_year, day_num, day_name, day_of_week, is_weekend
+    )
+    VALUES (
+        YEAR(@d) * 10000 + MONTH(@d) * 100 + DAY(@d),
+        @d,
+        YEAR(@d),
+        DATEPART(QUARTER, @d),
+        CONCAT(&#x27;Q&#x27;, DATEPART(QUARTER, @d)),
+        MONTH(@d),
+        DATENAME(MONTH, @d),
+        CONCAT(YEAR(@d), &#x27;-&#x27;, RIGHT(CONCAT(&#x27;0&#x27;, MONTH(@d)), 2)),
+        DAY(@d),
+        DATENAME(WEEKDAY, @d),
+        DATEPART(WEEKDAY, @d),
+        CASE WHEN DATENAME(WEEKDAY, @d) IN (&#x27;Saturday&#x27;, &#x27;Sunday&#x27;) THEN 1 ELSE 0 END
+    );
+
+    SET @d = DATEADD(DAY, 1, @d);
+END;
+
+-- 3.2 dim_station: every station that appears as departure or arrival
+-- is_hub_station = 1 for the 9 busiest interchanges (about 4,000+ journeys each)
+CREATE TABLE dim_station (
+    station_key INT IDENTITY(1, 1) NOT NULL,
+    station_name VARCHAR(100) NOT NULL,
+    is_hub_station INT NOT NULL CONSTRAINT df_dim_station_hub DEFAULT (0),
+    CONSTRAINT pk_dim_station PRIMARY KEY (station_key),
+    CONSTRAINT uq_dim_station_name UNIQUE (station_name),
+    CONSTRAINT chk_dim_station_hub CHECK (is_hub_station IN (0, 1))
+);
+
+INSERT INTO dim_station (station_name, is_hub_station)
+SELECT
+    s.station_name,
+    CASE WHEN s.station_name IN (
+        &#x27;Birmingham New Street&#x27;, &#x27;Liverpool Lime Street&#x27;, &#x27;London Euston&#x27;,
+        &#x27;London Kings Cross&#x27;, &#x27;London Paddington&#x27;, &#x27;London St Pancras&#x27;,
+        &#x27;Manchester Piccadilly&#x27;, &#x27;Reading&#x27;, &#x27;York&#x27;
+    ) THEN 1 ELSE 0 END
+FROM (
+    SELECT departure_station AS station_name FROM clean_railway_journeys
+    UNION
+    SELECT arrival_destination FROM clean_railway_journeys
+) s
+ORDER BY s.station_name;
+
+-- 3.3 dim_ticket_payment: each distinct combination of ticket and payment details
+CREATE TABLE dim_ticket_payment (
+    ticket_payment_key INT IDENTITY(1, 1) NOT NULL,
+    purchase_type VARCHAR(20) NOT NULL,
+    payment_method VARCHAR(30) NOT NULL,
+    railcard VARCHAR(20) NOT NULL,
+    ticket_class VARCHAR(20) NOT NULL,
+    ticket_type VARCHAR(20) NOT NULL,
+    CONSTRAINT pk_dim_ticket_payment PRIMARY KEY (ticket_payment_key),
+    CONSTRAINT uq_ticket_payment UNIQUE (purchase_type, payment_method, railcard, ticket_class, ticket_type)
+);
+
+INSERT INTO dim_ticket_payment (purchase_type, payment_method, railcard, ticket_class, ticket_type)
+SELECT DISTINCT purchase_type, payment_method, railcard, ticket_class, ticket_type
+FROM clean_railway_journeys
+ORDER BY purchase_type, payment_method, railcard, ticket_class, ticket_type;
+
+-- 3.4 dim_journey_status: each distinct combination of status, delay reason and refund
+CREATE TABLE dim_journey_status (
+    journey_status_key INT IDENTITY(1, 1) NOT NULL,
+    journey_status VARCHAR(20) NOT NULL,
+    reason_for_delay VARCHAR(100) NOT NULL,
+    refund_request VARCHAR(10) NOT NULL,
+    CONSTRAINT pk_dim_journey_status PRIMARY KEY (journey_status_key),
+    CONSTRAINT uq_journey_status UNIQUE (journey_status, reason_for_delay, refund_request)
+);
+
+INSERT INTO dim_journey_status (journey_status, reason_for_delay, refund_request)
+SELECT DISTINCT journey_status, reason_for_delay, refund_request
+FROM clean_railway_journeys
+ORDER BY journey_status, reason_for_delay, refund_request;
+
+-- 3.5 fact_journeys: one row per ticket transaction
+CREATE TABLE fact_journeys (
+    journey_key INT IDENTITY(1, 1) NOT NULL,
+    transaction_id VARCHAR(50) NOT NULL,
+    purchase_date_key INT NOT NULL,
+    journey_date_key INT NOT NULL,
+    departure_station_key INT NOT NULL,
+    arrival_station_key INT NOT NULL,
+    ticket_payment_key INT NOT NULL,
+    journey_status_key INT NOT NULL,
+    departure_time TIME(0) NOT NULL,
+    arrival_time TIME(0) NOT NULL,
+    actual_arrival_time TIME(0) NULL,
+    price DECIMAL(10, 2) NOT NULL,
+    lead_time_days INT NOT NULL,
+    scheduled_duration_minutes INT NOT NULL,
+    delay_minutes INT NULL,
+    is_delayed INT NOT NULL,
+    is_cancelled INT NOT NULL,
+    is_refunded INT NOT NULL,
+    CONSTRAINT pk_fact_journeys PRIMARY KEY (journey_key),
+    CONSTRAINT uq_fact_transaction_id UNIQUE (transaction_id),
+    CONSTRAINT fk_fact_purchase_date FOREIGN KEY (purchase_date_key) REFERENCES dim_date(date_key),
+    CONSTRAINT fk_fact_journey_date FOREIGN KEY (journey_date_key) REFERENCES dim_date(date_key),
+    CONSTRAINT fk_fact_departure_station FOREIGN KEY (departure_station_key) REFERENCES dim_station(station_key),
+    CONSTRAINT fk_fact_arrival_station FOREIGN KEY (arrival_station_key) REFERENCES dim_station(station_key),
+    CONSTRAINT fk_fact_ticket_payment FOREIGN KEY (ticket_payment_key) REFERENCES dim_ticket_payment(ticket_payment_key),
+    CONSTRAINT fk_fact_journey_status FOREIGN KEY (journey_status_key) REFERENCES dim_journey_status(journey_status_key),
+    CONSTRAINT chk_fact_price CHECK (price &gt; 0),
+    CONSTRAINT chk_fact_is_delayed CHECK (is_delayed IN (0, 1)),
+    CONSTRAINT chk_fact_is_cancelled CHECK (is_cancelled IN (0, 1)),
+    CONSTRAINT chk_fact_is_refunded CHECK (is_refunded IN (0, 1))
+);
+
+-- each join below finds the key of the matching dimension row
+INSERT INTO fact_journeys (
+    transaction_id, purchase_date_key, journey_date_key, departure_station_key,
+    arrival_station_key, ticket_payment_key, journey_status_key, departure_time,
+    arrival_time, actual_arrival_time, price, lead_time_days,
+    scheduled_duration_minutes, delay_minutes, is_delayed, is_cancelled, is_refunded
+)
+SELECT
+    c.transaction_id,
+    YEAR(c.date_of_purchase) * 10000 + MONTH(c.date_of_purchase) * 100 + DAY(c.date_of_purchase),
+    YEAR(c.date_of_journey) * 10000 + MONTH(c.date_of_journey) * 100 + DAY(c.date_of_journey),
+    dep.station_key,
+    arr.station_key,
+    tp.ticket_payment_key,
+    js.journey_status_key,
+    c.departure_time,
+    c.arrival_time,
+    c.actual_arrival_time,
+    c.price,
+    c.lead_time_days,
+    c.scheduled_duration_minutes,
+    c.delay_minutes,
+    CASE WHEN c.journey_status = &#x27;Delayed&#x27; THEN 1 ELSE 0 END,
+    CASE WHEN c.journey_status = &#x27;Cancelled&#x27; THEN 1 ELSE 0 END,
+    CASE WHEN c.refund_request = &#x27;Yes&#x27; THEN 1 ELSE 0 END
+FROM clean_railway_journeys c
+INNER JOIN dim_station dep ON c.departure_station = dep.station_name
+INNER JOIN dim_station arr ON c.arrival_destination = arr.station_name
+INNER JOIN dim_ticket_payment tp
+    ON c.purchase_type = tp.purchase_type
+   AND c.payment_method = tp.payment_method
+   AND c.railcard = tp.railcard
+   AND c.ticket_class = tp.ticket_class
+   AND c.ticket_type = tp.ticket_type
+INNER JOIN dim_journey_status js
+    ON c.journey_status = js.journey_status
+   AND c.reason_for_delay = js.reason_for_delay
+   AND c.refund_request = js.refund_request;
+
+-- 3.6 Checks
+-- row count of each table
+SELECT &#x27;dim_date&#x27; AS table_name, COUNT(*) AS row_count FROM dim_date
+UNION ALL
+SELECT &#x27;dim_station&#x27;, COUNT(*) FROM dim_station
+UNION ALL
+SELECT &#x27;dim_ticket_payment&#x27;, COUNT(*) FROM dim_ticket_payment
+UNION ALL
+SELECT &#x27;dim_journey_status&#x27;, COUNT(*) FROM dim_journey_status
+UNION ALL
+SELECT &#x27;fact_journeys&#x27;, COUNT(*) FROM fact_journeys;
+
+-- the fact table must have all 31653 rows (no row lost in the joins)
+SELECT
+    COUNT(*) AS total_fact_rows,
+    SUM(price) AS total_fact_revenue,
+    SUM(is_delayed) AS total_delayed_trips,
+    SUM(is_cancelled) AS total_cancelled_trips,
+    SUM(is_refunded) AS total_refunded_trips,
+    CASE WHEN COUNT(*) = 31653 THEN &#x27;PASSED&#x27; ELSE &#x27;FAILED&#x27; END AS model_integrity_check
+FROM fact_journeys;
+
+</code></pre></div><div class="tabpane" data-pane="3"><div class="en"><b>04_analytics_queries.sql</b> · 12 analytical queries, each answers a question. · <a class="dlink" href="https://github.com/hassanmhsalem-dot/UK-Train-Rides/blob/main/SQL/04_analytics_queries.sql" target="_blank" rel="noopener">open in the repo &#8599;</a></div><pre class="code"><code class="language-sql">-- Step 4: analytics queries on the star schema (run after 03)
+-- Each query answers one business question.
+
+-- 1A: Which ticket class / ticket type earns the most?
+SELECT
+    tp.ticket_class,
+    tp.ticket_type,
+    COUNT(*) AS ticket_volume,
+    ROUND(100.0 * COUNT(*) / (SELECT COUNT(*) FROM fact_journeys), 2) AS volume_share_pct,
+    SUM(f.price) AS total_revenue,
+    ROUND(100.0 * SUM(f.price) / (SELECT SUM(price) FROM fact_journeys), 2) AS revenue_share_pct,
+    ROUND(AVG(f.price), 2) AS avg_ticket_price
+FROM fact_journeys f
+INNER JOIN dim_ticket_payment tp ON f.ticket_payment_key = tp.ticket_payment_key
+GROUP BY tp.ticket_class, tp.ticket_type
+ORDER BY total_revenue DESC;
+
+-- 1B: Which purchase channel / payment method earns the most?
+SELECT
+    tp.purchase_type,
+    tp.payment_method,
+    COUNT(*) AS ticket_volume,
+    ROUND(100.0 * COUNT(*) / (SELECT COUNT(*) FROM fact_journeys), 2) AS volume_share_pct,
+    SUM(f.price) AS total_revenue,
+    ROUND(100.0 * SUM(f.price) / (SELECT SUM(price) FROM fact_journeys), 2) AS revenue_share_pct,
+    ROUND(AVG(f.price), 2) AS avg_ticket_price
+FROM fact_journeys f
+INNER JOIN dim_ticket_payment tp ON f.ticket_payment_key = tp.ticket_payment_key
+GROUP BY tp.purchase_type, tp.payment_method
+ORDER BY total_revenue DESC;
+
+-- 1C: How many tickets use a railcard, and how much revenue do they bring?
+SELECT
+    tp.railcard,
+    COUNT(*) AS ticket_volume,
+    ROUND(100.0 * COUNT(*) / (SELECT COUNT(*) FROM fact_journeys), 2) AS volume_share_pct,
+    SUM(f.price) AS total_revenue,
+    ROUND(100.0 * SUM(f.price) / (SELECT SUM(price) FROM fact_journeys), 2) AS revenue_share_pct,
+    ROUND(AVG(f.price), 2) AS avg_ticket_price
+FROM fact_journeys f
+INNER JOIN dim_ticket_payment tp ON f.ticket_payment_key = tp.ticket_payment_key
+GROUP BY tp.railcard
+ORDER BY ticket_volume DESC;
+
+-- 2A: What are the network on-time, delay and cancellation rates?
+SELECT
+    COUNT(*) AS total_journeys,
+    SUM(CASE WHEN js.journey_status = &#x27;On Time&#x27; THEN 1 ELSE 0 END) AS on_time_journeys,
+    ROUND(100.0 * SUM(CASE WHEN js.journey_status = &#x27;On Time&#x27; THEN 1 ELSE 0 END) / COUNT(*), 2) AS on_time_rate_pct,
+    SUM(f.is_delayed) AS delayed_journeys,
+    ROUND(100.0 * SUM(f.is_delayed) / COUNT(*), 2) AS delay_rate_pct,
+    SUM(f.is_cancelled) AS cancelled_journeys,
+    ROUND(100.0 * SUM(f.is_cancelled) / COUNT(*), 2) AS cancellation_rate_pct,
+    SUM(f.delay_minutes) AS total_delay_minutes,
+    ROUND(1.0 * SUM(f.delay_minutes) / NULLIF(SUM(f.is_delayed), 0), 2) AS avg_delay_minutes_per_delayed_trip
+FROM fact_journeys f
+INNER JOIN dim_journey_status js ON f.journey_status_key = js.journey_status_key;
+
+-- 2B: Which delay reasons cause the most disruption?
+SELECT
+    js.reason_for_delay,
+    COUNT(*) AS total_disruptions,
+    ROUND(100.0 * COUNT(*) / (SELECT COUNT(*)
+                              FROM fact_journeys f2
+                              INNER JOIN dim_journey_status js2 ON f2.journey_status_key = js2.journey_status_key
+                              WHERE js2.journey_status IN (&#x27;Delayed&#x27;, &#x27;Cancelled&#x27;)), 2) AS disruption_share_pct,
+    SUM(f.is_delayed) AS delayed_trips,
+    SUM(f.is_cancelled) AS cancelled_trips,
+    COALESCE(SUM(f.delay_minutes), 0) AS total_delay_minutes,
+    ROUND(AVG(CASE WHEN f.is_delayed = 1 THEN CAST(f.delay_minutes AS FLOAT) END), 2) AS avg_delay_minutes
+FROM fact_journeys f
+INNER JOIN dim_journey_status js ON f.journey_status_key = js.journey_status_key
+WHERE js.journey_status IN (&#x27;Delayed&#x27;, &#x27;Cancelled&#x27;)
+GROUP BY js.reason_for_delay
+ORDER BY total_disruptions DESC;
+
+-- 3A: What are the 10 busiest routes?
+SELECT TOP (10)
+    CONCAT(dep.station_name, &#x27; -&gt; &#x27;, arr.station_name) AS corridor_route,
+    COUNT(*) AS total_journeys,
+    SUM(f.price) AS total_revenue,
+    ROUND(AVG(f.price), 2) AS avg_ticket_price,
+    ROUND(100.0 * SUM(f.is_delayed) / COUNT(*), 2) AS delay_rate_pct,
+    ROUND(100.0 * SUM(f.is_cancelled) / COUNT(*), 2) AS cancellation_rate_pct,
+    ROUND(AVG(CASE WHEN f.is_delayed = 1 THEN CAST(f.delay_minutes AS FLOAT) END), 2) AS avg_delay_when_delayed
+FROM fact_journeys f
+INNER JOIN dim_station dep ON f.departure_station_key = dep.station_key
+INNER JOIN dim_station arr ON f.arrival_station_key = arr.station_key
+GROUP BY dep.station_name, arr.station_name
+ORDER BY total_journeys DESC;
+
+-- 3B: Which 10 routes earn the most, and what share of total revenue is that?
+SELECT TOP (10)
+    CONCAT(dep.station_name, &#x27; -&gt; &#x27;, arr.station_name) AS corridor_route,
+    SUM(f.price) AS total_revenue,
+    ROUND(100.0 * SUM(f.price) / (SELECT SUM(price) FROM fact_journeys), 2) AS network_revenue_share_pct,
+    COUNT(*) AS total_journeys,
+    ROUND(AVG(f.price), 2) AS avg_ticket_price,
+    ROUND(100.0 * SUM(f.is_delayed) / COUNT(*), 2) AS delay_rate_pct,
+    ROUND(100.0 * SUM(f.is_cancelled) / COUNT(*), 2) AS cancellation_rate_pct
+FROM fact_journeys f
+INNER JOIN dim_station dep ON f.departure_station_key = dep.station_key
+INNER JOIN dim_station arr ON f.arrival_station_key = arr.station_key
+GROUP BY dep.station_name, arr.station_name
+ORDER BY total_revenue DESC;
+
+-- 3C: How does each departure station perform (volume, revenue, punctuality)?
+SELECT
+    dep.station_name,
+    CASE WHEN dep.is_hub_station = 1 THEN &#x27;Yes&#x27; ELSE &#x27;No&#x27; END AS is_hub_station,
+    COUNT(*) AS total_departures,
+    SUM(f.price) AS total_revenue,
+    ROUND(100.0 * SUM(CASE WHEN f.is_delayed = 0 AND f.is_cancelled = 0 THEN 1 ELSE 0 END) / COUNT(*), 2) AS on_time_rate_pct,
+    ROUND(100.0 * SUM(f.is_delayed) / COUNT(*), 2) AS delay_rate_pct,
+    ROUND(100.0 * SUM(f.is_cancelled) / COUNT(*), 2) AS cancellation_rate_pct,
+    COALESCE(SUM(f.delay_minutes), 0) AS total_delay_minutes
+FROM fact_journeys f
+INNER JOIN dim_station dep ON f.departure_station_key = dep.station_key
+GROUP BY dep.station_name, dep.is_hub_station
+ORDER BY total_departures DESC;
+
+-- 4A: How many refunds are requested for each journey status, and what do they cost?
+SELECT
+    js.journey_status,
+    COUNT(*) AS total_journeys,
+    SUM(f.is_refunded) AS refund_requests,
+    ROUND(100.0 * SUM(f.is_refunded) / COUNT(*), 2) AS refund_request_rate_pct,
+    SUM(f.price) AS total_ticket_value,
+    SUM(CASE WHEN f.is_refunded = 1 THEN f.price ELSE 0 END) AS refunded_revenue,
+    SUM(CASE WHEN f.is_refunded = 0 THEN f.price ELSE 0 END) AS net_retained_revenue,
+    ROUND(100.0 * SUM(CASE WHEN f.is_refunded = 1 THEN f.price ELSE 0 END) / NULLIF(SUM(f.price), 0), 2) AS revenue_lost_pct
+FROM fact_journeys f
+INNER JOIN dim_journey_status js ON f.journey_status_key = js.journey_status_key
+GROUP BY js.journey_status
+ORDER BY refund_requests DESC;
+
+-- 4B: Which delay reasons cost the most in refunds?
+SELECT
+    js.reason_for_delay,
+    COUNT(*) AS impacted_journeys,
+    SUM(f.is_refunded) AS refund_requests,
+    ROUND(100.0 * SUM(f.is_refunded) / COUNT(*), 2) AS refund_claim_rate_pct,
+    SUM(CASE WHEN f.is_refunded = 1 THEN f.price ELSE 0 END) AS total_refunded_amount,
+    ROUND(100.0 * SUM(CASE WHEN f.is_refunded = 1 THEN f.price ELSE 0 END)
+          / (SELECT SUM(f2.price)
+             FROM fact_journeys f2
+             INNER JOIN dim_journey_status js2 ON f2.journey_status_key = js2.journey_status_key
+             WHERE js2.journey_status IN (&#x27;Delayed&#x27;, &#x27;Cancelled&#x27;) AND f2.is_refunded = 1), 2) AS refund_cost_share_pct
+FROM fact_journeys f
+INNER JOIN dim_journey_status js ON f.journey_status_key = js.journey_status_key
+WHERE js.journey_status IN (&#x27;Delayed&#x27;, &#x27;Cancelled&#x27;)
+GROUP BY js.reason_for_delay
+ORDER BY total_refunded_amount DESC;
+
+-- 5A: How do journeys and revenue change from month to month?
+-- the CTE builds one row per month; we join it to itself to get the previous month
+WITH monthly AS (
+    SELECT
+        d.year_num * 12 + d.month_num AS month_seq,
+        d.month_name,
+        d.month_year,
+        COUNT(*) AS journey_count,
+        SUM(f.price) AS total_revenue,
+        ROUND(AVG(f.price), 2) AS avg_ticket_price
+    FROM fact_journeys f
+    INNER JOIN dim_date d ON f.journey_date_key = d.date_key
+    GROUP BY d.year_num * 12 + d.month_num, d.month_name, d.month_year
+)
+SELECT
+    cur.month_year,
+    cur.month_name,
+    cur.journey_count,
+    prev.journey_count AS prev_month_journeys,
+    ROUND(100.0 * (cur.journey_count - prev.journey_count) / NULLIF(prev.journey_count, 0), 2) AS mom_volume_growth_pct,
+    cur.total_revenue,
+    prev.total_revenue AS prev_month_revenue,
+    ROUND(100.0 * (cur.total_revenue - prev.total_revenue) / NULLIF(prev.total_revenue, 0), 2) AS mom_revenue_growth_pct,
+    cur.avg_ticket_price
+FROM monthly cur
+LEFT JOIN monthly prev ON prev.month_seq = cur.month_seq - 1
+ORDER BY cur.month_seq;
+
+-- 5B: How does service quality change each month?
+SELECT
+    d.month_year,
+    COUNT(*) AS journey_count,
+    ROUND(100.0 * SUM(CASE WHEN f.is_delayed = 0 AND f.is_cancelled = 0 THEN 1 ELSE 0 END) / COUNT(*), 2) AS on_time_rate_pct,
+    ROUND(100.0 * SUM(f.is_delayed) / COUNT(*), 2) AS delay_rate_pct,
+    ROUND(100.0 * SUM(f.is_cancelled) / COUNT(*), 2) AS cancellation_rate_pct,
+    ROUND(100.0 * SUM(f.is_refunded) / COUNT(*), 2) AS refund_rate_pct,
+    COALESCE(SUM(f.delay_minutes), 0) AS total_delay_minutes,
+    ROUND(1.0 * SUM(f.delay_minutes) / COUNT(*), 2) AS avg_delay_minutes_per_scheduled_trip
+FROM fact_journeys f
+INNER JOIN dim_date d ON f.journey_date_key = d.date_key
+GROUP BY d.year_num, d.month_num, d.month_year
+ORDER BY d.year_num, d.month_num;
+
+</code></pre></div></div><div class="en"><b>Star schema</b></div><div class="ar sub">نجم واحد و<bdi dir="ltr">4</bdi> أبعاد: كل سؤال بقى استعلام واحد.</div><div class="dotwrap">
+
+<!-- Generated by graphviz version 2.43.0 (0)
+ -->
+<!-- Title: G Pages: 1 -->
+<svg width="490pt" height="206pt"
+ viewBox="0.00 0.00 490.00 206.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 202)">
+<title>G</title>
+<!-- fact_journeys -->
+<g id="node1" class="node">
+<title>fact_journeys</title>
+<path fill="#e88b1a" stroke="#2a4a73" d="M470,-117C470,-117 382,-117 382,-117 376,-117 370,-111 370,-105 370,-105 370,-93 370,-93 370,-87 376,-81 382,-81 382,-81 470,-81 470,-81 476,-81 482,-87 482,-93 482,-93 482,-105 482,-105 482,-111 476,-117 470,-117"/>
+<text text-anchor="middle" x="426" y="-95.3" font-family="Times,serif" font-size="14.00" fill="#0b172f">fact_journeys</text>
+</g>
+<!-- dim_date -->
+<g id="node2" class="node">
+<title>dim_date</title>
+<path fill="#12233f" stroke="#2a4a73" d="M109,-198C109,-198 51,-198 51,-198 45,-198 39,-192 39,-186 39,-186 39,-174 39,-174 39,-168 45,-162 51,-162 51,-162 109,-162 109,-162 115,-162 121,-168 121,-174 121,-174 121,-186 121,-186 121,-192 115,-198 109,-198"/>
+<text text-anchor="middle" x="80" y="-176.3" font-family="Times,serif" font-size="14.00" fill="#e8edf5">dim_date</text>
+</g>
+<!-- dim_date&#45;&gt;fact_journeys -->
+<g id="edge1" class="edge">
+<title>dim_date&#45;&gt;fact_journeys</title>
+<path fill="none" stroke="#e88b1a" d="M121.45,-177.65C175.26,-173.62 272.83,-163.12 352,-137 363.66,-133.15 375.72,-127.61 386.59,-121.94"/>
+<polygon fill="#e88b1a" stroke="#e88b1a" points="388.28,-125 395.42,-117.18 384.95,-118.84 388.28,-125"/>
+<text text-anchor="middle" x="265" y="-175.8" font-family="Times,serif" font-size="14.00"> purchase / journey date</text>
+</g>
+<!-- dim_station -->
+<g id="node3" class="node">
+<title>dim_station</title>
+<path fill="#12233f" stroke="#2a4a73" d="M118,-144C118,-144 42,-144 42,-144 36,-144 30,-138 30,-132 30,-132 30,-120 30,-120 30,-114 36,-108 42,-108 42,-108 118,-108 118,-108 124,-108 130,-114 130,-120 130,-120 130,-132 130,-132 130,-138 124,-144 118,-144"/>
+<text text-anchor="middle" x="80" y="-122.3" font-family="Times,serif" font-size="14.00" fill="#e8edf5">dim_station</text>
+</g>
+<!-- dim_station&#45;&gt;fact_journeys -->
+<g id="edge2" class="edge">
+<title>dim_station&#45;&gt;fact_journeys</title>
+<path fill="none" stroke="#e88b1a" d="M130.29,-122.13C190.63,-117.4 293.03,-109.36 359.83,-104.11"/>
+<polygon fill="#e88b1a" stroke="#e88b1a" points="360.13,-107.6 369.83,-103.33 359.58,-100.62 360.13,-107.6"/>
+<text text-anchor="middle" x="265" y="-121.8" font-family="Times,serif" font-size="14.00"> departure / arrival</text>
+</g>
+<!-- dim_ticket_payment -->
+<g id="node4" class="node">
+<title>dim_ticket_payment</title>
+<path fill="#12233f" stroke="#2a4a73" d="M148,-90C148,-90 12,-90 12,-90 6,-90 0,-84 0,-78 0,-78 0,-66 0,-66 0,-60 6,-54 12,-54 12,-54 148,-54 148,-54 154,-54 160,-60 160,-66 160,-66 160,-78 160,-78 160,-84 154,-90 148,-90"/>
+<text text-anchor="middle" x="80" y="-68.3" font-family="Times,serif" font-size="14.00" fill="#e8edf5">dim_ticket_payment</text>
+</g>
+<!-- dim_ticket_payment&#45;&gt;fact_journeys -->
+<g id="edge3" class="edge">
+<title>dim_ticket_payment&#45;&gt;fact_journeys</title>
+<path fill="none" stroke="#e88b1a" d="M160.35,-78.23C220.78,-82.97 302.96,-89.42 359.63,-93.87"/>
+<polygon fill="#e88b1a" stroke="#e88b1a" points="359.66,-97.38 369.9,-94.68 360.2,-90.4 359.66,-97.38"/>
+</g>
+<!-- dim_journey_status -->
+<g id="node5" class="node">
+<title>dim_journey_status</title>
+<path fill="#12233f" stroke="#2a4a73" d="M145.5,-36C145.5,-36 14.5,-36 14.5,-36 8.5,-36 2.5,-30 2.5,-24 2.5,-24 2.5,-12 2.5,-12 2.5,-6 8.5,0 14.5,0 14.5,0 145.5,0 145.5,0 151.5,0 157.5,-6 157.5,-12 157.5,-12 157.5,-24 157.5,-24 157.5,-30 151.5,-36 145.5,-36"/>
+<text text-anchor="middle" x="80" y="-14.3" font-family="Times,serif" font-size="14.00" fill="#e8edf5">dim_journey_status</text>
+</g>
+<!-- dim_journey_status&#45;&gt;fact_journeys -->
+<g id="edge4" class="edge">
+<title>dim_journey_status&#45;&gt;fact_journeys</title>
+<path fill="none" stroke="#e88b1a" d="M157.75,-31.8C212.31,-42.18 287.11,-57.57 352,-75 355.56,-75.96 359.2,-76.99 362.86,-78.06"/>
+<polygon fill="#e88b1a" stroke="#e88b1a" points="361.99,-81.45 372.58,-81 364.02,-74.75 361.99,-81.45"/>
+</g>
+</g>
+</svg>
+</div><div class="row"><div class="col" style="flex:1"></div><div class="col" style="flex:2"></div><div class="col" style="flex:1"></div></div></div><div class="subpane" data-view="files"><div id="sqf"></div></div></div></div><div class="pagenav"><button class="pill nav-pill" data-go="home">&#9664; Start &amp; Data</button><button class="pill nav-pill go" data-go="problems">Problems &#9654;</button></div></section><section class="station" id="st-problems" data-key="problems"><div class="route-wrap"><div class="route"><div class="st"><div class="dot"><svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#E88B1A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg></div>Start &amp; Data</div><div class="rail"></div><div class="st"><div class="dot"><svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#E88B1A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0 5 5L21 21l-3 .5-9-9"/><path d="M6 3l4 4-2.5 2.5L3.5 5.5z"/></svg></div>Tools</div><div class="rail"></div><div class="st on"><div class="dot on"><svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#0B172F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 16H3z"/><path d="M12 9v5"/><path d="M12 17h.01"/></svg></div>Problems</div><div class="rail"></div><div class="st"><div class="dot"><svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#E88B1A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.4 8.3-8 9-4.6-.7-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div>Handling</div><div class="rail"></div><div class="st"><div class="dot"><svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#E88B1A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4"/><path d="M5 4h13l-2 4 2 4H5"/></svg></div>Results</div><div class="rail"></div><div class="st"><div class="dot"><svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#E88B1A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 21V4"/><path d="M6 4h11l-1.5 4L17 12H6"/></svg></div>Close</div><div class="train" style="left:50.00%"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#E88B1A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="13" rx="3"/><path d="M4 10h16"/><path d="M9 3v3"/><path d="M15 3v3"/><circle cx="8.5" cy="13" r="1"/><circle cx="15.5" cy="13" r="1"/><path d="M7 19l-2 2"/><path d="M17 19l2 2"/></svg></div></div></div><div class="widget"><script>(function(){try{var p=window.parent,k='problems';if(p.sessionStorage.getItem('rail_station')!==k){p.sessionStorage.setItem('rail_station',k);var d=p.document;d.querySelectorAll('*').forEach(function(e){if(e.scrollTop>0)e.scrollTop=0;});p.scrollTo(0,0);}}catch(e){}})();</script></div><div class="stage-hdr" style="--acc:#E8B01A;background-image:linear-gradient(96deg, rgba(11,23,47,.98) 0%, rgba(11,23,47,.93) 44%, rgba(18,35,63,.55) 72%, rgba(18,35,63,.18) 100%),url(assets/fb7caefae6e5.jpg);"><div class="no">STOP 03</div><h2>The problems</h2><p class="en">Numbers that hurt, all from the same table.</p><p class="ar sub ta-l">أرقام بتوجع، وكلها من نفس الجدول.</p></div><div class="row"><div class="col" style="flex:1"><div class="kpi"><div class="n">4,172</div><div class="kl"><div class="l en">incidents</div><div class="ar sub">حادثة</div></div></div></div><div class="col" style="flex:1"><div class="kpi"><div class="n">2,486</div><div class="kl"><div class="l en">controllable</div><div class="ar sub">داخل إيدنا</div></div></div></div><div class="col" style="flex:1"><div class="kpi"><div class="n">96,753</div><div class="kl"><div class="l en">minutes lost</div><div class="ar sub">دقيقة ضايعة</div></div></div></div><div class="col" style="flex:1"><div class="kpi"><div class="n">42.2</div><div class="kl"><div class="l en">avg delay, min</div><div class="ar sub">متوسط المتأخرة</div></div></div></div></div><div class="row"><div class="col" style="flex:1"><div class="en"><b>Incidents by cause</b></div><div class="ar sub ta-l">مين بيعمل الحوادث؟ الطقس الأول، بس الداخلي أكتر.</div><div class="chart" data-chart="0" style="min-height:320px"></div><details class="exp"><summary>Detail: question, insight, why this chart</summary><div class="exp-body"><div class="explain-box">
+        <div class="en"><b>Question</b></div><div class="ar">أنهي سبب بيعمل أكتر حوادث: تأخير أو إلغاء؟</div>
+        
+        <div class="en"><b>Insight</b></div><div class="ar">الطقس الأول بـ <bdi dir="ltr">1,372</bdi> حادثة، لكن الإشارات والطواقم والأعطال مع بعض = <bdi dir="ltr">2,486</bdi> حادثة، يعني <bdi dir="ltr">59.6%</bdi> من كل الحوادث. الإشارات لوحدها <bdi dir="ltr">970</bdi>، أعلى من أي سبب داخلي تاني.</div>
+        <div class="en"><b>Why this chart</b></div><div class="ar"><bdi dir="ltr">Bar</bdi> مترتب لأننا بنقارن <bdi dir="ltr">5</bdi> فئات والترتيب هو الرسالة، وأعلى عمود برتقاني.</div>
+        </div></div></details></div><div class="col" style="flex:1"><div class="en"><b>Delay minutes by cause</b></div><div class="ar sub ta-l">الوقت بيروح فين؟ الطقس <bdi dir="ltr">40,642</bdi> دقيقة.</div><div class="chart" data-chart="1" style="min-height:320px"></div><details class="exp"><summary>Detail: question, insight, why this chart</summary><div class="exp-body"><div class="explain-box">
+        <div class="en"><b>Question</b></div><div class="ar">لما نحسب الوقت الضايع مش عدد الحوادث، الصورة بتتغير؟</div>
+        
+        <div class="en"><b>Insight</b></div><div class="ar">الطقس خارج إيدنا هو أكبر مستهلك للوقت (<bdi dir="ltr">40,642</bdi> دقيقة من <bdi dir="ltr">96,753</bdi>) رغم إنه <bdi dir="ltr">1,372</bdi> حادثة بس. الإشارات <bdi dir="ltr">23,367</bdi> دقيقة، الطواقم <bdi dir="ltr">18,169</bdi>، والأعطال <bdi dir="ltr">11,761</bdi>. الازدحام آخر حاجة بـ <bdi dir="ltr">2,814</bdi>.</div>
+        <div class="en"><b>Why this chart</b></div><div class="ar"><bdi dir="ltr">Bar</bdi> أفقي لأن الأسماء طويلة والترتيب هو الرسالة: بنشوف مين الأول بسرعة، والبرتقالي على الأكبر.</div>
+        </div></div></details></div></div><div class="row"><div class="col" style="flex:1"><div class="en"><b>Inside our control vs outside</b></div><div class="ar sub ta-l">داخل إيدنا مقابل خارج إيدنا.</div><div class="chart" data-chart="2" style="min-height:320px"></div><details class="exp"><summary>Detail: question, insight, why this chart</summary><div class="exp-body"><div class="explain-box">
+        <div class="en"><b>Question</b></div><div class="ar">الحوادث اللي بتوقف القطر: كام واحدة منها كانت في إيد الشركة فعلاً؟</div>
+        
+        <div class="en"><b>Insight</b></div><div class="ar"><bdi dir="ltr">2,486</bdi> حادثة من <bdi dir="ltr">4,172</bdi> (<bdi dir="ltr">59.6%</bdi>) سببها حاجة الشركة تقدر تتحكم فيها، و<bdi dir="ltr">1,686</bdi> بس (<bdi dir="ltr">40.4%</bdi>) خارج إيدها. يعني أغلب اللي بيوقف القطر مش عاصفة، هو صيانة وإشارات وطواقم.</div>
+        <div class="en"><b>Why this chart</b></div><div class="ar"><bdi dir="ltr">Donut</bdi> لأنه جزء من كل واحد، والمقارنة بين نصين بس. البرتقالي على الحصة اللي بنقدر نتحرك فيها عشان العين تروحلها الأول.</div>
+        </div></div></details></div><div class="col" style="flex:1"><div class="bignum big-counter"><div class="n" style="font-size:2.9rem">59.6<span class="u">%</span></div><div class="s en">2,486 of 4,172 incidents were ours to control</div><div class="ar sub ta-l">الإشارات والطواقم والأعطال <bdi dir="ltr">2,486</bdi> حادثة. الطقس أكبر مستهلك للوقت بس أقل من نص الحوادث.</div></div><div class="en small-note">Traffic is last: 2,814 minutes.</div><div class="ar small-note ta-l">الازدحام آخر حاجة بـ <bdi dir="ltr">2,814</bdi> دقيقة.</div></div></div><div class="row"><div class="col" style="flex:1"></div><div class="col" style="flex:2"></div><div class="col" style="flex:1"></div></div><div class="pagenav"><button class="pill nav-pill" data-go="tools">&#9664; Tools</button><button class="pill nav-pill go" data-go="handled">Handling &#9654;</button></div></section><section class="station" id="st-handled" data-key="handled"><div class="route-wrap"><div class="route"><div class="st"><div class="dot"><svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#E88B1A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg></div>Start &amp; Data</div><div class="rail"></div><div class="st"><div class="dot"><svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#E88B1A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0 5 5L21 21l-3 .5-9-9"/><path d="M6 3l4 4-2.5 2.5L3.5 5.5z"/></svg></div>Tools</div><div class="rail"></div><div class="st"><div class="dot"><svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#E88B1A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 16H3z"/><path d="M12 9v5"/><path d="M12 17h.01"/></svg></div>Problems</div><div class="rail"></div><div class="st on"><div class="dot on"><svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#0B172F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.4 8.3-8 9-4.6-.7-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div>Handling</div><div class="rail"></div><div class="st"><div class="dot"><svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#E88B1A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4"/><path d="M5 4h13l-2 4 2 4H5"/></svg></div>Results</div><div class="rail"></div><div class="st"><div class="dot"><svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#E88B1A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 21V4"/><path d="M6 4h11l-1.5 4L17 12H6"/></svg></div>Close</div><div class="train" style="left:64.29%"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#E88B1A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="13" rx="3"/><path d="M4 10h16"/><path d="M9 3v3"/><path d="M15 3v3"/><circle cx="8.5" cy="13" r="1"/><circle cx="15.5" cy="13" r="1"/><path d="M7 19l-2 2"/><path d="M17 19l2 2"/></svg></div></div></div><div class="widget"><script>(function(){try{var p=window.parent,k='handled';if(p.sessionStorage.getItem('rail_station')!==k){p.sessionStorage.setItem('rail_station',k);var d=p.document;d.querySelectorAll('*').forEach(function(e){if(e.scrollTop>0)e.scrollTop=0;});p.scrollTo(0,0);}}catch(e){}})();</script></div><div class="stage-hdr" style="--acc:#2FBF9F;background-image:linear-gradient(96deg, rgba(11,23,47,.98) 0%, rgba(11,23,47,.93) 44%, rgba(18,35,63,.55) 72%, rgba(18,35,63,.18) 100%),url(assets/e219ab63fde5.jpg);"><div class="no">STOP 04</div><h2>How we handled it</h2><p class="en">What the company gave back when a journey went wrong.</p><p class="ar sub ta-l">الشركة عملت إيه لما الرحلة تبوظ.</p><div class="en small-note">The file records a refund request on the ticket, not money paid back.</div><div class="ar sub ta-l">الملف فيه طلب استرداد على التذكرة، مش سجل بفلوس اترجعت.</div></div><div class="row"><div class="col" style="flex:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-content:start"><div class="card"><div class="ci"><div class="ic"><svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#E88B1A" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.4"/><path d="M6 12h.01"/><path d="M18 12h.01"/></svg></div><h4 class="en">Refunds on 1,118 tickets</h4></div><div class="ar sub ta-l"><bdi dir="ltr">3.5%</bdi> من كل التذاكر، <bdi dir="ltr">38,702</bdi> من إيراد <bdi dir="ltr">741,921</bdi>. ولا تذكرة في معادها عليها استرداد.</div></div><div class="card"><div class="ci"><div class="ic"><svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#E88B1A" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5l5 5"/><path d="M14.5 9.5l-5 5"/></svg></div><h4 class="en">Cancelled: the same answer whatever the cause</h4></div><div class="ar sub ta-l"><bdi dir="ltr">572</bdi> من <bdi dir="ltr">1,880</bdi> (<bdi dir="ltr">30.4%</bdi>)، ومن <bdi dir="ltr">29.9%</bdi> لـ<bdi dir="ltr">32.6%</bdi> على الخمس أسباب.</div></div><div class="card"><div class="ci"><div class="ic"><svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#E88B1A" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><h4 class="en">Delayed: two thirds of the money</h4></div><div class="ar sub ta-l"><bdi dir="ltr">546</bdi> من <bdi dir="ltr">2,292</bdi> (<bdi dir="ltr">23.8%</bdi>) بقيمة <bdi dir="ltr">26,165</bdi>، ومتوسط التذكرة <bdi dir="ltr">47.92</bdi> مقابل <bdi dir="ltr">21.92</bdi> للملغي.</div></div><div class="card"><div class="ci"><div class="ic"><svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#E88B1A" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 9 9h-9z"/><path d="M12 3v9h9"/></svg></div><h4 class="en">Where the refund money went</h4></div><div class="ar sub ta-l">الأعطال <bdi dir="ltr">13,227</bdi>، الطواقم <bdi dir="ltr">8,481</bdi>، الازدحام <bdi dir="ltr">3,140</bdi>، الإشارات <bdi dir="ltr">1,317</bdi>، والطقس <bdi dir="ltr">2,775</bdi> من الإلغاءات بس، ومن <bdi dir="ltr">927</bdi> رحلة تأخير طقس ولا واحدة.</div></div><div class="card"><div class="ci"><div class="ic"><svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#E88B1A" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4l6 2 6-2v14l-6 2-6-2-6 2V6z"/><path d="M9 4v14"/><path d="M15 6v14"/></svg></div><h4 class="en">Two corridors carry 56% of it</h4></div><div class="ar sub ta-l">خطّين عليهم <bdi dir="ltr">56%</bdi> من فلوس الاسترداد:<br><bdi dir="ltr">13,126 · Liverpool Lime Street - London Euston</bdi><br><bdi dir="ltr">8,724 · Manchester Piccadilly - London Euston</bdi></div></div></div></div><div class="en small-note">Nothing above an hour was refunded: <b>353</b> journeys ran 60 minutes or more late, and none of them carry a refund request.</div><div class="ar sub ta-l">أي حاجة فوق الساعة مفيش عليها استرداد: <bdi dir="ltr">353</bdi> رحلة اتأخرت <bdi dir="ltr">60</bdi> دقيقة أو أكتر، ولا واحدة عليها طلب استرداد.</div><div class="row"><div class="col" style="flex:1"></div><div class="col" style="flex:2"></div><div class="col" style="flex:1"></div></div><div class="pagenav"><button class="pill nav-pill" data-go="problems">&#9664; Problems</button><button class="pill nav-pill go" data-go="results">Results &#9654;</button></div></section><section class="station" id="st-results" data-key="results"><div class="route-wrap"><div class="route"><div class="st"><div class="dot"><svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#E88B1A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg></div>Start &amp; Data</div><div class="rail"></div><div class="st"><div class="dot"><svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#E88B1A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0 5 5L21 21l-3 .5-9-9"/><path d="M6 3l4 4-2.5 2.5L3.5 5.5z"/></svg></div>Tools</div><div class="rail"></div><div class="st"><div class="dot"><svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#E88B1A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 16H3z"/><path d="M12 9v5"/><path d="M12 17h.01"/></svg></div>Problems</div><div class="rail"></div><div class="st"><div class="dot"><svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#E88B1A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.4 8.3-8 9-4.6-.7-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div>Handling</div><div class="rail"></div><div class="st on"><div class="dot on"><svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#0B172F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4"/><path d="M5 4h13l-2 4 2 4H5"/></svg></div>Results</div><div class="rail"></div><div class="st"><div class="dot"><svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#E88B1A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 21V4"/><path d="M6 4h11l-1.5 4L17 12H6"/></svg></div>Close</div><div class="train" style="left:78.57%"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#E88B1A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="13" rx="3"/><path d="M4 10h16"/><path d="M9 3v3"/><path d="M15 3v3"/><circle cx="8.5" cy="13" r="1"/><circle cx="15.5" cy="13" r="1"/><path d="M7 19l-2 2"/><path d="M17 19l2 2"/></svg></div></div></div><div class="widget"><script>(function(){try{var p=window.parent,k='results';if(p.sessionStorage.getItem('rail_station')!==k){p.sessionStorage.setItem('rail_station',k);var d=p.document;d.querySelectorAll('*').forEach(function(e){if(e.scrollTop>0)e.scrollTop=0;});p.scrollTo(0,0);}}catch(e){}})();</script></div><div class="stage-hdr" style="--acc:#E88B1A;background-image:linear-gradient(96deg, rgba(11,23,47,.98) 0%, rgba(11,23,47,.93) 44%, rgba(18,35,63,.55) 72%, rgba(18,35,63,.18) 100%),url(assets/5e5de4c1049a.jpg);"><div class="no">STOP 05</div><h2>Results</h2><p class="en">One number, three recommendations.</p><p class="ar sub ta-l">رقم واحد، وثلاث توصيات.</p></div><div class="row"><div class="col" style="flex:2"><div class="bignum big-counter"><div class="n" style="font-size:2.9rem">59.6<span class="u">%</span></div><div class="s en">of incidents are ours to control</div><div class="ar sub ta-l">من الحوادث في إيدنا.</div></div></div><div class="col" style="flex:3"><div class="en small-note">2,486 inside our control against 1,686 outside.</div><div class="ar small-note ta-l">يعني أغلب اللي بيوقف القطر مش عاصفة، هو صيانة وإشارات وطواقم.</div></div></div><div class="row"><div class="col" style="flex:1"><div class="rec"><div class="n">970</div><div class="t en">Preventive signal maintenance</div><div class="d en">23,367 delay minutes. Biggest internal cause, repeats on the same routes.</div><div class="ar sub">صيانة وقائية للإشارات: <bdi dir="ltr">23,367</bdi> دقيقة تأخير.</div></div></div><div class="col" style="flex:1"><div class="rec"><div class="n">809</div><div class="t en">Reserve crews</div><div class="d en">18,169 delay minutes. A missing crew stops a whole train.</div><div class="ar sub">طواقم احتياطية: <bdi dir="ltr">18,169</bdi> دقيقة تأخير.</div></div></div><div class="col" style="flex:1"><div class="rec"><div class="n">707</div><div class="t en">Scheduled equipment checks</div><div class="d en">11,761 delay minutes. Smallest internal cause, easiest to fix.</div><div class="ar sub">فحص دوري للأعطال: <bdi dir="ltr">11,761</bdi> دقيقة تأخير.</div></div></div></div><div class="row"><div class="col" style="flex:1"><div class="card"><div class="ci"><div class="ic"><svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#E88B1A" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h18v10H3z"/><circle cx="12" cy="12" r="3"/><path d="M6 7v10"/><path d="M18 7v10"/></svg></div><h4 class="en">Where the money sits</h4></div><div class="ar sub ta-l">الفئة الأولى <bdi dir="ltr">9.7%</bdi> من التذاكر و<bdi dir="ltr">20.1%</bdi> من الإيراد. خط <bdi dir="ltr">Kings Cross - York</bdi> لوحده <bdi dir="ltr">24.7%</bdi>.</div></div></div><div class="col" style="flex:1"><div class="card"><div class="ci"><div class="ic"><svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#E88B1A" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18a4 4 0 0 1 .6-8A5.5 5.5 0 0 1 17 9.5a3.5 3.5 0 0 1 .4 7z"/></svg></div><h4 class="en">Weather is not ours</h4></div><div class="ar sub ta-l"><bdi dir="ltr">40,642</bdi> دقيقة من <bdi dir="ltr">96,753</bdi>. مش بنقدر نمنعه، بس نقدر نستعد له.</div></div></div></div><div class="row"><div class="col" style="flex:1"></div><div class="col" style="flex:2"></div><div class="col" style="flex:1"></div></div><div class="pagenav"><button class="pill nav-pill" data-go="handled">&#9664; Handling</button><button class="pill nav-pill go" data-go="close">Close &#9654;</button></div></section><section class="station" id="st-close" data-key="close"><div class="route-wrap"><div class="route"><div class="st"><div class="dot"><svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#E88B1A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg></div>Start &amp; Data</div><div class="rail"></div><div class="st"><div class="dot"><svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#E88B1A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0 5 5L21 21l-3 .5-9-9"/><path d="M6 3l4 4-2.5 2.5L3.5 5.5z"/></svg></div>Tools</div><div class="rail"></div><div class="st"><div class="dot"><svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#E88B1A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 16H3z"/><path d="M12 9v5"/><path d="M12 17h.01"/></svg></div>Problems</div><div class="rail"></div><div class="st"><div class="dot"><svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#E88B1A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.4 8.3-8 9-4.6-.7-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div>Handling</div><div class="rail"></div><div class="st"><div class="dot"><svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#E88B1A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4"/><path d="M5 4h13l-2 4 2 4H5"/></svg></div>Results</div><div class="rail"></div><div class="st on"><div class="dot on"><svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#0B172F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 21V4"/><path d="M6 4h11l-1.5 4L17 12H6"/></svg></div>Close</div><div class="train" style="left:92.86%"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#E88B1A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="13" rx="3"/><path d="M4 10h16"/><path d="M9 3v3"/><path d="M15 3v3"/><circle cx="8.5" cy="13" r="1"/><circle cx="15.5" cy="13" r="1"/><path d="M7 19l-2 2"/><path d="M17 19l2 2"/></svg></div></div></div><div class="quote"><div class="ar big">العاصفة جت من بره، بس أكتر من نص الحكاية كان مكتوب جوه.</div><div class="en-line">The storm came from outside. More than half the story was written inside.</div></div><div class="row"><div class="col" style="flex:1"></div><div class="col" style="flex:1"></div></div><div class="close-links"><a class="pill link" href="https://github.com/hassanmhsalem-dot/UK-Train-Rides" target="_blank" rel="noopener">GitHub · project repository</a> <a class="pill link" href="https://github.com/hassanmhsalem-dot/UK-Train-Rides/blob/main/Raw_Data/railway.csv" target="_blank" rel="noopener">Dataset · railway.csv</a></div><div class="en small-note">A training dataset, not official National Rail figures. No number is tied to a named storm.</div><div class="ar small-note ta-l">ومفيش رقم مربوط بعاصفة بعينها.</div><div class="lims"><h4>Limitations &amp; assumptions</h4><ul><li>Training data shaped like ticket data. Not official National Rail figures.<span class="ar ta-l">داتا تدريبية بشكل تذاكر القطار، مش أرقام <bdi dir="ltr">National Rail</bdi> الرسمية.</span></li><li>The incident cause is a category in the file, so no storm is named in the data. The storm names on the start page come from outside the file.<span class="ar ta-l">سبب الحادثة مسجل كفئة في الملف، فمفيش عاصفة بالاسم في الداتا. أسماء العواصف في صفحة البداية من برّه الملف.</span></li><li>Cancelled journeys carry no arrival time, so they are kept out of the delay average.<span class="ar ta-l">الرحلات الملغاة ملهاش وقت وصول، فمش داخلة في متوسط التأخير.</span></li><li>42.2 minutes is the average over delayed journeys only: 96,753 delay minutes over 2,292 delayed trains.<span class="ar ta-l">الـ <bdi dir="ltr">42.2</bdi> دقيقة متوسط على الرحلات المتأخرة بس: <bdi dir="ltr">96,753</bdi> دقيقة على <bdi dir="ltr">2,292</bdi> قطر متأخر.</span></li><li>A refund request is its own flag on the ticket, not a record of money paid back.<span class="ar ta-l">طلب الاسترداد علامة على التذكرة، مش سجل بصرف فلوس.</span></li><li>One row is one ticket, so passengers per ticket are not in the file.<span class="ar ta-l">كل صف تذكرة واحدة، فعدد الركاب في التذكرة مش موجود في الملف.</span></li><li>Four months only, January to April 2024: nothing here says what the rest of the year did.<span class="ar ta-l">أربع شهور بس، يناير - أبريل <bdi dir="ltr">2024</bdi>: مفيش كلام عن باقي السنة.</span></li></ul></div><details class="exp"><summary>Photo credits</summary><div class="exp-body"><p>Station background photos (Wikimedia Commons and Openverse, CC licensed):</p>
+<ul>
+<li>close: Class 101 [Explored] — Tutenkhamun Sleeping — BY — https://www.flickr.com/photos/54543575@N08/5669246216</li>
+<li>data: King's Cross platforms, mattbuck, CC BY-SA 3.0</li>
+<li>handled: York railway station platform — Paolo Margari from Lecce, Italy — BY-SA — https://commons.wikimedia.org/w/index.php?curid=3761333</li>
+<li>home: Eurostar at St Pancras — arripay — BY-SA — https://www.flickr.com/photos/27466406@N00/2172759790</li>
+<li>problems: Engineering work at Cardiff Central railway station — Dai Lygad — BY — https://www.flickr.com/photos/126337928@N05/20219037724</li>
+<li>results: Canary Wharf Station: London Docklands — Loco Steve — BY-SA — https://www.flickr.com/photos/36989019@N08/23589859561</li>
+<li>tools: Signal gantry at Hellifield, geograph, CC BY-SA 2.0</li>
+</ul></div></details><div class="row"><div class="col" style="flex:1"></div><div class="col" style="flex:2"></div><div class="col" style="flex:1"></div></div><div class="pagenav"><button class="pill nav-pill" data-go="results">&#9664; Results</button><span></span></div></section><section class="station" id="st-docs" data-key="docs"><div class="route-wrap"><div class="route"><div class="st"><div class="dot"><svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#E88B1A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg></div>Start &amp; Data</div><div class="rail"></div><div class="st"><div class="dot"><svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#E88B1A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0 5 5L21 21l-3 .5-9-9"/><path d="M6 3l4 4-2.5 2.5L3.5 5.5z"/></svg></div>Tools</div><div class="rail"></div><div class="st"><div class="dot"><svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#E88B1A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 16H3z"/><path d="M12 9v5"/><path d="M12 17h.01"/></svg></div>Problems</div><div class="rail"></div><div class="st"><div class="dot"><svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#E88B1A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.4 8.3-8 9-4.6-.7-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div>Handling</div><div class="rail"></div><div class="st"><div class="dot"><svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#E88B1A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4"/><path d="M5 4h13l-2 4 2 4H5"/></svg></div>Results</div><div class="rail"></div><div class="st"><div class="dot"><svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#E88B1A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 21V4"/><path d="M6 4h11l-1.5 4L17 12H6"/></svg></div>Close</div><div class="train" style="left:-7.14%"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#E88B1A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="13" rx="3"/><path d="M4 10h16"/><path d="M9 3v3"/><path d="M15 3v3"/><circle cx="8.5" cy="13" r="1"/><circle cx="15.5" cy="13" r="1"/><path d="M7 19l-2 2"/><path d="M17 19l2 2"/></svg></div></div></div><div class="widget"><script>(function(){try{var p=window.parent,k='docs';if(p.sessionStorage.getItem('rail_station')!==k){p.sessionStorage.setItem('rail_station',k);var d=p.document;d.querySelectorAll('*').forEach(function(e){if(e.scrollTop>0)e.scrollTop=0;});p.scrollTo(0,0);}}catch(e){}})();</script></div><div class="stage-hdr" style="--acc:#E88B1A;background-image:linear-gradient(96deg, rgba(11,23,47,.98) 0%, rgba(11,23,47,.93) 44%, rgba(18,35,63,.55) 72%, rgba(18,35,63,.18) 100%),url(assets/4dd9d78b2157.jpg);"><h2>Documentation</h2><p class="en">The project document, page by page.</p><p class="ar sub ta-l">الوثيقة، صفحة بصفحة.</p></div><div class="en">One document holds the whole project: the raw data, the cleaning decisions, the star schema, the tests, and the dashboards. Turn its pages here, nothing to download.</div><div class="ar sub ta-l">وثيقة واحدة فيها المشروع كله: الداتا الخام، قرارات التنضيف، الـ <bdi dir="ltr">star schema</bdi>، الاختبارات، والداشبوردات. اقلب صفحاتها من هنا، من غير أي تحميل.</div><div class="book" id="book" data-src="assets/docs/UK_National_Rail_Project_Documentation.pdf?v=698d2e54"><div class="bookbar"><button class="pill" id="bkprev" type="button" title="Previous page · الصفحة اللي فاتت">◀ Prev</button><span class="bkcount"><span id="bkpage">–</span> / <span id="bkpages">–</span></span><button class="pill" id="bknext" type="button" title="Next page · الصفحة اللي جاية">Next ▶</button><button class="pill on" id="bkfitw" type="button" title="Fit width · عرض بعرض الصفحة">Fit width</button><button class="pill" id="bkfitp" type="button" title="Fit the whole page">Fit page</button><span class="bkstat" id="bkstat">the document loads when you open this page</span></div><div class="bookframe" id="bookframe"><canvas id="bkcanvas"></canvas></div></div><div class="en small-note">If the site itself cannot be opened, the same project as a deck: <a class="dlink" href="https://github.com/hassanmhsalem-dot/UK-Train-Rides/blob/main/UK_National_Rail_Project_Presentation.pptx" target="_blank" rel="noopener">UK_National_Rail_Project_Presentation.pptx &#8599;</a></div><div class="ar small-note ta-l">لو الموقع نفسه مفتحش، نفس المشروع في ملف عرض: <a class="dlink" href="https://github.com/hassanmhsalem-dot/UK-Train-Rides/blob/main/UK_National_Rail_Project_Presentation.pptx" target="_blank" rel="noopener">الباوربوينت</a></div><div class="files"><div class="en"><b>Every project file</b> · in the team repository</div><div class="ar sub ta-l">كل ملفات المشروع، وكل واحد بلينكه على <bdi dir="ltr">GitHub</bdi>.</div><div class="frow"><span class="fname">UK_National_Rail_Project_Documentation.pdf</span><span class="fdesc">Project documentation, the 35 pages above.</span><a class="dlink" href="https://github.com/hassanmhsalem-dot/UK-Train-Rides/blob/main/UK_National_Rail_Project_Documentation.pdf" target="_blank" rel="noopener">open &#8599;</a></div><div class="frow"><span class="fname">UK_National_Rail_Project_Presentation.pptx</span><span class="fdesc">Backup deck, if the site cannot be opened.</span><a class="dlink" href="https://github.com/hassanmhsalem-dot/UK-Train-Rides/blob/main/UK_National_Rail_Project_Presentation.pptx" target="_blank" rel="noopener">open &#8599;</a></div><div class="frow"><span class="fname">1-UK_Train_Rides_Excel_Dashboard.xlsx</span><span class="fdesc">Excel dashboard: 9 sheets, 7 pivots, 15 charts.</span><a class="dlink" href="https://github.com/hassanmhsalem-dot/UK-Train-Rides/blob/main/Excel/1-UK_Train_Rides_Excel_Dashboard.xlsx" target="_blank" rel="noopener">open &#8599;</a></div><div class="frow"><span class="fname">2-UK_Train_Rides_PowerBI_Dashboard.pbix</span><span class="fdesc">Power BI file: the model and its 5 pages.</span><a class="dlink" href="https://github.com/hassanmhsalem-dot/UK-Train-Rides/blob/main/Power_BI/2-UK_Train_Rides_PowerBI_Dashboard.pbix" target="_blank" rel="noopener">open &#8599;</a></div><div class="frow"><span class="fname">3-UK_Train_Rides_Tableau_Dashboard.twbx</span><span class="fdesc">Tableau workbook: 4 dashboards and a story.</span><a class="dlink" href="https://github.com/hassanmhsalem-dot/UK-Train-Rides/blob/main/Tableau/3-UK_Train_Rides_Tableau_Dashboard.twbx" target="_blank" rel="noopener">open &#8599;</a></div><div class="frow"><span class="fname">clean_data.ipynb</span><span class="fdesc">The cleaning notebook, the one that runs on this site.</span><a class="dlink" href="https://github.com/hassanmhsalem-dot/UK-Train-Rides/blob/main/Cleaned_Data/clean_data.ipynb" target="_blank" rel="noopener">open &#8599;</a></div><div class="frow"><span class="fname">Raw_Data/railway.csv</span><span class="fdesc">The raw data: 31,653 rows, 18 columns.</span><a class="dlink" href="https://github.com/hassanmhsalem-dot/UK-Train-Rides/blob/main/Raw_Data/railway.csv" target="_blank" rel="noopener">open &#8599;</a></div><div class="frow"><span class="fname">railway_clean.csv</span><span class="fdesc">The cleaned data: 31,653 rows, 27 columns.</span><a class="dlink" href="https://github.com/hassanmhsalem-dot/UK-Train-Rides/blob/main/Cleaned_Data/railway_clean.csv" target="_blank" rel="noopener">open &#8599;</a></div><div class="frow"><span class="fname">Raw_Data/railway_data_dictionary.csv</span><span class="fdesc">Column dictionary for the raw file.</span><a class="dlink" href="https://github.com/hassanmhsalem-dot/UK-Train-Rides/blob/main/Raw_Data/railway_data_dictionary.csv" target="_blank" rel="noopener">open &#8599;</a></div><div class="frow"><span class="fname">SQL/01_schema_staging.sql</span><span class="fdesc">T-SQL 1: staging table and the CSV import.</span><a class="dlink" href="https://github.com/hassanmhsalem-dot/UK-Train-Rides/blob/main/SQL/01_schema_staging.sql" target="_blank" rel="noopener">open &#8599;</a></div><div class="frow"><span class="fname">SQL/02_data_cleaning.sql</span><span class="fdesc">T-SQL 2: the cleaning rules and checks.</span><a class="dlink" href="https://github.com/hassanmhsalem-dot/UK-Train-Rides/blob/main/SQL/02_data_cleaning.sql" target="_blank" rel="noopener">open &#8599;</a></div><div class="frow"><span class="fname">SQL/03_star_schema_dwh.sql</span><span class="fdesc">T-SQL 3: 4 dimensions and the fact table.</span><a class="dlink" href="https://github.com/hassanmhsalem-dot/UK-Train-Rides/blob/main/SQL/03_star_schema_dwh.sql" target="_blank" rel="noopener">open &#8599;</a></div><div class="frow"><span class="fname">SQL/04_analytics_queries.sql</span><span class="fdesc">T-SQL 4: 12 queries, one question each.</span><a class="dlink" href="https://github.com/hassanmhsalem-dot/UK-Train-Rides/blob/main/SQL/04_analytics_queries.sql" target="_blank" rel="noopener">open &#8599;</a></div></div><div class="row"><div class="col" style="flex:1"></div><div class="col" style="flex:2"></div><div class="col" style="flex:1"></div></div><div class="pagenav"><button class="pill nav-pill" data-go="close">&#9664; Close</button><span></span></div></section></div></div>
+<nav class="navbar"><button class="navbtn on" data-go="home"><span class="navic"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg></span><span class="navlb">Start &amp; Data</span></button><button class="navbtn" data-go="tools"><span class="navic"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0 5 5L21 21l-3 .5-9-9"/><path d="M6 3l4 4-2.5 2.5L3.5 5.5z"/></svg></span><span class="navlb">Tools</span></button><button class="navbtn" data-go="problems"><span class="navic"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 16H3z"/><path d="M12 9v5"/><path d="M12 17h.01"/></svg></span><span class="navlb">Problems</span></button><button class="navbtn" data-go="handled"><span class="navic"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.4 8.3-8 9-4.6-.7-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><span class="navlb">Handling</span></button><button class="navbtn" data-go="results"><span class="navic"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4"/><path d="M5 4h13l-2 4 2 4H5"/></svg></span><span class="navlb">Results</span></button><button class="navbtn" data-go="close"><span class="navic"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 21V4"/><path d="M6 4h11l-1.5 4L17 12H6"/></svg></span><span class="navlb">Close</span></button><button class="navbtn" data-go="docs"><span class="navic"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h11a2 2 0 0 1 2 2v16H6a2 2 0 0 1-2-2z"/><path d="M8 7h7"/><path d="M8 11h7"/><path d="M8 15h4"/></svg></span><span class="navlb">Docs</span></button></nav>
+<script id="chart-specs" type="application/json">{"home":[{"data":[{"customdata":[["On Time"],["Delayed"],["Cancelled"]],"domain":{"x":[0.0,1.0],"y":[0.0,1.0]},"hole":0.6,"hovertemplate":"journey_status=%{customdata[0]}<br>journeys=%{value}<extra></extra>","labels":["On Time","Delayed","Cancelled"],"legendgroup":"","marker":{"colors":["#7FB3E8","#E88B1A","#B23B3B"],"line":{"color":"#0B172F","width":3}},"name":"","showlegend":true,"values":{"dtype":"i2","bdata":"WWv0CFgH"},"type":"pie","textinfo":"label+percent","textposition":"outside"}],"layout":{"template":{"data":{"barpolar":[{"marker":{"line":{"color":"rgb(17,17,17)","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"bar":[{"error_x":{"color":"#f2f5fa"},"error_y":{"color":"#f2f5fa"},"marker":{"line":{"color":"rgb(17,17,17)","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"carpet":[{"aaxis":{"endlinecolor":"#A2B1C6","gridcolor":"#506784","linecolor":"#506784","minorgridcolor":"#506784","startlinecolor":"#A2B1C6"},"baxis":{"endlinecolor":"#A2B1C6","gridcolor":"#506784","linecolor":"#506784","minorgridcolor":"#506784","startlinecolor":"#A2B1C6"},"type":"carpet"}],"choropleth":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"choropleth"}],"contourcarpet":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"contourcarpet"}],"contour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"contour"}],"heatmap":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"heatmap"}],"histogram2dcontour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2dcontour"}],"histogram2d":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2d"}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"mesh3d":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"mesh3d"}],"parcoords":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"parcoords"}],"pie":[{"automargin":true,"type":"pie"}],"scatter3d":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatter3d"}],"scattercarpet":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattercarpet"}],"scattergeo":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergeo"}],"scattergl":[{"marker":{"line":{"color":"#283442"}},"type":"scattergl"}],"scattermap":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermap"}],"scatterpolargl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolargl"}],"scatterpolar":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolar"}],"scatter":[{"marker":{"line":{"color":"#283442"}},"type":"scatter"}],"scatterternary":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterternary"}],"surface":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"surface"}],"table":[{"cells":{"fill":{"color":"#506784"},"line":{"color":"rgb(17,17,17)"}},"header":{"fill":{"color":"#2a3f5f"},"line":{"color":"rgb(17,17,17)"}},"type":"table"}]},"layout":{"annotationdefaults":{"arrowcolor":"#f2f5fa","arrowhead":0,"arrowwidth":1},"autotypenumbers":"strict","coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]],"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]},"colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#f2f5fa"},"geo":{"bgcolor":"rgb(17,17,17)","lakecolor":"rgb(17,17,17)","landcolor":"rgb(17,17,17)","showlakes":true,"showland":true,"subunitcolor":"#506784"},"hoverlabel":{"align":"left"},"hovermode":"closest","paper_bgcolor":"rgb(17,17,17)","plot_bgcolor":"rgb(17,17,17)","polar":{"angularaxis":{"gridcolor":"#506784","linecolor":"#506784","ticks":""},"bgcolor":"rgb(17,17,17)","radialaxis":{"gridcolor":"#506784","linecolor":"#506784","ticks":""}},"scene":{"xaxis":{"backgroundcolor":"rgb(17,17,17)","gridcolor":"#506784","gridwidth":2,"linecolor":"#506784","showbackground":true,"ticks":"","zerolinecolor":"#C8D4E3"},"yaxis":{"backgroundcolor":"rgb(17,17,17)","gridcolor":"#506784","gridwidth":2,"linecolor":"#506784","showbackground":true,"ticks":"","zerolinecolor":"#C8D4E3"},"zaxis":{"backgroundcolor":"rgb(17,17,17)","gridcolor":"#506784","gridwidth":2,"linecolor":"#506784","showbackground":true,"ticks":"","zerolinecolor":"#C8D4E3"}},"shapedefaults":{"line":{"color":"#f2f5fa"}},"sliderdefaults":{"bgcolor":"#C8D4E3","bordercolor":"rgb(17,17,17)","borderwidth":1,"tickwidth":0},"ternary":{"aaxis":{"gridcolor":"#506784","linecolor":"#506784","ticks":""},"baxis":{"gridcolor":"#506784","linecolor":"#506784","ticks":""},"bgcolor":"rgb(17,17,17)","caxis":{"gridcolor":"#506784","linecolor":"#506784","ticks":""}},"title":{"x":0.05},"updatemenudefaults":{"bgcolor":"#506784","borderwidth":0},"xaxis":{"automargin":true,"gridcolor":"#283442","linecolor":"#506784","ticks":"","title":{"standoff":15},"zerolinecolor":"#283442","zerolinewidth":2},"yaxis":{"automargin":true,"gridcolor":"#283442","linecolor":"#506784","ticks":"","title":{"standoff":15},"zerolinecolor":"#283442","zerolinewidth":2}}},"legend":{"tracegroupgap":0},"margin":{"t":26,"l":12,"r":14,"b":12},"font":{"color":"#E8EDF5","size":12},"paper_bgcolor":"#0B172F","plot_bgcolor":"#0B172F","showlegend":false,"hoverlabel":{"font":{"color":"#E8EDF5","size":12},"bgcolor":"#12233F","bordercolor":"#2A4A73"},"height":380,"xaxis":{"showline":false,"zeroline":false,"ticks":"","tickcolor":"#9FB3CC"},"yaxis":{"showline":false,"zeroline":false,"ticks":"","tickcolor":"#9FB3CC"}}}],"data":[],"tools":[],"problems":[{"data":[{"hovertemplate":"%{x}<br>%{y:,}<extra></extra>","legendgroup":"","marker":{"color":["#E88B1A","#7FB3E8","#7FB3E8","#7FB3E8","#7FB3E8"],"pattern":{"shape":""},"cornerradius":7},"name":"","orientation":"v","showlegend":false,"textposition":"auto","x":["Weather","Signal Failure","Staffing","Technical Issue","Traffic"],"xaxis":"x","y":{"dtype":"i2","bdata":"XAXKAykDwwI6AQ=="},"yaxis":"y","type":"bar"}],"layout":{"template":{"data":{"barpolar":[{"marker":{"line":{"color":"rgb(17,17,17)","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"bar":[{"error_x":{"color":"#f2f5fa"},"error_y":{"color":"#f2f5fa"},"marker":{"line":{"color":"rgb(17,17,17)","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"carpet":[{"aaxis":{"endlinecolor":"#A2B1C6","gridcolor":"#506784","linecolor":"#506784","minorgridcolor":"#506784","startlinecolor":"#A2B1C6"},"baxis":{"endlinecolor":"#A2B1C6","gridcolor":"#506784","linecolor":"#506784","minorgridcolor":"#506784","startlinecolor":"#A2B1C6"},"type":"carpet"}],"choropleth":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"choropleth"}],"contourcarpet":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"contourcarpet"}],"contour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"contour"}],"heatmap":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"heatmap"}],"histogram2dcontour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2dcontour"}],"histogram2d":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2d"}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"mesh3d":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"mesh3d"}],"parcoords":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"parcoords"}],"pie":[{"automargin":true,"type":"pie"}],"scatter3d":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatter3d"}],"scattercarpet":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattercarpet"}],"scattergeo":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergeo"}],"scattergl":[{"marker":{"line":{"color":"#283442"}},"type":"scattergl"}],"scattermap":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermap"}],"scatterpolargl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolargl"}],"scatterpolar":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolar"}],"scatter":[{"marker":{"line":{"color":"#283442"}},"type":"scatter"}],"scatterternary":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterternary"}],"surface":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"surface"}],"table":[{"cells":{"fill":{"color":"#506784"},"line":{"color":"rgb(17,17,17)"}},"header":{"fill":{"color":"#2a3f5f"},"line":{"color":"rgb(17,17,17)"}},"type":"table"}]},"layout":{"annotationdefaults":{"arrowcolor":"#f2f5fa","arrowhead":0,"arrowwidth":1},"autotypenumbers":"strict","coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]],"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]},"colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#f2f5fa"},"geo":{"bgcolor":"rgb(17,17,17)","lakecolor":"rgb(17,17,17)","landcolor":"rgb(17,17,17)","showlakes":true,"showland":true,"subunitcolor":"#506784"},"hoverlabel":{"align":"left"},"hovermode":"closest","paper_bgcolor":"rgb(17,17,17)","plot_bgcolor":"rgb(17,17,17)","polar":{"angularaxis":{"gridcolor":"#506784","linecolor":"#506784","ticks":""},"bgcolor":"rgb(17,17,17)","radialaxis":{"gridcolor":"#506784","linecolor":"#506784","ticks":""}},"scene":{"xaxis":{"backgroundcolor":"rgb(17,17,17)","gridcolor":"#506784","gridwidth":2,"linecolor":"#506784","showbackground":true,"ticks":"","zerolinecolor":"#C8D4E3"},"yaxis":{"backgroundcolor":"rgb(17,17,17)","gridcolor":"#506784","gridwidth":2,"linecolor":"#506784","showbackground":true,"ticks":"","zerolinecolor":"#C8D4E3"},"zaxis":{"backgroundcolor":"rgb(17,17,17)","gridcolor":"#506784","gridwidth":2,"linecolor":"#506784","showbackground":true,"ticks":"","zerolinecolor":"#C8D4E3"}},"shapedefaults":{"line":{"color":"#f2f5fa"}},"sliderdefaults":{"bgcolor":"#C8D4E3","bordercolor":"rgb(17,17,17)","borderwidth":1,"tickwidth":0},"ternary":{"aaxis":{"gridcolor":"#506784","linecolor":"#506784","ticks":""},"baxis":{"gridcolor":"#506784","linecolor":"#506784","ticks":""},"bgcolor":"rgb(17,17,17)","caxis":{"gridcolor":"#506784","linecolor":"#506784","ticks":""}},"title":{"x":0.05},"updatemenudefaults":{"bgcolor":"#506784","borderwidth":0},"xaxis":{"automargin":true,"gridcolor":"#283442","linecolor":"#506784","ticks":"","title":{"standoff":15},"zerolinecolor":"#283442","zerolinewidth":2},"yaxis":{"automargin":true,"gridcolor":"#283442","linecolor":"#506784","ticks":"","title":{"standoff":15},"zerolinecolor":"#283442","zerolinewidth":2}}},"xaxis":{"anchor":"y","domain":[0.0,1.0],"title":{"text":""},"showline":false,"zeroline":false,"ticks":"","tickcolor":"#9FB3CC"},"yaxis":{"anchor":"x","domain":[0.0,1.0],"title":{"text":"incidents"},"showline":false,"zeroline":false,"ticks":"","tickcolor":"#9FB3CC"},"legend":{"tracegroupgap":0},"margin":{"t":26,"l":12,"r":14,"b":12},"barmode":"relative","font":{"color":"#E8EDF5","size":12},"paper_bgcolor":"#0B172F","plot_bgcolor":"#0B172F","showlegend":false,"bargap":0.42,"hoverlabel":{"font":{"color":"#E8EDF5","size":12},"bgcolor":"#12233F","bordercolor":"#2A4A73"},"height":380}},{"data":[{"hovertemplate":"%{y}<br>%{x:,}<extra></extra>","legendgroup":"","marker":{"color":["#7FB3E8","#7FB3E8","#7FB3E8","#7FB3E8","#E88B1A"],"pattern":{"shape":""},"cornerradius":7},"name":"","orientation":"h","showlegend":false,"textposition":"auto","x":{"dtype":"f8","bdata":"AAAAAAD8pUAAAAAAgPjGQAAAAABAvtFAAAAAAMDR1kAAAAAAQNjjQA=="},"xaxis":"x","y":["Traffic","Technical Issue","Staffing","Signal Failure","Weather"],"yaxis":"y","type":"bar"}],"layout":{"template":{"data":{"barpolar":[{"marker":{"line":{"color":"rgb(17,17,17)","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"bar":[{"error_x":{"color":"#f2f5fa"},"error_y":{"color":"#f2f5fa"},"marker":{"line":{"color":"rgb(17,17,17)","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"carpet":[{"aaxis":{"endlinecolor":"#A2B1C6","gridcolor":"#506784","linecolor":"#506784","minorgridcolor":"#506784","startlinecolor":"#A2B1C6"},"baxis":{"endlinecolor":"#A2B1C6","gridcolor":"#506784","linecolor":"#506784","minorgridcolor":"#506784","startlinecolor":"#A2B1C6"},"type":"carpet"}],"choropleth":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"choropleth"}],"contourcarpet":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"contourcarpet"}],"contour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"contour"}],"heatmap":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"heatmap"}],"histogram2dcontour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2dcontour"}],"histogram2d":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2d"}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"mesh3d":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"mesh3d"}],"parcoords":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"parcoords"}],"pie":[{"automargin":true,"type":"pie"}],"scatter3d":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatter3d"}],"scattercarpet":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattercarpet"}],"scattergeo":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergeo"}],"scattergl":[{"marker":{"line":{"color":"#283442"}},"type":"scattergl"}],"scattermap":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermap"}],"scatterpolargl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolargl"}],"scatterpolar":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolar"}],"scatter":[{"marker":{"line":{"color":"#283442"}},"type":"scatter"}],"scatterternary":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterternary"}],"surface":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"surface"}],"table":[{"cells":{"fill":{"color":"#506784"},"line":{"color":"rgb(17,17,17)"}},"header":{"fill":{"color":"#2a3f5f"},"line":{"color":"rgb(17,17,17)"}},"type":"table"}]},"layout":{"annotationdefaults":{"arrowcolor":"#f2f5fa","arrowhead":0,"arrowwidth":1},"autotypenumbers":"strict","coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]],"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]},"colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#f2f5fa"},"geo":{"bgcolor":"rgb(17,17,17)","lakecolor":"rgb(17,17,17)","landcolor":"rgb(17,17,17)","showlakes":true,"showland":true,"subunitcolor":"#506784"},"hoverlabel":{"align":"left"},"hovermode":"closest","paper_bgcolor":"rgb(17,17,17)","plot_bgcolor":"rgb(17,17,17)","polar":{"angularaxis":{"gridcolor":"#506784","linecolor":"#506784","ticks":""},"bgcolor":"rgb(17,17,17)","radialaxis":{"gridcolor":"#506784","linecolor":"#506784","ticks":""}},"scene":{"xaxis":{"backgroundcolor":"rgb(17,17,17)","gridcolor":"#506784","gridwidth":2,"linecolor":"#506784","showbackground":true,"ticks":"","zerolinecolor":"#C8D4E3"},"yaxis":{"backgroundcolor":"rgb(17,17,17)","gridcolor":"#506784","gridwidth":2,"linecolor":"#506784","showbackground":true,"ticks":"","zerolinecolor":"#C8D4E3"},"zaxis":{"backgroundcolor":"rgb(17,17,17)","gridcolor":"#506784","gridwidth":2,"linecolor":"#506784","showbackground":true,"ticks":"","zerolinecolor":"#C8D4E3"}},"shapedefaults":{"line":{"color":"#f2f5fa"}},"sliderdefaults":{"bgcolor":"#C8D4E3","bordercolor":"rgb(17,17,17)","borderwidth":1,"tickwidth":0},"ternary":{"aaxis":{"gridcolor":"#506784","linecolor":"#506784","ticks":""},"baxis":{"gridcolor":"#506784","linecolor":"#506784","ticks":""},"bgcolor":"rgb(17,17,17)","caxis":{"gridcolor":"#506784","linecolor":"#506784","ticks":""}},"title":{"x":0.05},"updatemenudefaults":{"bgcolor":"#506784","borderwidth":0},"xaxis":{"automargin":true,"gridcolor":"#283442","linecolor":"#506784","ticks":"","title":{"standoff":15},"zerolinecolor":"#283442","zerolinewidth":2},"yaxis":{"automargin":true,"gridcolor":"#283442","linecolor":"#506784","ticks":"","title":{"standoff":15},"zerolinecolor":"#283442","zerolinewidth":2}}},"xaxis":{"anchor":"y","domain":[0.0,1.0],"title":{"text":"delay_minutes"},"showline":false,"zeroline":false,"ticks":"","tickcolor":"#9FB3CC"},"yaxis":{"anchor":"x","domain":[0.0,1.0],"title":{"text":""},"showline":false,"zeroline":false,"ticks":"","tickcolor":"#9FB3CC"},"legend":{"tracegroupgap":0},"margin":{"t":26,"l":12,"r":14,"b":12},"barmode":"relative","font":{"color":"#E8EDF5","size":12},"paper_bgcolor":"#0B172F","plot_bgcolor":"#0B172F","showlegend":false,"bargap":0.42,"hoverlabel":{"font":{"color":"#E8EDF5","size":12},"bgcolor":"#12233F","bordercolor":"#2A4A73"},"height":380}},{"data":[{"customdata":[["داخل إيدنا"],["خارج إيدنا"]],"domain":{"x":[0.0,1.0],"y":[0.0,1.0]},"hole":0.6,"hovertemplate":"bucket=%{customdata[0]}<br>incidents=%{value}<extra></extra>","labels":["داخل إيدنا","خارج إيدنا"],"legendgroup":"","marker":{"colors":["#E88B1A","#7FB3E8"],"line":{"color":"#0B172F","width":3}},"name":"","showlegend":true,"values":{"dtype":"i2","bdata":"tgmWBg=="},"type":"pie","textinfo":"label+percent","textposition":"outside"}],"layout":{"template":{"data":{"barpolar":[{"marker":{"line":{"color":"rgb(17,17,17)","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"bar":[{"error_x":{"color":"#f2f5fa"},"error_y":{"color":"#f2f5fa"},"marker":{"line":{"color":"rgb(17,17,17)","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"carpet":[{"aaxis":{"endlinecolor":"#A2B1C6","gridcolor":"#506784","linecolor":"#506784","minorgridcolor":"#506784","startlinecolor":"#A2B1C6"},"baxis":{"endlinecolor":"#A2B1C6","gridcolor":"#506784","linecolor":"#506784","minorgridcolor":"#506784","startlinecolor":"#A2B1C6"},"type":"carpet"}],"choropleth":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"choropleth"}],"contourcarpet":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"contourcarpet"}],"contour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"contour"}],"heatmap":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"heatmap"}],"histogram2dcontour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2dcontour"}],"histogram2d":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2d"}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"mesh3d":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"mesh3d"}],"parcoords":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"parcoords"}],"pie":[{"automargin":true,"type":"pie"}],"scatter3d":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatter3d"}],"scattercarpet":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattercarpet"}],"scattergeo":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergeo"}],"scattergl":[{"marker":{"line":{"color":"#283442"}},"type":"scattergl"}],"scattermap":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermap"}],"scatterpolargl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolargl"}],"scatterpolar":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolar"}],"scatter":[{"marker":{"line":{"color":"#283442"}},"type":"scatter"}],"scatterternary":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterternary"}],"surface":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"surface"}],"table":[{"cells":{"fill":{"color":"#506784"},"line":{"color":"rgb(17,17,17)"}},"header":{"fill":{"color":"#2a3f5f"},"line":{"color":"rgb(17,17,17)"}},"type":"table"}]},"layout":{"annotationdefaults":{"arrowcolor":"#f2f5fa","arrowhead":0,"arrowwidth":1},"autotypenumbers":"strict","coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]],"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]},"colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#f2f5fa"},"geo":{"bgcolor":"rgb(17,17,17)","lakecolor":"rgb(17,17,17)","landcolor":"rgb(17,17,17)","showlakes":true,"showland":true,"subunitcolor":"#506784"},"hoverlabel":{"align":"left"},"hovermode":"closest","paper_bgcolor":"rgb(17,17,17)","plot_bgcolor":"rgb(17,17,17)","polar":{"angularaxis":{"gridcolor":"#506784","linecolor":"#506784","ticks":""},"bgcolor":"rgb(17,17,17)","radialaxis":{"gridcolor":"#506784","linecolor":"#506784","ticks":""}},"scene":{"xaxis":{"backgroundcolor":"rgb(17,17,17)","gridcolor":"#506784","gridwidth":2,"linecolor":"#506784","showbackground":true,"ticks":"","zerolinecolor":"#C8D4E3"},"yaxis":{"backgroundcolor":"rgb(17,17,17)","gridcolor":"#506784","gridwidth":2,"linecolor":"#506784","showbackground":true,"ticks":"","zerolinecolor":"#C8D4E3"},"zaxis":{"backgroundcolor":"rgb(17,17,17)","gridcolor":"#506784","gridwidth":2,"linecolor":"#506784","showbackground":true,"ticks":"","zerolinecolor":"#C8D4E3"}},"shapedefaults":{"line":{"color":"#f2f5fa"}},"sliderdefaults":{"bgcolor":"#C8D4E3","bordercolor":"rgb(17,17,17)","borderwidth":1,"tickwidth":0},"ternary":{"aaxis":{"gridcolor":"#506784","linecolor":"#506784","ticks":""},"baxis":{"gridcolor":"#506784","linecolor":"#506784","ticks":""},"bgcolor":"rgb(17,17,17)","caxis":{"gridcolor":"#506784","linecolor":"#506784","ticks":""}},"title":{"x":0.05},"updatemenudefaults":{"bgcolor":"#506784","borderwidth":0},"xaxis":{"automargin":true,"gridcolor":"#283442","linecolor":"#506784","ticks":"","title":{"standoff":15},"zerolinecolor":"#283442","zerolinewidth":2},"yaxis":{"automargin":true,"gridcolor":"#283442","linecolor":"#506784","ticks":"","title":{"standoff":15},"zerolinecolor":"#283442","zerolinewidth":2}}},"legend":{"tracegroupgap":0},"margin":{"t":26,"l":12,"r":14,"b":12},"font":{"color":"#E8EDF5","size":12},"paper_bgcolor":"#0B172F","plot_bgcolor":"#0B172F","showlegend":false,"hoverlabel":{"font":{"color":"#E8EDF5","size":12},"bgcolor":"#12233F","bordercolor":"#2A4A73"},"height":380,"xaxis":{"showline":false,"zeroline":false,"ticks":"","tickcolor":"#9FB3CC"},"yaxis":{"showline":false,"zeroline":false,"ticks":"","tickcolor":"#9FB3CC"}}}],"handled":[],"results":[],"close":[],"docs":[]}</script>
+<script>window.__V={"site.css":"ca1739de","shell.css":"da49f0ab","app.js":"21e93c90","presets.json":"b469be57","notebook.js":"52844b7e","notebook.json":"0fa1d0c9","railway.csv.gz":"230cd112","pdfview.js":"7a5b1f37","vendor/pdfjs/pdf.min.js":"96de3233","vendor/pdfjs/pdf.worker.min.js":"a53a71a2","vendor/plotly.min.js":"0ceab4ba","vendor/prism.min.js":"73622e5a","vendor/prism-python.min.js":"547961f6","vendor/prism-sql.min.js":"f5f3b7b1","railway.sqlite.gz":"bb9c2f07","railway.sqlite":"2093d8af","sqlfiles.js":"696e95c1","sqlfiles.json":"00dbf609","dashview.js":"d3cce933","pbilive.js":"50e7aca4","pbi-live.json":"07f800e8","pbimodel.json":"65c21d1c","vendor/sql-wasm.js":"9b629335","vendor/sql-wasm.wasm":"adf3b772","presets":"b469be57","dbgz":"bb9c2f07","db":"2093d8af","wasmjs":"9b629335","csvgz":"230cd112","notebook":"0fa1d0c9","pdfjs":"96de3233","pdfworker":"a53a71a2","tblive.js":"bbb8d7a7","xllive.js":"f488d5c6","ukrail-excel-live/uk-rail-dashboard.css":"d7647e10","ukrail-excel-live/uk-rail-engine.js":"e8720db0","ukrail-excel-live/uk-rail-charts.js":"6a8b2568","ukrail-excel-live/uk-rail-dashboard.js":"428659bf","ukrail-excel-live/uk-rail-sheets.js":"5b1a36c3","ukrail-excel-live/data/uk-rail-data.js":"c2e66233","ukrail-tableau-live/engine/ukrail-engine.css":"b5faf4f1","ukrail-tableau-live/data/ukrail-data.js":"b3bd55ac","ukrail-tableau-live/engine/ukrail-engine.js":"319d8655","ukrail-tableau-live/dashboards/revenue-overview.js":"7e43a4eb","ukrail-tableau-live/dashboards/operations.js":"7be18d45","ukrail-tableau-live/dashboards/routes-stations.js":"36348a22","ukrail-tableau-live/dashboards/passenger-ticketing.js":"1261c795","ukrail-tableau-live/dashboards/story.js":"df1fbc79"};</script>
+<script src="vendor/plotly.min.js?v=0ceab4ba"></script>
+<script src="vendor/prism.min.js?v=73622e5a"></script>
+<script src="vendor/prism-python.min.js?v=547961f6"></script>
+<script src="vendor/prism-sql.min.js?v=f5f3b7b1"></script>
+<script src="app.js?v=21e93c90"></script>
+<script src="notebook.js?v=52844b7e"></script>
+<script src="sqlfiles.js?v=696e95c1"></script>
+<script src="dashview.js?v=d3cce933"></script>
+<script src="pbilive.js?v=50e7aca4"></script>
+<script src="tblive.js?v=bbb8d7a7"></script>
+<script src="xllive.js?v=f488d5c6"></script>
+</body></html>

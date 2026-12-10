@@ -1,0 +1,143 @@
+/* UK National Rail - Executive BI Dashboard
+   Styles are scoped to .ukr-* so the fragment can be dropped into any page.
+   Colours, fonts and sizes are taken from the workbook (xl/styles.xml, xl/theme/theme1.xml). */
+
+.ukr-viewport { position: relative; width: 100%; overflow: hidden; }
+.ukr-scaler { transform-origin: 0 0; }
+
+.ukr {
+  position: relative;
+  width: 2025px;
+  height: 925.33px;
+  background: #070c18;
+  font-family: Calibri, Carlito, "Segoe UI", Arial, sans-serif;
+  color: #e6eefb;
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+}
+
+/* --- grid surfaces (cells) --- */
+.ukr-abs { position: absolute; }
+.ukr-gutter   { background: #0b1836; }   /* column A  (style s9)  */
+.ukr-header   { background: #0d1c40; }   /* B1:O2     (style s10) */
+.ukr-subband  { background: #1b3168; }   /* D4:O4     (style s14) */
+.ukr-sidebar  { background: #12234a; }   /* column B  (style s11) */
+
+.ukr-title {
+  display: flex; align-items: center; justify-content: center;
+  font-size: 24px;            /* 18pt */
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: 0;
+  white-space: pre;
+}
+
+.ukr-subtitle {
+  display: flex; align-items: center;
+  font-size: 18.67px;         /* 14pt */
+  color: #a6bced;
+  white-space: pre;
+  padding-left: 5px;
+  overflow: hidden;
+}
+
+.ukr-logo { position: absolute; overflow: hidden; }
+.ukr-logo img { width: 100%; height: 100%; object-fit: contain; display: block; }
+
+/* --- KPI tiles --- */
+.ukr-tile { position: absolute; display: flex; flex-direction: column; }
+.ukr-tile-label {
+  display: flex; align-items: center; justify-content: center;
+  background: #22408a;
+  border: 1px solid #2b4278;
+  border-bottom: none;
+  font-size: 12px;            /* 9pt */
+  font-weight: 700;
+  color: #93c5fd;
+  letter-spacing: .04em;
+}
+.ukr-tile-value {
+  display: flex; align-items: center; justify-content: center;
+  background: #1b3168;
+  border: 1px solid #2b4278;
+  font-size: 22.67px;         /* 17pt */
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* --- slicers --- */
+.ukr-slicer { position: absolute; }
+.ukr-slicer-label {
+  display: flex; align-items: center;
+  padding-left: 5px;
+  background: #12234a;
+  font-size: 10.67px;         /* 8pt */
+  font-weight: 700;
+  color: #92a8dc;
+  letter-spacing: .03em;
+  white-space: pre;
+}
+.ukr-slicer-btn {
+  position: relative;
+  display: flex; align-items: center; justify-content: center;
+  background: #2f73f0;
+  border: 1px solid #4f7dff;
+  font-size: 16px;            /* 12pt */
+  font-weight: 700;
+  color: #ffffff;
+  cursor: pointer;
+  outline: none;
+}
+.ukr-slicer-btn:hover { background: #3a7cf5; }
+.ukr-slicer-btn:focus-visible { box-shadow: 0 0 0 2px #93c5fd inset; }
+.ukr-slicer-btn .ukr-caret { margin-left: 4px; font-size: 11px; line-height: 1; transform: translateY(1px); }
+.ukr-slicer-btn.is-filtered { background: #f0a53a; border-color: #ffc46b; color: #1b1b1b; }
+
+.ukr-menu {
+  position: absolute;
+  z-index: 40;
+  min-width: 100%;
+  box-sizing: border-box;
+  padding: 3px 0;
+  background: #12234a;
+  border: 1px solid #4f7dff;
+  box-shadow: 0 10px 26px rgba(0,0,0,.55);
+}
+.ukr-menu-item {
+  padding: 4px 10px;
+  font-size: 15px;
+  color: #e6eefb;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.ukr-menu-item:hover, .ukr-menu-item.is-active { background: #2f73f0; color: #fff; }
+.ukr-menu-item.is-selected { font-weight: 700; }
+.ukr-menu-sep { height: 1px; margin: 3px 0; background: #2b4278; }
+
+/* --- nav buttons (drawing shapes on the sheet) --- */
+.ukr-nav { position: absolute; }
+.ukr-nav-btn {
+  position: absolute;
+  display: flex; align-items: center;
+  padding-left: 4.8px;
+  box-sizing: border-box;
+  background: #1b3168;
+  border: 1px solid #2b4278;
+  border-radius: 11px;
+  font-size: 14.67px;         /* 11pt */
+  font-weight: 700;
+  color: #ffffff;
+  white-space: nowrap;
+  cursor: default;
+}
+.ukr-nav-btn.is-nav { cursor: pointer; }
+.ukr-nav-btn.is-nav:hover { background: #24407f; border-color: #3a559a; }
+.ukr-nav-btn.is-nav:focus-visible { outline: 2px solid #E88B1A; outline-offset: 2px; }
+.ukr-nav-icon { position: absolute; }
+.ukr-nav-icon img { width: 100%; height: 100%; object-fit: contain; display: block; }
+
+/* --- charts --- */
+.ukr-chart { position: absolute; }
+.ukr-chart svg { display: block; }
+.ukr-chart text { font-family: Calibri, Carlito, "Segoe UI", Arial, sans-serif; }

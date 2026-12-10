@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>UK National Rail Rides - Tableau dashboards (live renderer)</title>
+<link rel="stylesheet" href="engine/ukrail-engine.css">
+<style>
+  html, body { margin: 0; padding: 0; background: #0d141c; }
+  body { font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: #cfe1ee; }
+  .bar { display: flex; align-items: center; gap: 10px; padding: 10px 14px; background: #101b26;
+         border-bottom: 1px solid #1e2f3d; }
+  .bar h1 { font-size: 13px; font-weight: 600; margin: 0 14px 0 0; color: #eaf4fb; letter-spacing: .2px; }
+  .bar button { font: inherit; font-size: 12px; padding: 5px 11px; border-radius: 12px; cursor: pointer;
+                background: #17303f; color: #b9def1; border: 1px solid #24485c; }
+  .bar button[aria-pressed="true"] { background: #1170aa; color: #fff; border-color: #1170aa; }
+  .bar .note { margin-left: auto; font-size: 11px; color: #6f8ea3; }
+  #stage { padding: 14px; }
+  .frame { width: 1257px; max-width: 100%; }
+  body.raw .bar { display: none; }
+  body.raw #stage { padding: 0; }
+</style>
+</head>
+<body>
+<div class="bar">
+  <h1>UK National Rail Rides &middot; Tableau dashboards</h1>
+  <button data-d="revenue-overview">Revenue Overview</button>
+  <button data-d="passenger-ticketing">Passenger &amp; Ticketing</button>
+  <button data-d="routes-stations">Routes &amp; Stations</button>
+  <button data-d="operations">Operations</button>
+  <button data-d="story">Story</button>
+  <span class="note">Click a mark to filter the dashboard &middot; Esc clears</span>
+</div>
+<div id="stage"><div class="frame" id="host"></div></div>
+
+<script src="data/ukrail-data.js"></script>
+<script src="engine/ukrail-engine.js"></script>
+<script src="dashboards/revenue-overview.js"></script>
+<script src="dashboards/passenger-ticketing.js"></script>
+<script src="dashboards/routes-stations.js"></script>
+<script src="dashboards/operations.js"></script>
+<script src="dashboards/story.js"></script>
+<script>
+(function () {
+  var params = new URLSearchParams(location.search);
+  var id = params.get('d') || 'revenue-overview';
+  if (params.get('raw')) document.body.classList.add('raw');
+  var host = document.getElementById('host');
+  var buttons = document.querySelectorAll('.bar button');
+
+  function show(next) {
+    id = next;
+    host.innerHTML = '';
+    host.style.width = (params.get('w') || 1257) + 'px';
+    var el = document.createElement('div');
+    if (id === 'story') {
+      host.appendChild(el);
+      window.UKRAIL.mountStory(el);
+    } else {
+      el.setAttribute('data-ukrail-dashboard', id);
+      host.appendChild(el);
+      window.UKRAIL.mountAll();
+    }
+    Array.prototype.forEach.call(buttons, function (b) {
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-d') === id));
+    });
+  }
+  Array.prototype.forEach.call(buttons, function (b) {
+    b.addEventListener('click', function () { show(b.getAttribute('data-d')); });
+  });
+  show(id);
+})();
+</script>
+</body>
+</html>

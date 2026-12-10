@@ -1,0 +1,215 @@
+/* UK National Rail Rides - Tableau dashboard bundle
+   Base styles. Everything is sized in the workbook's own pixels: the canvas
+   is spec.size (1257x534) and CSS-scaled to the container width. */
+
+.ukr-dash {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background: #19222d;
+  font-family: "Tableau Light", "Benton Sans Book", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  color: #fff;
+  -webkit-font-smoothing: antialiased;
+}
+
+.ukr-canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: top left;
+}
+
+.ukr-zone { position: absolute; overflow: hidden; }
+
+/* dashboard title strip */
+.ukr-title {
+  display: flex;
+  align-items: center;
+  padding-left: 10px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* sheet zones */
+.ukr-sheet { display: block; }
+.ukr-sheet-kpi { display: flex; align-items: center; justify-content: center; }
+
+.ukr-kpi {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  text-align: center;
+}
+.ukr-kpi-label { font-size: 10px; color: #b9def1; line-height: 1.1; }
+.ukr-kpi-value { font-size: 16px; color: #fff; font-weight: 600; letter-spacing: .2px; }
+
+.ukr-svg { display: block; overflow: hidden; }
+.ukr-clickable .ukr-mark { cursor: pointer; }
+.ukr-clickable .ukr-mark:hover { opacity: .8; }
+
+/* quick filters */
+.ukr-filter { padding: 1px 5px 0 5px; box-sizing: border-box; }
+.ukr-filter-label {
+  font-size: 9.5px;
+  line-height: 12px;
+  color: #b9def1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ukr-filter-btn {
+  width: 100%;
+  height: 18px;
+  margin-top: 1px;
+  background: #7495a4;
+  border: 0;
+  border-radius: 2px;
+  color: #10222d;
+  font: inherit;
+  font-size: 9.5px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 5px;
+  cursor: pointer;
+}
+.ukr-filter-btn span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.ukr-caret {
+  display: inline-block;
+  margin-left: 4px;
+  border-left: 4px solid transparent;
+  border-right: 4px solid transparent;
+  border-top: 5px solid #33505f;
+}
+.ukr-filter-menu {
+  position: absolute;
+  z-index: 60;
+  top: 100%;
+  left: 5px;
+  min-width: 110px;
+  max-height: 190px;
+  overflow: auto;
+  background: #0f2433;
+  border: 1px solid #3d5b6d;
+  border-radius: 2px;
+  padding: 3px 0;
+  display: none;
+  box-shadow: 0 6px 16px rgba(0,0,0,.45);
+}
+.ukr-filter-menu.open { display: block; }
+.ukr-opt {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 9.5px;
+  color: #dceaf3;
+  padding: 2px 7px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.ukr-opt:hover { background: #17384b; }
+.ukr-opt input { margin: 0; }
+
+/* range quick filter (Departure Hour) */
+.ukr-range {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 18px;
+  margin-top: 1px;
+}
+.ukr-range-end { font-size: 8.5px; color: #b9def1; width: 12px; text-align: center; }
+.ukr-range-track { position: relative; flex: 1; height: 2px; background: #47697d; border-radius: 1px; touch-action: none; }
+.ukr-range-track::before { content: ''; position: absolute; left: -4px; right: -4px; top: -7px; bottom: -7px; }
+.ukr-range-fill { position: absolute; top: 0; left: 0; height: 2px; background: #dbe8f0; }
+.ukr-filter input[type="range"] {
+  position: absolute;
+  left: 4px;
+  right: 4px;
+  bottom: 1px;
+  width: calc(100% - 8px);
+  height: 16px;
+  margin: 0;
+  background: none;
+  -webkit-appearance: none;
+  appearance: none;
+  pointer-events: none;
+}
+.ukr-filter input[type="range"]::-webkit-slider-runnable-track { background: none; height: 16px; }
+.ukr-filter input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  pointer-events: auto;
+  width: 14px;
+  height: 14px;
+  margin-top: 1px;
+  border-radius: 50%;
+  background: #e8f1f7;
+  border: 1px solid #2a4a5c;
+  cursor: pointer;
+}
+.ukr-filter input[type="range"]::-moz-range-thumb {
+  pointer-events: auto;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #e8f1f7;
+  border: 1px solid #2a4a5c;
+  cursor: pointer;
+}
+
+/* clear-filters chip */
+.ukr-reset {
+  position: absolute;
+  right: 8px;
+  bottom: 6px;
+  z-index: 70;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 8px;
+  font: inherit;
+  font-size: 9.5px;
+  color: #0d1b24;
+  background: #b9def1;
+  border: 0;
+  border-radius: 10px;
+  cursor: pointer;
+  opacity: .92;
+}
+.ukr-reset:hover { opacity: 1; }
+.ukr-reset b { font-weight: 700; }
+
+.ukr-error { color: #ffb4a2; font-size: 10px; padding: 6px; font-family: monospace; }
+
+/* story player (dashboards/story.js) */
+.ukr-story { width: 100%; background: #19222d; font-family: inherit; }
+.ukr-story-bar {
+  display: flex; align-items: center; gap: 10px;
+  padding: 8px 12px; background: #101b26; border-bottom: 1px solid #1e2f3d;
+}
+.ukr-story-nav {
+  width: 26px; height: 26px; flex: none; border-radius: 50%;
+  border: 1px solid #24485c; background: #17303f; color: #b9def1;
+  font: inherit; font-size: 15px; line-height: 1; cursor: pointer;
+}
+.ukr-story-nav:disabled { opacity: .35; cursor: default; }
+.ukr-story-mid { flex: 1; min-width: 0; }
+.ukr-story-count { font-size: 10px; letter-spacing: .6px; text-transform: uppercase; color: #6f8ea3; }
+.ukr-story-caption { font-size: 14px; color: #eaf4fb; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ukr-story-caption.ukr-story-sub { color: #b9def1; }
+.ukr-story-dots { display: flex; gap: 5px; margin-top: 5px; }
+.ukr-story-dot {
+  width: 22px; height: 3px; padding: 0; border: 0; border-radius: 2px;
+  background: #2b4a5e; cursor: pointer;
+}
+.ukr-story-dot.on { background: #1170aa; }
+.ukr-story-stage { width: 100%; }
+
+/* the dropdown must escape the filter zone box and sit above the sheets */
+.ukr-filter { overflow: visible; }
+.ukr-filter.is-open { z-index: 99999 !important; overflow: visible; }
+.ukr-filter-menu.open { z-index: 100000; }
